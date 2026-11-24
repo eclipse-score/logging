@@ -76,6 +76,7 @@ def upload_apps_and_run(target, app_name):
 
 
 @add_test_properties(
+    partially_verifies=["comp_arc_dyn__log__cpp_slot_allocation"],
     fully_verifies=["comp_req__log__local_allocation_strategy"],
     test_type="requirements-based",
     derivation_technique="requirements-analysis",
@@ -90,6 +91,7 @@ def test_mw_log_allocations(target, datarouter_on_target):
 
 
 @add_test_properties(
+    partially_verifies=["comp_arc_dyn__log__cpp_slot_allocation"],
     fully_verifies=["comp_req__log__local_allocation_strategy"],
     test_type="requirements-based",
     derivation_technique="requirements-analysis",

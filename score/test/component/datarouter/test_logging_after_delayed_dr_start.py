@@ -44,6 +44,7 @@ _SHUTDOWN_WAIT_MS = 2000
 
 
 @add_test_properties(
+    partially_verifies=["comp_arc_dyn__log__datarouter_connect"],
     fully_verifies=["comp_req__data_router__dlt_server"],
     test_type="requirements-based",
     derivation_technique="equivalence-classes",

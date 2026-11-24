@@ -67,6 +67,7 @@ def _violations(lines, app_pid, logger_tids):
 
 
 @add_test_properties(
+    partially_verifies=["comp_arc_dyn__log__cpp_wait_free_stack"],
     fully_verifies=["comp_req__log__cross_locking"],
     test_type="requirements-based",
     derivation_technique="design-analysis",

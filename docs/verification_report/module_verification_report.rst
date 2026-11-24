@@ -44,6 +44,13 @@ Deviations:
 - No result per component
   (`coverage_tool#51 <https://github.com/eclipse-score/coverage_tool/issues/51>`_).
 
+Architecture Coverage
+---------------------
+
+- Architecture elements are verified by component tests.
+- Elements without a verifying component test are deviations; they are
+  listed in :ref:`log_statistics`.
+
 .. toctree::
    :maxdepth: 1
 

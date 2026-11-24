@@ -14,6 +14,7 @@
 import logging
 import time
 
+from attribute_plugin import add_test_properties
 from logging_plugin import download_dlt
 
 LOGGER = logging.getLogger(__name__)
@@ -45,6 +46,11 @@ def _wait_for_exit(target, pid):
     )
 
 
+@add_test_properties(
+    partially_verifies=["comp_arc_dyn__data_router__client_session"],
+    test_type="interface-test",
+    derivation_technique="design-analysis",
+)
 def test_datarouter_when_app_disconnect_immediate(
     target, datarouter_manager, dlt_capture
 ):

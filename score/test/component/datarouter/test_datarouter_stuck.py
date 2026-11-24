@@ -14,6 +14,8 @@
 import logging
 import time
 
+from attribute_plugin import add_test_properties
+
 LOGGER = logging.getLogger(__name__)
 
 _CLIENT_CMD = "cd /opt/test_apps/dlt_generator && nohup ./bin/dlt_generator -i 1000000 > /dev/null 2>&1 &"
@@ -51,6 +53,11 @@ def _datarouter_threads(target):
     return lines
 
 
+@add_test_properties(
+    partially_verifies=["comp_arc_dyn__data_router__client_session"],
+    test_type="interface-test",
+    derivation_technique="design-analysis",
+)
 def test_datarouter_stuck_on_client_sigstop(target, datarouter_on_target):
     """Verify a frozen logging client does not block datarouter threads."""
     exit_code, _ = target.execute(_CLIENT_CMD)
