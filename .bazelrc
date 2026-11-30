@@ -41,11 +41,8 @@ build --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_
 # Warning features come from @score_cpp_policies, injected in MODULE.bazel. The
 # level is enabled in REPO.bazel; warnings_as_errors is enabled here, because an
 # rc file is read for the root module only and so keeps -Werror out of the
-# builds of consumers of this module.
-# TODO: strict_warnings stays disabled until the code is clean at that level on
-# QNX as well (its strict flag set is wider than the Linux one). The negation
-# overrides the per-target features attribute.
-build --features=-strict_warnings
+# builds of consumers of this module. Targets opt into strict_warnings through
+# their features attribute (see score/mw/common_features.bzl).
 build --features=warnings_as_errors
 
 # Common flags for all builds
