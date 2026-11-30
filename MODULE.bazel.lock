@@ -3486,7 +3486,7 @@
     "@@score_bazel_cpp_toolchains+//extensions:gcc.bzl%gcc": {
       "general": {
         "bzlTransitiveDigest": "B8q0vqoyCF73c604BGTN8TCFKF0Ep76GQiW3O313m10=",
-        "usagesDigest": "Ksb6DCRfPJW/kKv0OOkpotmqO0jcPp93D7Dht8UDgmI=",
+        "usagesDigest": "pB6duKRNlhFgECMxraFdFcfylQo8+sOr3caqIg33vN0=",
         "recordedInputs": [
           "REPO_MAPPING:,score_cpp_policies score_cpp_policies+",
           "REPO_MAPPING:bazel_tools,rules_cc rules_cc+",
@@ -3628,7 +3628,12 @@
               "extra_compile_flags": [],
               "extra_c_compile_flags": [],
               "extra_cxx_compile_flags": [],
-              "extra_known_features": [],
+              "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors"
+              ],
               "extra_enabled_features": [],
               "extra_link_flags": [],
               "license_info_variable": "",
@@ -3655,6 +3660,10 @@
               "extra_c_compile_flags": [],
               "extra_cxx_compile_flags": [],
               "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors",
                 "@@score_cpp_policies+//sanitizers/features:asan",
                 "@@score_cpp_policies+//sanitizers/features:debug_symbols",
                 "@@score_cpp_policies+//sanitizers/features:lsan",
@@ -3688,6 +3697,10 @@
               "extra_c_compile_flags": [],
               "extra_cxx_compile_flags": [],
               "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors",
                 "@@score_cpp_policies+//sanitizers/features:asan",
                 "@@score_cpp_policies+//sanitizers/features:debug_symbols",
                 "@@score_cpp_policies+//sanitizers/features:lsan",
@@ -3720,7 +3733,12 @@
               "extra_compile_flags": [],
               "extra_c_compile_flags": [],
               "extra_cxx_compile_flags": [],
-              "extra_known_features": [],
+              "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors"
+              ],
               "extra_enabled_features": [],
               "extra_link_flags": [],
               "license_info_variable": "",
@@ -3783,7 +3801,12 @@
                 "external/%{toolchain_pkg}%/usr/lib/x86_64-linux-gnu",
                 "--no-canonical-prefixes"
               ],
-              "extra_known_features": [],
+              "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors"
+              ],
               "extra_enabled_features": [],
               "extra_link_flags": [
                 "-B",
@@ -3844,7 +3867,12 @@
                 "-isystem",
                 "external/%{toolchain_pkg}%/usr/include"
               ],
-              "extra_known_features": [],
+              "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors"
+              ],
               "extra_enabled_features": [],
               "extra_link_flags": [
                 "-B",
@@ -3906,7 +3934,12 @@
                 "-isystem",
                 "external/%{toolchain_pkg}%/usr/include"
               ],
-              "extra_known_features": [],
+              "extra_known_features": [
+                "@@score_cpp_policies+//warnings/gcc/features:all_wall_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:minimal_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:strict_warnings",
+                "@@score_cpp_policies+//warnings/gcc/features:warnings_as_errors"
+              ],
               "extra_enabled_features": [],
               "extra_link_flags": [
                 "-B",
