@@ -48,6 +48,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <errno.h>
+#ifndef __QNX__
+#include <malloc.h> /* declares the interposed memalign() and pvalloc() */
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -114,10 +117,12 @@ typedef void* (*aligned_alloc_f)(size_t alignment, size_t size);
 #define PROFILER_CHECK_INTERVALL_NS 1000000000
 
 #define strong_alias(name, aliasname) _strong_alias(name, aliasname)
-#define _strong_alias(name, aliasname) extern __typeof(name) aliasname __attribute__((alias(#name)));
+#define _strong_alias(name, aliasname) \
+    extern __typeof(name) aliasname __attribute__((alias(#name))) __attribute__((copy(name)));
 #define strong_alias_malloc_nothrow(name, aliasname) _strong_alias_malloc_nothrow(name, aliasname)
 #define _strong_alias_malloc_nothrow(name, aliasname) \
-    extern __typeof(name) aliasname __attribute__((alias(#name))) __attribute__((malloc)) __attribute__((nothrow));
+    extern __typeof(name) aliasname __attribute__((alias(#name))) __attribute__((copy(name))) __attribute__((malloc)) \
+        __attribute__((nothrow));
 
 #define FUNC_MALLOC 1
 #define FUNC_FREE 2
@@ -176,6 +181,7 @@ static pid_t profiler_gettid(void)
 /************************/
 /* profiler_printf		*/
 /************************/
+static int profiler_printf(const char* format, ...) __attribute__((format(printf, 1, 2)));
 static int profiler_printf(const char* format, ...)
 {
     va_list va;
@@ -353,7 +359,7 @@ __attribute__((constructor)) static void init(int _argc, char** _argv, char** en
         {
             res = errno;
             profiler_vprintf(1,
-                             "%s: ftruncate(%u) failed, reason is %s\n",
+                             "%s: ftruncate(%lu) failed, reason is %s\n",
                              "malloc-profiler",
                              profiler.max_tracefile_size,
                              strerror(errno));
@@ -420,9 +426,9 @@ __attribute__((constructor)) static void init(int _argc, char** _argv, char** en
                             arena_cache_size);
 #else
                 profiler.total_length = sprintf(
-                    profiler.v, "Parameters,OS=%s,application=%s,cycles_per_second=%u\n", OS, procname, 1000000000);
+                    profiler.v, "Parameters,OS=%s,application=%s,cycles_per_second=%u\n", OS, procname, 1000000000U);
 #endif
-                profiler.total_length += sprintf(profiler.v + profiler.total_length,
+                profiler.total_length += sprintf((char*)profiler.v + profiler.total_length,
                                                  "timestamp,func,flag,in_ptr,ptr,size,duration,pid,processname\n");
                 profiler.prelude_length = profiler.total_length;
             }
@@ -469,7 +475,7 @@ __attribute__((constructor)) static void init(int _argc, char** _argv, char** en
 /***************************/
 /* disable_profiler        */
 /***************************/
-void disable_profiler()
+static void disable_profiler(void)
 {
     /* disable logging */
     __atomic_and_fetch(&profiler.flags, ~PROFILER_FLAG_ENABLED, __ATOMIC_RELAXED);
@@ -514,7 +520,7 @@ __attribute__((destructor)) static void fini(void)
 /**
  * @brief Turn numeric func-constant into string
  */
-char* strfunc(unsigned func)
+static char* strfunc(unsigned func)
 {
     /*
         The strings "map_e" and "unm_e" are used to identify calls to mmap and munmap functions
@@ -534,7 +540,7 @@ char* strfunc(unsigned func)
 /**
  * @brief Turn numeric flag-constant into string
  */
-char* strflag(unsigned flag)
+static char* strflag(unsigned flag)
 {
     static char strflag_table[][16] = {
         "", "realloc", "calloc", "valloc", "pvalloc", "posix_memalign", "memalign", "aligned_alloc", "invalid"};
@@ -643,7 +649,7 @@ static void profiler_trace(uint16_t func,
                     */
                     if ((profiler.flags & PROFILER_FLAG_DISABLED))
                     {
-                        memset(profiler.v + profiler.prelude_length,
+                        memset((char*)profiler.v + profiler.prelude_length,
                                0,
                                profiler.max_tracefile_size - profiler.prelude_length);
                         profiler.total_length = profiler.prelude_length;
@@ -717,7 +723,7 @@ static void profiler_trace(uint16_t func,
     if (profiler.total_length <= profiler.max_tracefile_size)
     {
         /* copy the trace data into the reserved area */
-        memcpy(profiler.v + old_len, line, len);
+        memcpy((char*)profiler.v + old_len, line, len);
     }
     else
     {
