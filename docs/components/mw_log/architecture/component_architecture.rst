@@ -61,7 +61,7 @@ A component can optional also consist of lower level components to further struc
    :status: valid
    :version: 1
    :implements: logic_arc_int__log_cpp__logging, logic_arc_int__logging__shared_memory, logic_arc_int__logging__datarouter_msg_client
-   :belongs_to: feat__logging
+   :belongs_to: feat__log_and_trace
 
    This is the logging component library responsible for selecting the appropriate log sinks based on configuration at runtime. It can perform tasks such as log formatting, filtering, and composite backend selection based on runtime context and configuration. The logging component is designed to be extensible, allowing for custom logging backend to be added as needed.
 
@@ -91,7 +91,7 @@ Interfaces
 
 .. logic_arc_int:: Log Record Shared-Memory
    :id: logic_arc_int__logging__shared_memory
-   :included_by: feat__logging
+   :included_by: feat__log_and_trace
    :security: YES
    :safety: ASIL_B
    :status: valid
@@ -105,7 +105,7 @@ Interfaces
 
 .. logic_arc_int:: Control Channel
    :id: logic_arc_int__logging__datarouter_msg_client
-   :included_by: feat__logging
+   :included_by: feat__log_and_trace
    :security: YES
    :safety: ASIL_B
    :status: valid
