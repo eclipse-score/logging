@@ -1,13 +1,13 @@
 # default owners
-* @antonkri @pawelrutkaq @arsibo @rmaddikery @hoppe-and-dreams
+* @antonkri @pawelrutkaq @arsibo @rmaddikery @hoppe-and-dreams @RSingh1511
 
 # datarouter owners
-/score/datarouter @antonkri @4og @rmaddikery @hoppe-and-dreams
+/score/datarouter @antonkri @4og @rmaddikery @hoppe-and-dreams @RSingh1511
 
 # mw/log owners
-/score/mw/common_features.bzl @antonkri @4og @rmaddikery @hoppe-and-dreams
+/score/mw/common_features.bzl @antonkri @4og @rmaddikery @hoppe-and-dreams @RSingh1511
 
-/score/mw/log @antonkri @4og @rmaddikery @hoppe-and-dreams
+/score/mw/log @antonkri @4og @rmaddikery @hoppe-and-dreams @RSingh1511
 
 # mw/log rust mw_logger owners (more specific rule overrides general rule above)
 /score/mw/log/rust @pawelrutkaq @arkjedrz
