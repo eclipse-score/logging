@@ -115,7 +115,7 @@ class SocketServer
 
     static score::mw::log::NvConfig LoadNvConfig(
         score::mw::log::Logger& stats_logger,
-        const std::string& config_path = "/bmw/platform/opt/datarouter/etc/class-id.json");
+        const std::string& config_path = "/opt/datarouter/etc/class-id.json");
 
     static void RunEventLoop(const std::atomic_bool& exit_requested,
                              DataRouter& router,
