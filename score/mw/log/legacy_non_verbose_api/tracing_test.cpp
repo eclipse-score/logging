@@ -491,6 +491,44 @@ TEST(TraceFixtureTest, TraceInfoFunctionCallsTraceLevel)
     EXPECT_EQ(true, logger.EnabledAt(score::platform::LogLevel::kInfo));
 }
 
+TEST(LoggerRegistration, EcuAndAppIdsHaveFixedWidthFields)
+{
+    std::vector<Byte> even(1024U);
+    std::vector<Byte> odd(1024U);
+    SharedData shared{};
+    shared.control_block.control_block_even.data = {even.data(), even.size()};
+    shared.control_block.control_block_odd.data = {odd.data(), odd.size()};
+    shared.control_block.switch_count_points_active_for_writing = 1U;
+
+    AlternatingReadOnlyReader alternating_reader{shared.control_block,
+                                                 shared.control_block.control_block_even.data,
+                                                 shared.control_block.control_block_odd.data};
+    SharedMemoryReader reader{shared, std::move(alternating_reader), []() noexcept {}};
+    SharedMemoryWriter writer{shared, []() noexcept {}};
+
+    Configuration config;
+    config.SetEcuId("AB");
+    config.SetAppId("APPX");
+    score::platform::Logger logger{config, NvConfigFactory::CreateEmpty(), std::move(writer)};
+
+    ASSERT_TRUE(logger.RegisterType<score::logging::FileTransferEntry>().has_value());
+    const auto acquired = logger.GetSharedMemoryWriter().ReadAcquire();
+    ASSERT_TRUE(reader.NotifyAcquisitionSetReader(acquired).has_value());
+
+    std::string registration;
+    const auto read_result = reader.Read(
+        [&registration](const TypeRegistration& entry) noexcept {
+            registration.assign(entry.registration_data.data(), entry.registration_data.size());
+        },
+        [](const SharedMemoryRecord&) noexcept {});
+    ASSERT_TRUE(read_result.has_value());
+
+    ASSERT_GE(registration.size(), 12U);
+    EXPECT_EQ(registration.substr(0U, 4U), std::string(4U, '\0'));
+    EXPECT_EQ(registration.substr(4U, 4U), std::string("AB\0\0", 4U));
+    EXPECT_EQ(registration.substr(8U, 4U), "APPX");
+}
+
 }  // namespace
 }  // namespace detail
 }  // namespace log

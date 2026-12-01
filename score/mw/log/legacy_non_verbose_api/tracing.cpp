@@ -65,7 +65,8 @@ Logger::Logger(const score::cpp::optional<const score::mw::log::detail::Configur
     auto* app_prefix_iter = app_prefix_.begin();
     static_assert(kIdsize < static_cast<std::size_t>(std::numeric_limits<int32_t>::max()), "Unsupported length!");
     std::advance(app_prefix_iter, static_cast<int32_t>(kIdsize));
-    app_prefix_iter = std::copy(config_.GetEcuId().begin(), config_.GetEcuId().end(), app_prefix_iter);
+    std::ignore = std::copy(config_.GetEcuId().begin(), config_.GetEcuId().end(), app_prefix_iter);
+    std::advance(app_prefix_iter, static_cast<int32_t>(kIdsize));
     std::ignore = std::copy(config_.GetAppId().begin(), config_.GetAppId().end(), app_prefix_iter);
 }
 
