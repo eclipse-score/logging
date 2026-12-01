@@ -105,6 +105,19 @@ git_override(
     remote = "https://github.com/bmw-software-engineering/trlc.git",
 )
 
+# S-CORE Warning Features
+# score_bazel_cpp_toolchains >= 1.0.0 no longer defines warning features; the
+# policy-owned ones from score_cpp_policies are injected here. They are only
+# made known: the warning level is enabled in REPO.bazel (this repository's
+# code only) and -Werror in .bazelrc (root module builds only).
+_WARNING_FEATURES = [
+    "@score_cpp_policies//warnings/gcc/features:all_wall_warnings",
+    "@score_cpp_policies//warnings/gcc/features:minimal_warnings",
+    "@score_cpp_policies//warnings/gcc/features:strict_warnings",
+    "@score_cpp_policies//warnings/gcc/features:warnings_as_errors",
+]
+# end S-CORE Warning Features
+
 # S-CORE Sanitizer Features
 # These features are shared by GCC and Clang. The toolchain adds its own
 # UBSan variant, which implies the base feature and supplies the correct link flags.
@@ -124,6 +137,7 @@ _LINUX_GCC_SANITIZER_FEATURES = _SANITIZER_FEATURES + [
 gcc = use_extension("@score_bazel_cpp_toolchains//extensions:gcc.bzl", "gcc", dev_dependency = True)
 gcc.toolchain(
     name = "score_qcc_aarch64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     sdp_version = "8.0.0",
     target_cpu = "aarch64",
     target_os = "qnx",
@@ -132,7 +146,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_gcc_aarch64_toolchain",
-    extra_known_features = _LINUX_GCC_SANITIZER_FEATURES,
+    extra_known_features = _WARNING_FEATURES + _LINUX_GCC_SANITIZER_FEATURES,
     target_cpu = "aarch64",
     target_os = "linux",
     use_default_package = True,
@@ -140,7 +154,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_gcc_x86_64_toolchain",
-    extra_known_features = _LINUX_GCC_SANITIZER_FEATURES,
+    extra_known_features = _WARNING_FEATURES + _LINUX_GCC_SANITIZER_FEATURES,
     target_cpu = "x86_64",
     target_os = "linux",
     use_default_package = True,
@@ -148,6 +162,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_qcc_x86_64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     sdp_version = "8.0.0",
     target_cpu = "x86_64",
     target_os = "qnx",
@@ -156,6 +171,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_ebclfsa_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "ebclfsa",
     sdk_version = "2.0.0-beta2",
     target_cpu = "aarch64",
@@ -164,6 +180,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_autosd10_x86_64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "autosd10",
     target_cpu = "x86_64",
     target_os = "linux",
@@ -171,6 +188,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_autosd10_aarch64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "autosd10",
     target_cpu = "aarch64",
     target_os = "linux",
