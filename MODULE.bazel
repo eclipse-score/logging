@@ -278,26 +278,14 @@ python.toolchain(
 
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
 bazel_dep(name = "rapidjson", version = "1.1.0.bcr.20241007")
-bazel_dep(name = "score_baselibs", version = "0.2.20")
-bazel_dep(name = "score_communication", version = "0.6.0")
-
-single_version_override(
+bazel_dep(name = "score_baselibs")
+git_override(
     module_name = "score_baselibs",
-    patch_strip = 1,
-    patches = [
-        # Export the AoU requirements file so downstream repos can consume it directly.
-        "//third_party/score_baselibs:0001-logging-export-aou-requirements.patch",
-        # The logging BUILD loads score_tooling, so it must be visible to downstream consumers.
-        "//third_party/score_baselibs:0002-score-tooling-non-dev-dependency.patch",
-        # feat__tracing / feat__logging were merged into feat__log_and_trace in score_platform.
-        # Retarget the belongs_to links (same change as upstream baselibs 17fc9ec249) so the
-        # standalone needs_json build does not fail on unknown links.
-        "//third_party/score_baselibs:0003-retarget-tracing-to-log-and-trace.patch",
-        "//third_party/score_baselibs:0004-retarget-logging-to-log-and-trace.patch",
-    ],
-    # Apply the MODULE.bazel patch only to this version, including transitive requests.
-    version = "0.2.20",
+    commit = "80eeb0ede91bd49e84beb3bc5590f2d378de1854",
+    remote = "https://github.com/eclipse-score/baselibs.git",
 )
+
+bazel_dep(name = "score_communication", version = "0.6.0")
 
 # Rust dependencies
 
