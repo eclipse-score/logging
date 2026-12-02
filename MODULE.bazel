@@ -289,6 +289,11 @@ single_version_override(
         "//third_party/score_baselibs:0001-logging-export-aou-requirements.patch",
         # The logging BUILD loads score_tooling, so it must be visible to downstream consumers.
         "//third_party/score_baselibs:0002-score-tooling-non-dev-dependency.patch",
+        # feat__tracing / feat__logging were merged into feat__log_and_trace in score_platform.
+        # Retarget the belongs_to links (same change as upstream baselibs 17fc9ec249) so the
+        # standalone needs_json build does not fail on unknown links.
+        "//third_party/score_baselibs:0003-retarget-tracing-to-log-and-trace.patch",
+        "//third_party/score_baselibs:0004-retarget-logging-to-log-and-trace.patch",
     ],
     # Apply the MODULE.bazel patch only to this version, including transitive requests.
     version = "0.2.20",
