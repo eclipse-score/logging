@@ -514,7 +514,7 @@
                   
   <section id="component-architecture">
 <span id="id1"></span><h1>Component Architecture<a class="headerlink" href="#component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-9ad87e5c">
+<div class="need_container docutils container" id="SNCB-af49e84a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__mw_log_backend_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -533,7 +533,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__component_arch">wp__component_arch</a></span></span></div>
 </span></div>
@@ -580,7 +581,7 @@
 <p>The components are designed to cover the expectations from the feature architecture
 (i.e. if already exists a definition it should be taken over and enriched).</p>
 <p>A component can optional also consist of lower level components to further structure the architecture. The component and its static views can also optionally use interfaces provided by other components.</p>
-<div class="need_container docutils container" id="SNCB-30b00a77">
+<div class="need_container docutils container" id="SNCB-88841a42">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__mw_log_backend">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -599,7 +600,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/log_and_trace/architecture/index.html#feat__log_and_trace">feat__log_and_trace</a></span></span></div>
 <div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="#comp_arc_sta__log__sv" title="comp__mw_log_backend">comp_arc_sta__log__sv</a></span></span></div>
@@ -627,7 +629,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e15298f9">
+<div class="need_container docutils container" id="SNCB-67eb0e28">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__log__sv">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -646,7 +648,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#comp__mw_log_backend" title="comp_arc_sta__log__sv">comp__mw_log_backend</a></span></span></div>
 <div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="../requirements/requirements.html#comp_req__log__autosar_log_trace_spec" title="comp_arc_sta__log__sv">comp_req__log__autosar_log_trace_spec</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__avoid_locks" title="comp_arc_sta__log__sv">comp_req__log__avoid_locks</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__avoid_signal_processing" title="comp_arc_sta__log__sv">comp_req__log__avoid_signal_processing</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__cross_locking" title="comp_arc_sta__log__sv">comp_req__log__cross_locking</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__dlt_verbose_mode" title="comp_arc_sta__log__sv">comp_req__log__dlt_verbose_mode</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__file_backend_activation" title="comp_arc_sta__log__sv">comp_req__log__file_backend_activation</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__file_descriptor_flags" title="comp_arc_sta__log__sv">comp_req__log__file_descriptor_flags</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__forward_to_system_logger" title="comp_arc_sta__log__sv">comp_req__log__forward_to_system_logger</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__index_size_checking" title="comp_arc_sta__log__sv">comp_req__log__index_size_checking</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__local_allocation_strategy" title="comp_arc_sta__log__sv">comp_req__log__local_allocation_strategy</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__memory_bound_checking" title="comp_arc_sta__log__sv">comp_req__log__memory_bound_checking</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__shm_file_permissions" title="comp_arc_sta__log__sv">comp_req__log__shm_file_permissions</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__system_backend_activation" title="comp_arc_sta__log__sv">comp_req__log__system_backend_activation</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__log__write_to_local_file" title="comp_arc_sta__log__sv">comp_req__log__write_to_local_file</a></span></span></div>
@@ -680,7 +683,7 @@
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-e7098366">
+<div class="need_container docutils container" id="SNCB-916f7bae">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__logging__shared_memory">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -699,7 +702,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">fulfils: <span class="fulfils"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/log_and_trace/requirements/index.html#feat_req__logging__asil_support">feat_req__logging__asil_support</a></span></span></div>
 <div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__mw_log_backend" title="logic_arc_int__logging__shared_memory">comp__mw_log_backend</a></span></span></div>
@@ -729,7 +733,7 @@ see <a class="reference internal" href="#logic_arc_int__logging__datarouter_msg_
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0cc903b1">
+<div class="need_container docutils container" id="SNCB-e66544e2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__logging__datarouter_msg_client">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -748,7 +752,8 @@ see <a class="reference internal" href="#logic_arc_int__logging__datarouter_msg_
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">fulfils: <span class="fulfils"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/log_and_trace/requirements/index.html#feat_req__logging__asil_support">feat_req__logging__asil_support</a></span></span></div>
 <div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__mw_log_backend" title="logic_arc_int__logging__datarouter_msg_client">comp__mw_log_backend</a></span></span></div>
