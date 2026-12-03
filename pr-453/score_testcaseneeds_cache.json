@@ -10,8 +10,8 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_arc_sta__data_router__sv, comp_arc_dyn__data_router__message_processing, comp_arc_sta__log__sv, comp_arc_dyn__log__datarouter_log_call, comp_arc_sta__log__static_view, comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory",
-    "FullyVerifies": "comp_req__log__send_to_datarouter, comp_req__log__autosar_log_trace_spec, comp_req__log__dlt_verbose_mode, comp_req__log__memory_bound_checking"
+    "PartiallyVerifies": "comp_arc_dyn__data_router__message_processing, comp_arc_sta__log__sv, comp_arc_dyn__log__datarouter_log_call, comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory",
+    "FullyVerifies": "comp_arc_sta__data_router__sv, comp_arc_sta__log__static_view, comp_req__log__send_to_datarouter, comp_req__log__autosar_log_trace_spec, comp_req__log__dlt_verbose_mode, comp_req__log__memory_bound_checking"
   },
   {
     "name": "test_mw_log_console_logging",
@@ -24,8 +24,8 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": "comp_arc_sta__log__static_view, comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_console_logging, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory, comp_arc_dyn__log__cpp_slot_drainer_sequence, comp_arc_dyn__log__cpp_slot_drainer_flush",
-    "FullyVerifies": "feat_req__logging__log_sinks_console"
+    "PartiallyVerifies": "comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory, comp_arc_dyn__log__cpp_slot_drainer_sequence, comp_arc_dyn__log__cpp_slot_drainer_flush",
+    "FullyVerifies": "comp_arc_sta__log__static_view, comp_arc_sta__log__cpp_console_logging, feat_req__logging__log_sinks_console"
   },
   {
     "name": "test_mw_log_file_logging",
@@ -220,8 +220,8 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": "comp_arc_sta__data_router__sv, comp_arc_dyn__data_router__message_processing, comp_arc_dyn__data_router__message_filtering",
-    "FullyVerifies": "comp_req__data_router__dlt_message_filtering"
+    "PartiallyVerifies": null,
+    "FullyVerifies": "comp_arc_sta__data_router__sv, comp_arc_dyn__data_router__message_processing, comp_arc_dyn__data_router__message_filtering, comp_req__data_router__dlt_message_filtering"
   },
   {
     "name": "UnixDomainCommonTestFixture__Constructor_unix_domain_common",
