@@ -27,6 +27,7 @@ limitation -- build-verified locally, relies on CI for the actual pass/fail.
 import logging
 import time
 
+from attribute_plugin import add_test_properties
 from logging_plugin import download_dlt
 
 LOGGER = logging.getLogger(__name__)
@@ -37,6 +38,11 @@ DEFAULT_MESSAGE = "default message text for example log generating application"
 _POST_EXIT_WAIT_SEC = 5
 
 
+@add_test_properties(
+    partially_verifies=["comp_arc_dyn__data_router__client_session"],
+    test_type="interface-test",
+    derivation_technique="design-analysis",
+)
 def test_logging_detached_logs(target, datarouter_on_target, dlt_capture):
     """Verify DataRouter retrieves logs from a client that exits immediately."""
     with dlt_capture() as receiver:

@@ -74,7 +74,18 @@ VALUES_TO_CHECK_CONSOLE = [
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_dyn__data_router__message_processing",
+        "comp_arc_sta__log__sv",
+        "comp_arc_dyn__log__datarouter_log_call",
+        "comp_arc_sta__log__cpp_recorders",
+        "comp_arc_sta__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_recorder_factory",
+    ],
     fully_verifies=[
+        "comp_arc_sta__data_router__sv",
+        "comp_arc_sta__log__static_view",
         "comp_req__log__send_to_datarouter",
         "comp_req__log__autosar_log_trace_spec",
         "comp_req__log__dlt_verbose_mode",
@@ -106,7 +117,17 @@ def test_mw_log_remote_logging(target, datarouter_on_target, dlt_capture):
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_sta__log__cpp_recorders",
+        "comp_arc_sta__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_recorder_factory",
+        "comp_arc_dyn__log__cpp_slot_drainer_sequence",
+        "comp_arc_dyn__log__cpp_slot_drainer_flush",
+    ],
     fully_verifies=[
+        "comp_arc_sta__log__static_view",
+        "comp_arc_sta__log__cpp_console_logging",
         "feat_req__logging__log_sinks_console",
     ],
     test_type="requirements-based",
@@ -130,6 +151,12 @@ def test_mw_log_console_logging(target, datarouter_on_target):
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_sta__log__cpp_recorders",
+        "comp_arc_sta__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_backend_registration",
+        "comp_arc_dyn__log__cpp_recorder_factory",
+    ],
     fully_verifies=[
         "comp_req__log__autosar_log_trace_spec",
         "comp_req__log__dlt_verbose_mode",

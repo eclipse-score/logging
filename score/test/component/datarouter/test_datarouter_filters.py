@@ -40,7 +40,12 @@ TOTAL_NONVERBOSE_MESSAGES = 11
 
 
 @add_test_properties(
-    fully_verifies=["comp_req__data_router__dlt_message_filtering"],
+    fully_verifies=[
+        "comp_arc_sta__data_router__sv",
+        "comp_arc_dyn__data_router__message_processing",
+        "comp_arc_dyn__data_router__message_filtering",
+        "comp_req__data_router__dlt_message_filtering",
+    ],
     test_type="requirements-based",
     derivation_technique="equivalence-classes",
 )

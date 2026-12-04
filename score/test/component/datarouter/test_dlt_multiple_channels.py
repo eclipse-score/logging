@@ -93,6 +93,10 @@ def _upload_log_channels(target, remote_path):
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_sta__data_router__sv",
+        "comp_arc_dyn__data_router__message_filtering",
+    ],
     fully_verifies=[
         "comp_req__data_router__dlt_multiple_channels",
         "comp_req__data_router__dlt_channel_config",

@@ -63,6 +63,14 @@ def _verify_kfile_messages(target, expected):
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_sta__log__sv",
+        "comp_arc_sta__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_recorder_factory",
+        "comp_arc_dyn__log__cpp_slot_drainer_sequence",
+        "comp_arc_dyn__log__cpp_slot_drainer_flush",
+    ],
     fully_verifies=["comp_req__log__file_backend_activation"],
     test_type="requirements-based",
     derivation_technique="equivalence-classes",
@@ -87,6 +95,11 @@ def test_mw_log_kfile(target, datarouter_on_target, dlt_capture):
 
 
 @add_test_properties(
+    partially_verifies=[
+        "comp_arc_dyn__log__cpp_slot_allocation",
+        "comp_arc_dyn__log__cpp_slot_drainer_sequence",
+        "comp_arc_dyn__log__cpp_slot_drainer_flush",
+    ],
     fully_verifies=["comp_req__log__file_backend_activation"],
     test_type="requirements-based",
     derivation_technique="equivalence-classes",
