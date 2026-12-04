@@ -4,6 +4,10 @@
     "url": "https://eclipse-score.github.io/logging/main/"
   },
   {
+    "version": "pr-453",
+    "url": "https://eclipse-score.github.io/logging/pr-453/"
+  },
+  {
     "version": "pr-462",
     "url": "https://eclipse-score.github.io/logging/pr-462/"
   },
@@ -14,9 +18,5 @@
   {
     "version": "pr-84",
     "url": "https://eclipse-score.github.io/logging/pr-84/"
-  },
-  {
-    "version": "pr-453",
-    "url": "https://eclipse-score.github.io/logging/pr-453/"
   }
 ]
