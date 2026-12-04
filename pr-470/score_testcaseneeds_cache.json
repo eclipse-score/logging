@@ -10,13 +10,13 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
-    "FullyVerifies": "comp_req__log__send_to_datarouter, comp_req__log__autosar_log_trace_spec, comp_req__log__dlt_verbose_mode, comp_req__log__memory_bound_checking"
+    "PartiallyVerifies": "comp_arc_dyn__data_router__message_processing, comp_arc_sta__log__sv, comp_arc_dyn__log__datarouter_log_call, comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory",
+    "FullyVerifies": "comp_arc_sta__data_router__sv, comp_arc_sta__log__static_view, comp_req__log__send_to_datarouter, comp_req__log__autosar_log_trace_spec, comp_req__log__dlt_verbose_mode, comp_req__log__memory_bound_checking"
   },
   {
     "name": "test_mw_log_console_logging",
     "file": "score/test/component/mw_log/test_mw_log.py",
-    "line": "108",
+    "line": "119",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -24,13 +24,13 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
-    "FullyVerifies": "feat_req__logging__log_sinks_console"
+    "PartiallyVerifies": "comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory, comp_arc_dyn__log__cpp_slot_drainer_sequence, comp_arc_dyn__log__cpp_slot_drainer_flush",
+    "FullyVerifies": "comp_arc_sta__log__static_view, comp_arc_sta__log__cpp_console_logging, feat_req__logging__log_sinks_console"
   },
   {
     "name": "test_mw_log_file_logging",
     "file": "score/test/component/mw_log/test_mw_log.py",
-    "line": "132",
+    "line": "153",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -38,7 +38,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_sta__log__cpp_recorders, comp_arc_sta__log__cpp_backend_registration, comp_arc_dyn__log__cpp_backend_registration, comp_arc_dyn__log__cpp_recorder_factory",
     "FullyVerifies": "comp_req__log__autosar_log_trace_spec, comp_req__log__dlt_verbose_mode"
   },
   {
@@ -52,7 +52,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_sta__log__cpp_configuration, comp_arc_dyn__log__cpp_configuration, comp_arc_dyn__log__cpp_wait_free_stack",
     "FullyVerifies": "comp_req__log__inactive_logstream, comp_req__log__memory_bound_checking"
   },
   {
@@ -66,13 +66,13 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_sta__log__sv, comp_arc_sta__log__cpp_configuration, comp_arc_dyn__log__cpp_configuration, comp_arc_dyn__log__cpp_recorder_factory, comp_arc_dyn__log__cpp_slot_drainer_sequence, comp_arc_dyn__log__cpp_slot_drainer_flush",
     "FullyVerifies": "comp_req__log__file_backend_activation"
   },
   {
     "name": "test_mw_log_kfile_multiple_threads",
     "file": "score/test/component/mw_log/test_mw_log_kfile.py",
-    "line": "89",
+    "line": "97",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -80,21 +80,21 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_dyn__log__cpp_slot_allocation, comp_arc_dyn__log__cpp_slot_drainer_sequence, comp_arc_dyn__log__cpp_slot_drainer_flush",
     "FullyVerifies": "comp_req__log__file_backend_activation"
   },
   {
     "name": "test_filetransfer",
     "file": "score/test/component/datarouter/test_filetransfer.py",
-    "line": "37",
+    "line": "38",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
     "url": "",
-    "TestType": null,
-    "DerivationTechnique": null,
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_dyn__data_router__message_processing",
     "FullyVerifies": null
   },
   {
@@ -122,7 +122,7 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_dyn__log__datarouter_connect",
     "FullyVerifies": "comp_req__data_router__dlt_server"
   },
   {
@@ -156,15 +156,15 @@
   {
     "name": "test_logging_detached_logs",
     "file": "score/test/component/datarouter/test_logging_detached_logs.py",
-    "line": "40",
+    "line": "41",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
     "url": "",
-    "TestType": null,
-    "DerivationTechnique": null,
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_dyn__data_router__client_session",
     "FullyVerifies": null
   },
   {
@@ -192,21 +192,21 @@
     "TestType": "requirements-based",
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_sta__data_router__sv, comp_arc_dyn__data_router__message_filtering",
     "FullyVerifies": "comp_req__data_router__dlt_multiple_channels, comp_req__data_router__dlt_channel_config"
   },
   {
     "name": "test_datarouter_when_app_disconnect_immediate",
     "file": "score/test/component/datarouter/test_safe_logging_ipc.py",
-    "line": "48",
+    "line": "49",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
     "url": "",
-    "TestType": null,
-    "DerivationTechnique": null,
+    "TestType": "interface-test",
+    "DerivationTechnique": "design-analysis",
     "result_text": "",
-    "PartiallyVerifies": null,
+    "PartiallyVerifies": "comp_arc_dyn__data_router__client_session",
     "FullyVerifies": null
   },
   {
@@ -221,7 +221,7 @@
     "DerivationTechnique": "equivalence-classes",
     "result_text": "",
     "PartiallyVerifies": null,
-    "FullyVerifies": "comp_req__data_router__dlt_message_filtering"
+    "FullyVerifies": "comp_arc_sta__data_router__sv, comp_arc_dyn__data_router__message_processing, comp_arc_dyn__data_router__message_filtering, comp_req__data_router__dlt_message_filtering"
   },
   {
     "name": "UnixDomainCommonTestFixture__Constructor_unix_domain_common",
