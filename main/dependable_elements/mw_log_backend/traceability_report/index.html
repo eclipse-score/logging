@@ -35,7 +35,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Feature Requirements" href="feature_requirements.html" />
+    <link rel="next" title="Assumed System Requirements" href="assumed_system_requirements.html" />
     <link rel="prev" title="Traceability" href="../traceability.html" /> 
 </head>
 
@@ -187,6 +187,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../traceability.html">Traceability</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">L.O.B.S.T.E.R. Traceability Report</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="assumed_system_requirements.html">Assumed System Requirements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="feature_requirements.html">Feature Requirements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="component_requirements.html">Component Requirements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="assumptions_of_use.html">Assumptions of Use</a></li>
@@ -227,23 +228,26 @@
   <section id="l-o-b-s-t-e-r-traceability-report">
 <h1>L.O.B.S.T.E.R. Traceability Report<a class="headerlink" href="#l-o-b-s-t-e-r-traceability-report" title="Link to this heading"></a></h1>
 <div class="line-block">
-<div class="line">Generated: 2026-12-07 06:41 UTC</div>
+<div class="line">Generated: 2026-12-07 12:38 UTC</div>
 <div class="line">LOBSTER Version: 1.0.6</div>
 </div>
 <p class="rubric">Tracing Policy</p>
-<div class="graphviz"><object data="../_images/graphviz-f9212616f1f03b7556baf27817cd7457c17659b2.svg" type="image/svg+xml" class="graphviz">
+<div class="graphviz"><object data="../_images/graphviz-b301f43c26119c533d45e1511f28639024d8a51f.svg" type="image/svg+xml" class="graphviz">
 <p class="warning">digraph tracing_policy {
    rankdir=TB;
    node [shape=box, style=filled, fontname=&quot;Helvetica&quot;, margin=&quot;0.3,0.1&quot;];
    edge [arrowhead=open];
 
+   &quot;Assumed System Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Feature Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Component Requirements&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
    &quot;Unit Test&quot; [fillcolor=&quot;#FF9800&quot;, fontcolor=&quot;white&quot;];
    &quot;Test Case Coverage&quot; [fillcolor=&quot;#FF9800&quot;, fontcolor=&quot;white&quot;];
    &quot;Architecture&quot; [fillcolor=&quot;#4CAF50&quot;, fontcolor=&quot;white&quot;];
    &quot;Assumptions of Use&quot; [fillcolor=&quot;#2196F3&quot;, fontcolor=&quot;white&quot;];
+   &quot;Feature Requirements&quot; -&gt; &quot;Assumed System Requirements&quot;;
    &quot;Component Requirements&quot; -&gt; &quot;Feature Requirements&quot;;
+   &quot;Component Requirements&quot; -&gt; &quot;Assumed System Requirements&quot;;
    &quot;Unit Test&quot; -&gt; &quot;Component Requirements&quot;;
    &quot;Test Case Coverage&quot; -&gt; &quot;Component Requirements&quot;;
    &quot;Architecture&quot; -&gt; &quot;Component Requirements&quot;;
@@ -264,32 +268,37 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="feature_requirements.html"><span class="doc">Feature Requirements</span></a></p></td>
-<td><p>22.4%</p></td>
-<td><p>11</p></td>
-<td><p>49</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="assumed_system_requirements.html"><span class="doc">Assumed System Requirements</span></a></p></td>
+<td><p>100.0%</p></td>
+<td><p>6</p></td>
+<td><p>6</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="component_requirements.html"><span class="doc">Component Requirements</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="feature_requirements.html"><span class="doc">Feature Requirements</span></a></p></td>
+<td><p>25.6%</p></td>
+<td><p>11</p></td>
+<td><p>43</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="component_requirements.html"><span class="doc">Component Requirements</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>14</p></td>
 <td><p>14</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="unit_test.html"><span class="doc">Unit Test</span></a></p></td>
 <td><p>13.3%</p></td>
 <td><p>31</p></td>
 <td><p>233</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="test_case_coverage.html"><span class="doc">Test Case Coverage</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="test_case_coverage.html"><span class="doc">Test Case Coverage</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>14</p></td>
 <td><p>14</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>1</p></td>
 <td><p>1</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="assumptions_of_use.html"><span class="doc">Assumptions of Use</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="assumptions_of_use.html"><span class="doc">Assumptions of Use</span></a></p></td>
 <td><p>100.0%</p></td>
 <td><p>5</p></td>
 <td><p>5</p></td>
@@ -500,44 +509,38 @@
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-61d7d4076fa5a791c1bf4c5bf3a551b116f1a5bc"><span class="std std-ref">WaitFreeLinearWriter:FailedAcquireShouldTerminateBuffer</span></a></p></li>
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-171118cf5880d569fa9965c61d106fe81aa55b2a"><span class="std std-ref">WaitFreeLinearWriter:FailedAcquireWithNoFreeSpaceShouldNotTerminateBuffer</span></a></p></li>
 <li><p>[MISSING — no upward trace] <a class="reference internal" href="unit_test.html#lobster-item-1eeda00329e0bf0e3eae02f240424c3aa9be12d8"><span class="std std-ref">WaitFreeLinearWriter:AcquireMoreThanMaximumShouldFail</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_LoggingSupport</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-479675ca42859bd4a9af20f83d6ed38daa073061"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_SafeLogAndTrace</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6abfc9f6c9b9584d0c76917c3a1faf75d3f1000a"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_SecureLogAndTrace</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-4febb9a966e85f572203bb0f5915eb0bf4999546"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_ErrorHandling</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_LogAndTraceConsistentBehaviour</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-d3522f633f62d45b1f9d6d09aeb77f60b074abd4"><span class="std std-ref">MwLogAssumedSystemRequirements.ASR_OverallGoalsEnableCooperation</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae"><span class="std std-ref">MwLogFeature.TimestampingLocal</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4"><span class="std std-ref">MwLogFeature.TimestampingOriginal</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98"><span class="std std-ref">MwLogFeature.TimestampingSync</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b"><span class="std std-ref">MwLogFeature.Prioritization</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581"><span class="std std-ref">MwLogFeature.EntityIdentifier</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a"><span class="std std-ref">MwLogFeature.FilteringEntityId</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3"><span class="std std-ref">MwLogFeature.MessageLossDetection</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b"><span class="std std-ref">MwLogFeature.MessageLossHandling</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714"><span class="std std-ref">MwLogFeature.ContextLogLevelActivation</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff"><span class="std std-ref">MwLogFeature.LogSourcesUserApp</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-75afab8534e650b792dd01973b2e06133b01878e"><span class="std std-ref">MwLogFeature.LogSourcesComponentPlatform</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c"><span class="std std-ref">MwLogFeature.LogSinksConsole</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a"><span class="std std-ref">MwLogFeature.LogSinksLocalFs</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6682a03c6abbd3c86356588d9db371afb11de855"><span class="std std-ref">MwLogFeature.LogSinksCloudDrive</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a"><span class="std std-ref">MwLogFeature.LogSinksNetwork</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35"><span class="std std-ref">MwLogFeature.LogSinksStdout</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-c3bfff067c540b07d4de24192a93df72385fb760"><span class="std std-ref">MwLogFeature.BootLogging</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce"><span class="std std-ref">MwLogFeature.ConfigLogLevel</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d"><span class="std std-ref">MwLogFeature.SinkDevice</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c"><span class="std std-ref">MwLogFeature.SinkMultipleDevice</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf"><span class="std std-ref">MwLogFeature.SinkStrategy</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-a2830940764a35e750c364e5da319b974669bee0"><span class="std std-ref">MwLogFeature.ConfigBufferSize</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8"><span class="std std-ref">MwLogFeature.ConfigStorageSize</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363"><span class="std std-ref">MwLogFeature.ConfigLogFilter</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd"><span class="std std-ref">MwLogFeature.ConfigEntityId</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f"><span class="std std-ref">MwLogFeature.ConfigFallback</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb"><span class="std std-ref">MwLogFeature.ConfigCustomTypes</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66"><span class="std std-ref">MwLogFeature.CompatibilitySupportedOs</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63"><span class="std std-ref">MwLogFeature.CompatibilitySupportedLanguages</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c"><span class="std std-ref">MwLogFeature.ResourceConsumptionStorage</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f"><span class="std std-ref">MwLogFeature.ResourceConsumptionCommChannel</span></a></p></li>
-<li><p>[MISSING — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f"><span class="std std-ref">MwLogFeature.QosMessageHandling</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae"><span class="std std-ref">MwLogFeature.TimestampingLocal</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4"><span class="std std-ref">MwLogFeature.TimestampingOriginal</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98"><span class="std std-ref">MwLogFeature.TimestampingSync</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b"><span class="std std-ref">MwLogFeature.Prioritization</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581"><span class="std std-ref">MwLogFeature.EntityIdentifier</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a"><span class="std std-ref">MwLogFeature.FilteringEntityId</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3"><span class="std std-ref">MwLogFeature.MessageLossDetection</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b"><span class="std std-ref">MwLogFeature.MessageLossHandling</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714"><span class="std std-ref">MwLogFeature.ContextLogLevelActivation</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff"><span class="std std-ref">MwLogFeature.LogSourcesUserApp</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-75afab8534e650b792dd01973b2e06133b01878e"><span class="std std-ref">MwLogFeature.LogSourcesComponentPlatform</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c"><span class="std std-ref">MwLogFeature.LogSinksConsole</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a"><span class="std std-ref">MwLogFeature.LogSinksLocalFs</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6682a03c6abbd3c86356588d9db371afb11de855"><span class="std std-ref">MwLogFeature.LogSinksCloudDrive</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a"><span class="std std-ref">MwLogFeature.LogSinksNetwork</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35"><span class="std std-ref">MwLogFeature.LogSinksStdout</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-c3bfff067c540b07d4de24192a93df72385fb760"><span class="std std-ref">MwLogFeature.BootLogging</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce"><span class="std std-ref">MwLogFeature.ConfigLogLevel</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d"><span class="std std-ref">MwLogFeature.SinkDevice</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c"><span class="std std-ref">MwLogFeature.SinkMultipleDevice</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf"><span class="std std-ref">MwLogFeature.SinkStrategy</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-a2830940764a35e750c364e5da319b974669bee0"><span class="std std-ref">MwLogFeature.ConfigBufferSize</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8"><span class="std std-ref">MwLogFeature.ConfigStorageSize</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363"><span class="std std-ref">MwLogFeature.ConfigLogFilter</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd"><span class="std std-ref">MwLogFeature.ConfigEntityId</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f"><span class="std std-ref">MwLogFeature.ConfigFallback</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb"><span class="std std-ref">MwLogFeature.ConfigCustomTypes</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66"><span class="std std-ref">MwLogFeature.CompatibilitySupportedOs</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63"><span class="std std-ref">MwLogFeature.CompatibilitySupportedLanguages</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c"><span class="std std-ref">MwLogFeature.ResourceConsumptionStorage</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f"><span class="std std-ref">MwLogFeature.ResourceConsumptionCommChannel</span></a></p></li>
+<li><p>[PARTIAL — no trace to: Component Requirements] <a class="reference internal" href="feature_requirements.html#lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f"><span class="std std-ref">MwLogFeature.QosMessageHandling</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
@@ -552,7 +555,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../traceability.html" class="btn btn-neutral float-left" title="Traceability" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="feature_requirements.html" class="btn btn-neutral float-right" title="Feature Requirements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="assumed_system_requirements.html" class="btn btn-neutral float-right" title="Assumed System Requirements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

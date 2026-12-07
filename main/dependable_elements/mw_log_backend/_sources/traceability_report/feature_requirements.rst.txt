@@ -1,179 +1,13 @@
 Feature Requirements
 ====================
 
-**Coverage:** 22.4% (11 of 49 items OK)
-
-.. _lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_LoggingSupport
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The platform shall support Diagnostic Log and Trace (DLT) / Logcat format as well as logging of early startup events.
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:21:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L21>`__
-
-.. _lobster-item-479675ca42859bd4a9af20f83d6ed38daa073061:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_SafeLogAndTrace
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The platform shall provide a Log and Trace infrastructure supporting the highest ASIL level, guaranteeing freedom from interference (FFI) with regard to the calling components.
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:29:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L29>`__
-
-.. _lobster-item-6abfc9f6c9b9584d0c76917c3a1faf75d3f1000a:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_SecureLogAndTrace
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The information exchanged between applications and the Logging and Tracing components shall be protected against unauthorized access and manipulation. The platform shall provide mechanisms to ensure confidentiality, integrity, and authenticity of the exchanged information.
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:37:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L37>`__
-
-.. _lobster-item-4febb9a966e85f572203bb0f5915eb0bf4999546:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_ErrorHandling
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      (C++) exceptions shall not be used for error handling.
-      The best way to deal with errors is to try to resolve those component internally. If not possible the caller of the function shall be notified of the error.
-      For (error) returns there is a specific library to be used in S-CORE, it is the score::Result library which is part of
-      the Base Libraries feature.
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:45:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L45>`__
-
-.. _lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_LogAndTraceConsistentBehaviour
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      All Log and Trace functionality used in the context of customer functionality shall provide consistent behaviour.
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:55:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L55>`__
-
-.. _lobster-item-d3522f633f62d45b1f9d6d09aeb77f60b074abd4:
-
-.. dropdown:: [MISSING] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_OverallGoalsEnableCooperation
-   :open:
-   :class-title: sd-bg-danger sd-text-white
-
-   .. pull-quote::
-
-      The SW-platform shall where possible be based on existing standards (e.g. network
-      protocols).
-
-   .. raw:: html
-
-      <hr>
-
-   **Traces to:**
-
-   .. card::
-      :class-card: lobster-issue-card
-
-      * missing reference to Component Requirements
-
-   .. raw:: html
-
-      <hr>
-
-   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:63:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L63>`__
+**Coverage:** 25.6% (11 of 43 items OK)
 
 .. _lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.TimestampingLocal
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.TimestampingLocal
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -194,13 +28,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:22:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L22>`__
 
 .. _lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.TimestampingOriginal
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.TimestampingOriginal
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -221,13 +63,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:30:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L30>`__
 
 .. _lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.TimestampingSync
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.TimestampingSync
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -249,13 +99,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:38:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L38>`__
 
 .. _lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.Prioritization
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.Prioritization
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -277,13 +135,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:55:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L55>`__
 
 .. _lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.EntityIdentifier
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.EntityIdentifier
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -305,13 +171,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:73:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L73>`__
 
 .. _lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.FilteringEntityId
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.FilteringEntityId
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -332,13 +206,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:90:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L90>`__
 
 .. _lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.MessageLossDetection
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.MessageLossDetection
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -359,13 +241,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:98:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L98>`__
 
 .. _lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.MessageLossHandling
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.MessageLossHandling
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -387,13 +277,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:106:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L106>`__
 
 .. _lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ContextLogLevelActivation
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ContextLogLevelActivation
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -415,13 +313,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:115:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L115>`__
 
 .. _lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSourcesUserApp
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSourcesUserApp
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -442,13 +348,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:124:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L124>`__
 
 .. _lobster-item-75afab8534e650b792dd01973b2e06133b01878e:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSourcesComponentPlatform
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSourcesComponentPlatform
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -470,13 +384,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:132:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L132>`__
 
 .. _lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSinksConsole
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSinksConsole
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -497,13 +419,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:141:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L141>`__
 
 .. _lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSinksLocalFs
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSinksLocalFs
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -524,13 +454,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:149:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L149>`__
 
 .. _lobster-item-6682a03c6abbd3c86356588d9db371afb11de855:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSinksCloudDrive
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSinksCloudDrive
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -552,13 +490,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:157:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L157>`__
 
 .. _lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSinksNetwork
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSinksNetwork
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -580,13 +526,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:166:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L166>`__
 
 .. _lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.LogSinksStdout
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.LogSinksStdout
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -608,13 +562,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:175:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L175>`__
 
 .. _lobster-item-c3bfff067c540b07d4de24192a93df72385fb760:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.BootLogging
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.BootLogging
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -636,13 +598,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:184:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L184>`__
 
 .. _lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigLogLevel
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigLogLevel
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -663,13 +633,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:193:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L193>`__
 
 .. _lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.SinkDevice
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.SinkDevice
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -690,13 +668,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:201:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L201>`__
 
 .. _lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.SinkMultipleDevice
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.SinkMultipleDevice
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -717,13 +703,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:209:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L209>`__
 
 .. _lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.SinkStrategy
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.SinkStrategy
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -744,13 +738,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:217:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L217>`__
 
 .. _lobster-item-a2830940764a35e750c364e5da319b974669bee0:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigBufferSize
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigBufferSize
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -771,13 +773,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:225:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L225>`__
 
 .. _lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigStorageSize
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigStorageSize
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -798,13 +808,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:233:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L233>`__
 
 .. _lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigLogFilter
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigLogFilter
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -825,13 +843,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:250:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L250>`__
 
 .. _lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigEntityId
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigEntityId
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -852,13 +878,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:258:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L258>`__
 
 .. _lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigFallback
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigFallback
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -880,13 +914,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:275:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L275>`__
 
 .. _lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ConfigCustomTypes
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ConfigCustomTypes
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -907,13 +949,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:284:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L284>`__
 
 .. _lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.CompatibilitySupportedOs
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.CompatibilitySupportedOs
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -935,13 +985,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:302:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L302>`__
 
 .. _lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.CompatibilitySupportedLanguages
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.CompatibilitySupportedLanguages
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -962,13 +1020,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:311:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L311>`__
 
 .. _lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ResourceConsumptionStorage
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ResourceConsumptionStorage
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -989,13 +1055,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:319:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L319>`__
 
 .. _lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.ResourceConsumptionCommChannel
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.ResourceConsumptionCommChannel
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -1017,13 +1091,21 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:327:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L327>`__
 
 .. _lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f:
 
-.. dropdown:: [MISSING] TRLC Featreq MwLogFeature.QosMessageHandling
+.. dropdown:: [PARTIAL] TRLC Featreq MwLogFeature.QosMessageHandling
    :open:
-   :class-title: sd-bg-danger sd-text-white
+   :class-title: sd-bg-warning
 
    .. pull-quote::
 
@@ -1040,6 +1122,14 @@ Feature Requirements
       :class-card: lobster-issue-card
 
       * missing reference to Component Requirements
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1063,6 +1153,14 @@ Feature Requirements
    **Traces to:**
 
    * :ref:`MwLog.AutosarLogTraceSpec <lobster-item-983a22b6905837b1aaa6899ad9c655553f115a0f>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1092,6 +1190,14 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:64:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L64>`__
 
 .. _lobster-item-df8e2dbb357e00fcb7e43674549208a3228fbd74:
@@ -1110,6 +1216,14 @@ Feature Requirements
    **Traces to:**
 
    * :ref:`MwLog.InactiveLogStreamBehavior <lobster-item-a4a883d0188ce9e31168d4aae9f9683f2bde6439>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1139,6 +1253,14 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:241:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L241>`__
 
 .. _lobster-item-a88495ae75cb1097e64d4fa98fc5bdae61c695df:
@@ -1158,6 +1280,14 @@ Feature Requirements
    **Traces to:**
 
    * :ref:`MwLog.SystemBackendActivation <lobster-item-c9cd5482c0049b64d91b1f53bf505fbdca20a050>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1189,6 +1319,14 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_ErrorHandling <lobster-item-4febb9a966e85f572203bb0f5915eb0bf4999546>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:291:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L291>`__
 
 .. _lobster-item-34aa173989a94b49318d1914c06c658c94ee5b70:
@@ -1209,6 +1347,15 @@ Feature Requirements
    * :ref:`MwLog.LocalAllocationStrategy <lobster-item-973e6c32f0a9ea6df9ced35cd5df3667f3d80b12>`
    * :ref:`MwLog.BoundedLoopExecution <lobster-item-ab77c02cb03c98149347622ca992c919b1a2c030>`
    * :ref:`MwLog.CrossLockingPrevention <lobster-item-532a3ea19ff52d3c56fcdfce276b0af8af68564e>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LogAndTraceConsistentBehaviour <lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645>`
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1238,6 +1385,15 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LogAndTraceConsistentBehaviour <lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645>`
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:347:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L347>`__
 
 .. _lobster-item-66cc23446562700dc9e1bb0cef92ef83ec9e47c9:
@@ -1257,6 +1413,15 @@ Feature Requirements
 
    * :ref:`MwLog.DltVerboseMode <lobster-item-3379e95a99d683504eb27583c0669e3532730a40>`
    * :ref:`MwLog.AutosarLogTraceSpec <lobster-item-983a22b6905837b1aaa6899ad9c655553f115a0f>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_OverallGoalsEnableCooperation <lobster-item-d3522f633f62d45b1f9d6d09aeb77f60b074abd4>`
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
 
    .. raw:: html
 
@@ -1287,6 +1452,15 @@ Feature Requirements
 
       <hr>
 
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_SecureLogAndTrace <lobster-item-6abfc9f6c9b9584d0c76917c3a1faf75d3f1000a>`
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
+
+   .. raw:: html
+
+      <hr>
+
    **Source:** `score/mw/log/requirements/feature\_requirements/feature\_requirements.trlc:380:18 <../../../../../../score/mw/log/requirements/feature_requirements/feature_requirements.trlc#L380>`__
 
 .. _lobster-item-ef6a394608be4aa475fd1a5391cc3add822ddbb3:
@@ -1311,6 +1485,14 @@ Feature Requirements
    * :ref:`MwLog.CrossLockingPrevention <lobster-item-532a3ea19ff52d3c56fcdfce276b0af8af68564e>`
    * :ref:`MwLog.IndexAndSizeChecking <lobster-item-325e97c01897aac1a8c60fc78a4851ba4853bcbe>`
    * :ref:`MwLog.MemoryBoundChecking <lobster-item-2418b8704dc0807bdc2ab9fca05cd33fb4e81ad3>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Derived from:**
+
+   * :ref:`MwLogAssumedSystemRequirements.ASR\_SafeLogAndTrace <lobster-item-479675ca42859bd4a9af20f83d6ed38daa073061>`
 
    .. raw:: html
 

@@ -2,7 +2,7 @@
 L.O.B.S.T.E.R. Traceability Report
 ##################################
 
-| Generated: 2026-12-07 06:41 UTC
+| Generated: 2026-12-07 12:38 UTC
 | LOBSTER Version: 1.0.6
 
 .. rubric:: Tracing Policy
@@ -14,13 +14,16 @@ L.O.B.S.T.E.R. Traceability Report
       node [shape=box, style=filled, fontname="Helvetica", margin="0.3,0.1"];
       edge [arrowhead=open];
    
+      "Assumed System Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Feature Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Component Requirements" [fillcolor="#2196F3", fontcolor="white"];
       "Unit Test" [fillcolor="#FF9800", fontcolor="white"];
       "Test Case Coverage" [fillcolor="#FF9800", fontcolor="white"];
       "Architecture" [fillcolor="#4CAF50", fontcolor="white"];
       "Assumptions of Use" [fillcolor="#2196F3", fontcolor="white"];
+      "Feature Requirements" -> "Assumed System Requirements";
       "Component Requirements" -> "Feature Requirements";
+      "Component Requirements" -> "Assumed System Requirements";
       "Unit Test" -> "Component Requirements";
       "Test Case Coverage" -> "Component Requirements";
       "Architecture" -> "Component Requirements";
@@ -36,10 +39,14 @@ L.O.B.S.T.E.R. Traceability Report
      - Coverage
      - OK Items
      - Total Items
+   * - :doc:`Assumed System Requirements <assumed_system_requirements>`
+     - 100.0%
+     - 6
+     - 6
    * - :doc:`Feature Requirements <feature_requirements>`
-     - 22.4%
+     - 25.6%
      - 11
-     - 49
+     - 43
    * - :doc:`Component Requirements <component_requirements>`
      - 100.0%
      - 14
@@ -265,44 +272,38 @@ L.O.B.S.T.E.R. Traceability Report
 * [MISSING — no upward trace] :ref:`WaitFreeLinearWriter:FailedAcquireShouldTerminateBuffer <lobster-item-61d7d4076fa5a791c1bf4c5bf3a551b116f1a5bc>`
 * [MISSING — no upward trace] :ref:`WaitFreeLinearWriter:FailedAcquireWithNoFreeSpaceShouldNotTerminateBuffer <lobster-item-171118cf5880d569fa9965c61d106fe81aa55b2a>`
 * [MISSING — no upward trace] :ref:`WaitFreeLinearWriter:AcquireMoreThanMaximumShouldFail <lobster-item-1eeda00329e0bf0e3eae02f240424c3aa9be12d8>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_LoggingSupport <lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_SafeLogAndTrace <lobster-item-479675ca42859bd4a9af20f83d6ed38daa073061>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_SecureLogAndTrace <lobster-item-6abfc9f6c9b9584d0c76917c3a1faf75d3f1000a>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_ErrorHandling <lobster-item-4febb9a966e85f572203bb0f5915eb0bf4999546>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_LogAndTraceConsistentBehaviour <lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogAssumedSystemRequirements.ASR\_OverallGoalsEnableCooperation <lobster-item-d3522f633f62d45b1f9d6d09aeb77f60b074abd4>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingLocal <lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingOriginal <lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingSync <lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.Prioritization <lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.EntityIdentifier <lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.FilteringEntityId <lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.MessageLossDetection <lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.MessageLossHandling <lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ContextLogLevelActivation <lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSourcesUserApp <lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSourcesComponentPlatform <lobster-item-75afab8534e650b792dd01973b2e06133b01878e>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksConsole <lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksLocalFs <lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksCloudDrive <lobster-item-6682a03c6abbd3c86356588d9db371afb11de855>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksNetwork <lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksStdout <lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.BootLogging <lobster-item-c3bfff067c540b07d4de24192a93df72385fb760>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigLogLevel <lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.SinkDevice <lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.SinkMultipleDevice <lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.SinkStrategy <lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigBufferSize <lobster-item-a2830940764a35e750c364e5da319b974669bee0>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigStorageSize <lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigLogFilter <lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigEntityId <lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigFallback <lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigCustomTypes <lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.CompatibilitySupportedOs <lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.CompatibilitySupportedLanguages <lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ResourceConsumptionStorage <lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.ResourceConsumptionCommChannel <lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f>`
-* [MISSING — no trace to: Component Requirements] :ref:`MwLogFeature.QosMessageHandling <lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingLocal <lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingOriginal <lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.TimestampingSync <lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.Prioritization <lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.EntityIdentifier <lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.FilteringEntityId <lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.MessageLossDetection <lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.MessageLossHandling <lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ContextLogLevelActivation <lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSourcesUserApp <lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSourcesComponentPlatform <lobster-item-75afab8534e650b792dd01973b2e06133b01878e>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksConsole <lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksLocalFs <lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksCloudDrive <lobster-item-6682a03c6abbd3c86356588d9db371afb11de855>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksNetwork <lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.LogSinksStdout <lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.BootLogging <lobster-item-c3bfff067c540b07d4de24192a93df72385fb760>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigLogLevel <lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.SinkDevice <lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.SinkMultipleDevice <lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.SinkStrategy <lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigBufferSize <lobster-item-a2830940764a35e750c364e5da319b974669bee0>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigStorageSize <lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigLogFilter <lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigEntityId <lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigFallback <lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ConfigCustomTypes <lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.CompatibilitySupportedOs <lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.CompatibilitySupportedLanguages <lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ResourceConsumptionStorage <lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.ResourceConsumptionCommChannel <lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f>`
+* [PARTIAL — no trace to: Component Requirements] :ref:`MwLogFeature.QosMessageHandling <lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f>`
 
 .. toctree::
    :caption: Requirements and Specification
@@ -310,6 +311,7 @@ L.O.B.S.T.E.R. Traceability Report
    :hidden:
 
    Overview <self>
+   assumed_system_requirements
    feature_requirements
    component_requirements
    assumptions_of_use
