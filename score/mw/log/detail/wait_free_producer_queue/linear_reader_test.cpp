@@ -31,7 +31,6 @@ TEST(LinearReaderTests, LengthExceedingMaxThresholdShouldReturnEmpty)
         "Check that the reader rejects a length exceeding the maximum threshold instead of accessing out of bounds.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
-    RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("lobster-tracing", "MwLog.IndexAndSizeChecking");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;

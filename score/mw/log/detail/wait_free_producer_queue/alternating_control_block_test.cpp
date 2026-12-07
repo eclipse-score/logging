@@ -31,7 +31,6 @@ namespace
 
 TEST(AlternatingControlBlockTest, GettingOppositeBlockShallSucceed)
 {
-    RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -44,7 +43,6 @@ TEST(AlternatingControlBlockTest, GettingOppositeBlockShallSucceed)
 
 TEST(AlternatingControlBlockTest, GettingBlockEvenAndOddBasedOnCoutnerValue)
 {
-    RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -58,7 +56,6 @@ TEST(AlternatingControlBlockTest, GettingBlockEvenAndOddBasedOnCoutnerValue)
 
 TEST(AlternatingControlBlockTest, GettingReferenceBlock)
 {
-    RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -72,7 +69,6 @@ TEST(AlternatingControlBlockTest, GettingReferenceBlock)
 
 TEST(AlternatingControlBlockTest, GettingReferenceConstBlock)
 {
-    RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -88,7 +84,6 @@ TEST(AlternatingControlBlockTest, GetOppositeLinearControlBlockShallReturnkBlock
 {
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::mw::log::detail::GetOppositeLinearControlBlock()");
     RecordProperty("Description",
                    "Verifies the ability of returning the default value in case of passing unknown value to "
                    "GetOppositeLinearControlBlock.");
