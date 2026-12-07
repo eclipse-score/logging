@@ -85,7 +85,6 @@ TEST_F(SlogBackendFixture, SlogRegister)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies normal slog registering.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _));
@@ -98,7 +97,7 @@ TEST_F(SlogBackendFixture, SlogRegisterWithCapacityBiggerThanTheMaximum)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies slog registering with slots' capacity bigger than the maximum.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     auto capacity = std::numeric_limits<SlotIndex>::max() + 1;
@@ -113,7 +112,7 @@ TEST_F(SlogBackendFixture, SlogRegisterShouldHandleError)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies slog registering in case of returning an error.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _))
@@ -128,7 +127,7 @@ TEST_F(SlogBackendFixture, ReserveSlotShouldAcquireSlot)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of reserving slot.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _));
@@ -144,7 +143,7 @@ TEST_F(SlogBackendFixture, LevelOffLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verbosity shall be invaild in case of disabling the logging.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -158,7 +157,7 @@ TEST_F(SlogBackendFixture, FatalLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging fatal message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -172,7 +171,7 @@ TEST_F(SlogBackendFixture, ErrorLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging error message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -186,7 +185,7 @@ TEST_F(SlogBackendFixture, WarningLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging waring message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -200,7 +199,7 @@ TEST_F(SlogBackendFixture, InfoLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging info message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -214,7 +213,7 @@ TEST_F(SlogBackendFixture, DebugLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging debug message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -228,7 +227,7 @@ TEST_F(SlogBackendFixture, VerboseLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging verbose message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -242,7 +241,7 @@ TEST_F(SlogBackendFixture, DisableTheLog)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of disabling the logging.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -255,7 +254,7 @@ TEST_F(SlogBackendFixture, MessageShouldContainAppCtxPayload)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies lgo message with application and context payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -269,7 +268,7 @@ TEST_F(SlogBackendFixture, BackendShouldHandleEmptyPayload)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of hte backend of handling empty payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -284,7 +283,7 @@ TEST_F(SlogBackendFixture, LongIdentifiersShouldBeCropped)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description",
                    "Verifies that the application or context IDs should be cropped if it exceeds 4 characters length.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -297,7 +296,7 @@ TEST_F(SlogBackendFixture, Slog2CodeShouldBeForwarded)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("Description", "Verify if slog2 code is forwarded to slog2.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
@@ -311,7 +310,7 @@ TEST_F(SlogBackendFixture, NoSlotAvailableShouldReturnEmptyHandle)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies returning empty handler in case of no available slots.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SlogBackend backend(config_.GetNumberOfSlots(), log_record_, config_.GetAppId(), std::move(slog2_mock_));
@@ -329,7 +328,7 @@ TEST_F(SlogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies requesting too much slots shall be truncated.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto kMaxSlotCount = std::numeric_limits<SlotIndex>::max();
@@ -350,7 +349,7 @@ TEST_F(SlogBackendFixture, ToSloggerLogLevelInvalidLevel)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Tests ToSloggerLogLevel with an invalid log level.");
-    RecordProperty("TestingTechnique", "Boundary value analysis");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));

@@ -38,7 +38,7 @@ TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
 {
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     constexpr auto kBufferSize = 5UL;
@@ -58,7 +58,7 @@ TEST(LinearControlBlockTests, BytesShallNotFitInRemainingCCapacityIfOffsetBigger
     RecordProperty(
         "Description",
         "Verify that the bytes can't fit in the remaining capacity in case the offset is bigger than the buffer size.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     // When offset is biggeer than the buffer size.

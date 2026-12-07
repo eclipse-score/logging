@@ -158,7 +158,7 @@ TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmp
     RecordProperty("ParentRequirement", "SCR-861827");
     RecordProperty("Description",
                    "Reader creation shall fail in case the shared data member is pointing out of bounds.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))

@@ -85,7 +85,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description", "RecorderFactory can create DataRouterRecorder if remote is configured.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
 
     const Configuration config{};
     auto recorder =
@@ -105,7 +104,7 @@ TEST_F(RecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorde
     RecordProperty("Requirement", "SCR-861534");
     RecordProperty("Description",
                    "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const Configuration config{};

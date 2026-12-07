@@ -68,7 +68,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report statistics if report interval elapsed.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const std::size_t expected_no_slot_available_counter = 0;
@@ -81,7 +81,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report warning in case of overdue error.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const std::size_t expected_no_slot_available_counter = 2;
@@ -99,7 +99,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report warning in case of error.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_CALL(recorder_mock, StopRecord(kSlot)).Times(0);
@@ -114,7 +114,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
     RecordProperty(
         "Description",
         "Update function will not report if the time has not passed yet. In that case no output is expected");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     InSequence in_sequence{};
@@ -127,7 +127,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfAlreadyReporting)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will not report if it is already reporting.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     InSequence in_sequence{};

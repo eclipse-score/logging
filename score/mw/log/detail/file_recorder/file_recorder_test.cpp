@@ -69,7 +69,7 @@ TEST_F(FileRecorderFixtureWithLogLevelCheck, WillObtainSlotForSufficientLogLevel
     RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description",
                    "Verifies that recorder shall returns sufficient slots if it started recording successfully.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto slot = recorder_->StartRecord(context_id_, kActiveLogLevel);
@@ -80,7 +80,7 @@ TEST_F(FileRecorderFixtureWithLogLevelCheck, WillObtainEmptySlotForInsufficentLo
 {
     RecordProperty("Requirement", "SCR-1633236, SCR-2592577");
     RecordProperty("Description", "Verifies that recorder can not get slots in case of InActive LogLevel.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto slot = recorder_->StartRecord(context_id_, kInActiveLogLevel);
@@ -91,7 +91,7 @@ TEST_F(FileRecorderFixtureWithLogLevelCheck, DisablesOrEnablesLogAccordingToLeve
 {
     RecordProperty("Requirement", "SCR-1633236, SCR-2592577");
     RecordProperty("Description", "Verifies the ability of enabling or disabling specific log level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_TRUE(recorder_->IsLogEnabled(kActiveLogLevel, context_id_));
@@ -102,7 +102,7 @@ TEST_F(FileRecorderFixtureWithLogLevelCheck, WillObtainEmptySlotsWhenNoSlotsRese
 {
     RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description", "Recorder shall returns zero slots if no slots were reserved.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     auto backend_mock = std::make_unique<BackendMock>();
@@ -158,7 +158,6 @@ TEST_F(FileRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Requirement", "SCR-861534, SCR-1016719");
     RecordProperty("Description", "The log will be truncated in case of too many arguments.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.LocalAllocationStrategy");
 
     constexpr std::size_t kTypeInfoByteSizeAccordingToSpecification = 4;
@@ -177,7 +176,7 @@ TEST_F(FileRecorderFixture, TooLargeSinglePayloadWillYieldTruncatedLog)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1016719");
     RecordProperty("Description", "The log will be truncated in case of too large single payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const std::size_t too_big_data_size = log_record_.GetLogEntry().payload.capacity() + 1UL;
@@ -194,7 +193,7 @@ TEST_F(FileRecorderFixture, LogUint8)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log uint8_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::uint8_t{});
@@ -204,7 +203,7 @@ TEST_F(FileRecorderFixture, LogBool)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log boolean.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     recorder_->Log(SlotHandle{}, bool{});
 }
@@ -214,7 +213,7 @@ TEST_F(FileRecorderFixture, LogInt8)
 
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log int8_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::int8_t{});
@@ -224,7 +223,7 @@ TEST_F(FileRecorderFixture, LogUint16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log uint16_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::uint16_t{});
@@ -234,7 +233,7 @@ TEST_F(FileRecorderFixture, LogInt16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log int16_t");
-    RecordProperty("TestingTechnique", "Requirements-based test.");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::int16_t{});
@@ -244,7 +243,7 @@ TEST_F(FileRecorderFixture, LogUint32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log uint32_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::uint32_t{});
@@ -254,7 +253,7 @@ TEST_F(FileRecorderFixture, LogInt32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log int32_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::int32_t{});
@@ -264,7 +263,7 @@ TEST_F(FileRecorderFixture, LogUint64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log uint64_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::uint64_t{});
@@ -274,7 +273,7 @@ TEST_F(FileRecorderFixture, LogInt64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log int64_t.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::int64_t{});
@@ -284,7 +283,7 @@ TEST_F(FileRecorderFixture, LogFloat)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log float.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, float{});
@@ -294,7 +293,7 @@ TEST_F(FileRecorderFixture, LogDouble)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log double.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, double{});
@@ -304,7 +303,7 @@ TEST_F(FileRecorderFixture, LogStringView)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log string view.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::string_view{"Hello world"});
@@ -314,7 +313,7 @@ TEST_F(FileRecorderFixture, LogHex8)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 8-bit values in hex representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogHex8{});
@@ -324,7 +323,7 @@ TEST_F(FileRecorderFixture, LogHex16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 16-bit values in hex representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogHex16{});
@@ -334,7 +333,7 @@ TEST_F(FileRecorderFixture, LogHex32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 32-bit values in hex representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogHex32{});
@@ -344,7 +343,7 @@ TEST_F(FileRecorderFixture, LogHex64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 64-bit values in hex representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogHex64{});
@@ -354,7 +353,7 @@ TEST_F(FileRecorderFixture, LogBin8)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 8-bit values in bin representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogBin8{});
@@ -364,7 +363,7 @@ TEST_F(FileRecorderFixture, LogBin16)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 16-bit values in bin representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogBin16{});
@@ -374,7 +373,7 @@ TEST_F(FileRecorderFixture, LogBin32)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 32-bit values in bin representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogBin32{});
@@ -384,7 +383,7 @@ TEST_F(FileRecorderFixture, LogBin64)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log 64-bit values in bin representation.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, LogBin64{});
@@ -394,7 +393,7 @@ TEST_F(FileRecorderFixture, LogRawBuffer)
 {
     RecordProperty("Requirement", "SCR-861534, SCR-1633236");
     RecordProperty("Description", "FileRecorder can log raw buffer.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     recorder_->Log(SlotHandle{}, LogRawBuffer{"raw", 3});
 }
@@ -402,7 +401,7 @@ TEST_F(FileRecorderFixture, LogRawBuffer)
 TEST_F(FileRecorderFixture, LogSlog2Message)
 {
     RecordProperty("Description", "FileRecorder can log LogSlog2Message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     recorder_->Log(SlotHandle{}, LogSlog2Message{11, "slog message"});
 }
@@ -411,7 +410,7 @@ TEST(FileRecorderTests, FileRecorderShouldClearSlotOnStart)
 {
     RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description", "Recorder should clean slots before reuse.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     // Test setup is here since we cannot reuse the fixture here because we have a specific construction use case.

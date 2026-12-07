@@ -395,7 +395,7 @@ TEST(DataRouterRecorderTests, DatarouterRecorderShouldClearSlotOnStart)
 {
     RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description", "Recorder should clean slots before reuse.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     // Test setup is here since we cannot reuse the fixture here because we have a specific construction use case.

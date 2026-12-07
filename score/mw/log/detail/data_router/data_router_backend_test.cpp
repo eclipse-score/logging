@@ -332,7 +332,6 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging verbose message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.DltVerboseMode");
 
     SimulateLogging(LogLevel::kVerbose);
@@ -342,7 +341,7 @@ TEST_F(DataRouterBackendFixture, LogLevelDebug)
 {
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging debug message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kDebug);
@@ -352,7 +351,7 @@ TEST_F(DataRouterBackendFixture, LogLevelInfo)
 {
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging info message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kInfo);
@@ -362,7 +361,7 @@ TEST_F(DataRouterBackendFixture, LogLevelWarning)
 {
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging warning message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kWarn);
@@ -372,7 +371,7 @@ TEST_F(DataRouterBackendFixture, LogLevelError)
 {
     RecordProperty("ParentRequirement", "SCR-1633144 ");
     RecordProperty("Description", "Verify the ability of logging error message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kError);
@@ -382,7 +381,7 @@ TEST_F(DataRouterBackendFixture, LogLevelFatal)
 {
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging fatal message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kFatal);
@@ -392,7 +391,7 @@ TEST_F(DataRouterBackendFixture, LogLevelOff)
 {
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of disabling the logging.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     SimulateLogging(LogLevel::kOff);

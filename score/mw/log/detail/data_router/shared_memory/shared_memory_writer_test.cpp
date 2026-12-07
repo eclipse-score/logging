@@ -116,7 +116,7 @@ TEST_F(SharedMemoryWriterFixture, OversizedTypeRegisterShallReturnEmpty)
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
     RecordProperty("Description", "If a type info returns an oversized length the type registration shall fail.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     const auto result = shared_memory_writer.TryRegisterType(TypeInfoTestOversized{});
 
@@ -127,7 +127,7 @@ TEST_F(SharedMemoryWriterFixture, BasicRegisterShallReturnValue)
 {
     RecordProperty("Requirement", "SCR-1633921");
     RecordProperty("Description", "For a valid type the type registration shall succeed.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     const auto result = shared_memory_writer.TryRegisterType(TypeInfoTest{});
 
@@ -138,7 +138,7 @@ TEST_F(SharedMemoryWriterFixture, RegistrationInSequenceShallYieldUniqueTypes)
 {
     RecordProperty("Requirement", "SCR-1633921");
     RecordProperty("Description", "For two valid types the type registration shall return unique identifiers.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto result = shared_memory_writer.TryRegisterType(TypeInfoTest{});
@@ -151,7 +151,7 @@ TEST_F(SharedMemoryWriterFixture, ShallHandleOverflowAndNotFail)
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
     RecordProperty("Description", "If more types than supported are registered, the registration shall fail.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     score::cpp::ignore = shared_memory_writer.TryRegisterType(TypeInfoTest{});
@@ -167,7 +167,7 @@ TEST_F(SharedMemoryWriterFixture, SingleWriteReadShallBeReadPresentingTheSameVal
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
     RecordProperty("Description", "Reading shall return the same type and message as written.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
@@ -202,7 +202,7 @@ TEST_P(SharedMemoryWriterOversizedRequestsFixture, WriteWithTooBigRequestShallBe
 {
     RecordProperty("Requirement", "SCR-861534,SCR-1016719");
     RecordProperty("Description", "Out of bounds data shall be dropped.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
@@ -238,7 +238,7 @@ TEST_F(SharedMemoryWriterFixture, MultipleConcurentRegistrationShallBeValidInCou
     RecordProperty("Description",
                    "Ensures that multiple concurrent type registrations shall be performed without causing memory "
                    "corruption or race conditions.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     // When writing into it from multiple threads
@@ -285,7 +285,7 @@ TEST_F(SharedMemoryWriterFixture, MultipleConcurrentWritesShallAllBeReceivedVali
         "Ensures that SharedMemoryWriter shall be capable of performing multiple "
         "concurrent write operations and count the total number of write operations successfully, while "
         "correctly verifying that all write operations have been successfully recorded with the correct data.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});

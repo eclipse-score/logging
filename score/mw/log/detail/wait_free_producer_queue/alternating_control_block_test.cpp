@@ -33,7 +33,7 @@ TEST(AlternatingControlBlockTest, GettingOppositeBlockShallSucceed)
 {
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_EQ(GetOppositeLinearControlBlock(AlternatingControlBlockSelectId::kBlockEven),
@@ -46,7 +46,7 @@ TEST(AlternatingControlBlockTest, GettingBlockEvenAndOddBasedOnCoutnerValue)
 {
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     EXPECT_EQ(SelectLinearControlBlockId(1UL), AlternatingControlBlockSelectId::kBlockOdd);
@@ -60,7 +60,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceBlock)
 {
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     const AlternatingControlBlock const_block;
@@ -74,7 +74,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceConstBlock)
 {
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     AlternatingControlBlock block;
@@ -87,7 +87,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceConstBlock)
 TEST(AlternatingControlBlockTest, GetOppositeLinearControlBlockShallReturnkBlockEvenAsDefaultValue)
 {
     RecordProperty("DerivationTechnique", "Analysis of boundary values");
-    RecordProperty("TestingTechnique", "Interface tests");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::detail::GetOppositeLinearControlBlock()");
     RecordProperty("Description",
                    "Verifies the ability of returning the default value in case of passing unknown value to "
