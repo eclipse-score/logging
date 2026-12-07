@@ -84,7 +84,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("Description", "RecorderFactory can create DataRouterRecorder if remote is configured.");
 
     const Configuration config{};
     auto recorder =

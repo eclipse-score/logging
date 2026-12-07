@@ -31,7 +31,6 @@ TEST(WaitFreeLinearWriter, EnsureAtomicRequirements)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861578, SCR-1016724");
-    RecordProperty("Description", "The used atomic data types shall be lock free");
     RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking, MwLog.CrossLockingPrevention");
 
     score::mw::log::detail::LinearControlBlock control_block{};
@@ -48,7 +47,6 @@ TEST(WaitFreeLinearWriter, WriteBufferFullShouldReturnExpectedData)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719, SCR-861550");
-    RecordProperty("Description", "Returning the expected data if the write buffer is full.");
     RecordProperty("lobster-tracing", "MwLog.BoundedLoopExecution");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;

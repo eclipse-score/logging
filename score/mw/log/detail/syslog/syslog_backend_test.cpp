@@ -82,7 +82,6 @@ TEST_F(SyslogBackendFixture, SyslogOpenlog)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-8017664");
-    RecordProperty("Description", "Verifies the backend opens the syslog connection on construction.");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _));
 

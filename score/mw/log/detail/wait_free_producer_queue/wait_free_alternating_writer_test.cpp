@@ -36,7 +36,6 @@ TEST(WaitFreeAlternatingWriterTests, EnsureAtomicRequirements)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("Description", "The used atomic data types shall be lock free");
     RecordProperty("lobster-tracing", "MwLog.CrossLockingPrevention");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};

@@ -40,7 +40,6 @@ TEST(CommonTests, TypesShallBeLockFree)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-861578");
-    RecordProperty("Description", "Checks data lock-free.");
     RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking");
 
     score::mw::log::detail::SharedData data{};

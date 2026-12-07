@@ -157,7 +157,6 @@ TEST_F(FileRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Requirement", "SCR-861534, SCR-1016719");
-    RecordProperty("Description", "The log will be truncated in case of too many arguments.");
     RecordProperty("lobster-tracing", "MwLog.LocalAllocationStrategy");
 
     constexpr std::size_t kTypeInfoByteSizeAccordingToSpecification = 4;

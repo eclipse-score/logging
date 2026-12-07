@@ -331,7 +331,6 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("Description", "Verify the ability of logging verbose message.");
     RecordProperty("lobster-tracing", "MwLog.DltVerboseMode");
 
     SimulateLogging(LogLevel::kVerbose);

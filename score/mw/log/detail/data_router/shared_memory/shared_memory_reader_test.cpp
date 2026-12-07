@@ -92,7 +92,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsInvalidS
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("Description", "Verifies the ability of getting the number of drops invalid size value properly.");
 
     static constexpr Length kNumberOfDrops{13UL};
     shared_data.number_of_drops_invalid_size.store(kNumberOfDrops);

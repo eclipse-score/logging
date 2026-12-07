@@ -61,9 +61,6 @@ TEST_F(FileRecorderFactoryConfigFixture, FileConfigurionShallCallFileCreationAnd
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861534, SCR-26319707");
-    RecordProperty("Description",
-                   "RecorderFactory can create FileRecorder and fileCreation will be called if file is configured. The "
-                   "component shall set the FD_CLOEXEC (or O_CLOEXEC) flag on all the file descriptor it owns");
     RecordProperty("lobster-tracing", "MwLog.FileDescriptorFlags");
 
     auto fcntl_mock = score::cpp::pmr::make_unique<score::os::FcntlMock>(memory_resource_);

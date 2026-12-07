@@ -71,7 +71,6 @@ TEST_F(DltMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
-    RecordProperty("Description", "Verifies Dlt will deplete after header and payload.");
     RecordProperty("lobster-tracing", "MwLog.AutosarLogTraceSpec");
 
     unit_.SetNextMessage(log_record_);

@@ -84,7 +84,6 @@ TEST_F(SlogBackendFixture, SlogRegister)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-8017664");
-    RecordProperty("Description", "Verifies normal slog registering.");
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _));
