@@ -354,6 +354,9 @@ Direct dependencies
    * - Target
      - Kind
      - FFI
+   * - ``//score/datarouter/build_configuration_flags:persistent_dictionary_impl``
+     - label_flag
+     - no
    * - ``//score/datarouter/error:logging_error``
      - cc_library
      - no
