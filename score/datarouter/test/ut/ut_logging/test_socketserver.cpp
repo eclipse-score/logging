@@ -61,7 +61,6 @@ TEST_F(SocketServerInitializePersistentStorageTest, InitializeWithDltEnabled)
 {
     RecordProperty("Description", "Verify InitializePersistentStorage creates handlers with DLT enabled");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::InitializePersistentStorage()");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     // Expect readDltEnabled to be called and return true
@@ -89,7 +88,6 @@ TEST_F(SocketServerInitializePersistentStorageTest, InitializeWithDltDisabled)
 {
     RecordProperty("Description", "Verify InitializePersistentStorage creates handlers with DLT disabled");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::InitializePersistentStorage()");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     // Expect readDltEnabled to be called and return false
@@ -117,7 +115,6 @@ TEST_F(SocketServerInitializePersistentStorageTest, LoadDltLambdaCallsReadDlt)
 {
     RecordProperty("Description", "Verify load_dlt lambda calls readDlt correctly");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::InitializePersistentStorage()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Expect readDltEnabled to be called
@@ -141,7 +138,6 @@ TEST_F(SocketServerInitializePersistentStorageTest, StoreDltLambdaCallsWriteDlt)
 {
     RecordProperty("Description", "Verify store_dlt lambda calls writeDlt correctly");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::InitializePersistentStorage()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Expect readDltEnabled to be called
@@ -205,7 +201,6 @@ TEST_F(SocketServerCreateDltServerTest, CreateDltServerExecutesSuccessfully)
         "Description",
         "Verify CreateDltServer returns correct type and CreateLogParserFactory works when DltServer exists");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateDltServer()");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     auto handlers = CreateTestHandlers();
@@ -235,7 +230,6 @@ TEST_F(SocketServerCreateDltServerTest, CreateDltServerReturnsNullOnConfigError)
 {
     RecordProperty("Description", "Verify CreateDltServer returns nullptr when config file is invalid");
     RecordProperty("TestType", "fault-injection");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateDltServer()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Remove the config file to force readStaticDlt to fail
@@ -295,7 +289,6 @@ TEST_F(SocketServerRemainingFunctionsTest, LoadNvConfigSuccessPath)
 {
     RecordProperty("Description", "Verify LoadNvConfig success path with valid config file");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::LoadNvConfig()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     if constexpr (!score::platform::datarouter::kNonVerboseDltEnabled)
@@ -318,7 +311,6 @@ TEST_F(SocketServerRemainingFunctionsTest, LoadNvConfigErrorPath)
 {
     RecordProperty("Description", "Verify LoadNvConfig error path with invalid config file");
     RecordProperty("TestType", "fault-injection");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::LoadNvConfig()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     score::mw::log::Logger& logger = score::mw::log::CreateLogger("TEST", "test");
@@ -335,7 +327,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateUnixDomainServerExecutesSuccess
 {
     RecordProperty("Description", "Verify CreateUnixDomainServer creates UnixDomainServer instance");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateUnixDomainServer()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // CreateUnixDomainServer needs a DltLogServer
@@ -354,7 +345,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateEnableHandlerCreatesCallbackSuc
 {
     RecordProperty("Description", "Verify CreateEnableHandler creates and executes callback function");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateEnableHandler()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Create DltLogServer for the handler
@@ -384,7 +374,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateConfigSessionExecutesSuccessful
 {
     RecordProperty("Description", "Verify CreateConfigSession static function works correctly");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateConfigSession()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Create DltLogServer
@@ -412,7 +401,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateMessagePassingSessionErrorPath)
 {
     RecordProperty("Description", "Verify CreateMessagePassingSession handles file open error correctly");
     RecordProperty("TestType", "fault-injection");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateMessagePassingSession()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Create DltLogServer
@@ -443,7 +431,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateMessagePassingSessionSuccessPat
 {
     RecordProperty("Description", "Verify CreateMessagePassingSession creates session when file exists");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateMessagePassingSession()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Create DltLogServer
@@ -487,7 +474,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateMessagePassingSessionCloseFailu
 {
     RecordProperty("Description", "Verify CreateMessagePassingSession handles close() failure correctly");
     RecordProperty("TestType", "fault-injection");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateMessagePassingSession()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     // Create DltLogServer
@@ -552,7 +538,6 @@ TEST_F(SocketServerTest, SetThreadNameSuccess)
 {
     RecordProperty("Description", "Verify SetThreadName sets pthread name successfully");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::SetThreadName()");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     pthread_t thread_id = pthread_self();
@@ -568,7 +553,6 @@ TEST_F(SocketServerTest, SetThreadNameParameterless)
 {
     RecordProperty("Description", "Verify SetThreadName() overload uses default pthread implementation");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::SetThreadName()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     EXPECT_NO_THROW(SocketServer::SetThreadName());
@@ -578,7 +562,6 @@ TEST_F(SocketServerTest, SetThreadNameFailureHandling)
 {
     RecordProperty("Description", "Verify SetThreadName handles pthread failures without throwing");
     RecordProperty("TestType", "fault-injection");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::SetThreadName()");
     RecordProperty("DerivationTechnique", "error-guessing");
 
     pthread_t thread_id = pthread_self();
@@ -596,7 +579,6 @@ TEST(SocketServerHelperTest, ResolveSharedMemoryFileNameWithDynamicIdentifier)
 {
     RecordProperty("Description", "Verify ResolveSharedMemoryFileName uses the random identifier when requested");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::ResolveSharedMemoryFileName()");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     LoggingIdentifier appid("TEST");
@@ -612,7 +594,6 @@ TEST(SocketServerHelperTest, ResolveSharedMemoryFileNameWithStaticIdentifier)
 {
     RecordProperty("Description", "Verify ResolveSharedMemoryFileName uses app and pid for static identifier");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::ResolveSharedMemoryFileName()");
     RecordProperty("DerivationTechnique", "equivalence-classes");
 
     LoggingIdentifier appid("MYAP");
@@ -630,7 +611,6 @@ TEST_F(SocketServerCreateDltServerTest, CreateUnixDomainServerFactoryLambdaInvok
                    "Invoke the Session2Factory lambda stored in the mock UnixDomainServer to cover "
                    "the factory lambda body (lines 234-235) of socketserver.cpp::CreateUnixDomainServer.");
     RecordProperty("TestType", "interface-test");
-    RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateUnixDomainServer()");
     RecordProperty("DerivationTechnique", "boundary-values");
 
     auto handlers = CreateTestHandlers();

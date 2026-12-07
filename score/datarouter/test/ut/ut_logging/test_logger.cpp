@@ -130,7 +130,6 @@ class LoggerFixture : public ::testing::Test
 
 TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeRegesteringNewTypeShallFail)
 {
-    RecordProperty("Requirement", "SCR-861827,SCR-1633921,SCR-861550");
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size, registering new type shall fail");
     RecordProperty("TestType", "requirements-based");
@@ -142,7 +141,6 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeReges
 
 TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
