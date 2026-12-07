@@ -99,3 +99,26 @@ config_setting(
         # "@xyz//score/datarouter/network:__pkg__",
     ],
 )
+
+bool_flag(
+    name = "persistent_config_feature_enabled",
+    build_setting_default = False,
+)
+
+config_setting(
+    name = "config_persistent_configuration",
+    flag_values = {
+        ":persistent_config_feature_enabled": "True",
+    },
+    visibility = [
+        "@score_logging//score/datarouter:__subpackages__",
+    ],
+)
+
+label_flag(
+    name = "persistent_dictionary_impl",
+    build_setting_default = "//score/datarouter/src/persistency/stub_persistent_dictionary:stub_persistent_dictionary_factory",
+    visibility = [
+        "@score_logging//score/datarouter:__subpackages__",
+    ],
+)
