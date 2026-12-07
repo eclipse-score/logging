@@ -92,7 +92,7 @@ pkg_files(
 pkg_files(
     name = "filtertest_classid_pkg",
     srcs = ["etc/class-id.json"],
-    prefix = "bmw/platform/opt/datarouter/etc",
+    prefix = "opt/datarouter/etc",
     visibility = ["//score/test/component:__subpackages__"],
 )
 
