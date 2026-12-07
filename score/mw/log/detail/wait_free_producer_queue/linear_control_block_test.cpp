@@ -39,7 +39,7 @@ TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 5UL;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -59,7 +59,7 @@ TEST(LinearControlBlockTests, BytesShallNotFitInRemainingCCapacityIfOffsetBigger
         "Description",
         "Verify that the bytes can't fit in the remaining capacity in case the offset is bigger than the buffer size.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // When offset is biggeer than the buffer size.
     const score::cpp::span<score::mw::log::detail::Byte> buffer;

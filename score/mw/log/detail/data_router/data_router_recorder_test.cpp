@@ -61,8 +61,8 @@ class DataRouterRecorderFixtureWithDepletedBackend : public testing::Test
 TEST_F(DataRouterRecorderFixtureWithDepletedBackend, WillReturnEmptySlot)
 {
     RecordProperty("Description", "Verifies the in-ability of reserving a slot with depleted backend.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto slot = recorder_->StartRecord("any_id", kActiveLogLevel);
     EXPECT_FALSE(slot.has_value());
@@ -94,8 +94,8 @@ class DataRouterRecorderFixtureWithLogLevelCheck : public testing::Test
 TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainSlotForSufficientLogLevel)
 {
     RecordProperty("Description", "Verifies the ability of reserving a slot with proper context ID.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto slot = recorder_->StartRecord(context_id_, kActiveLogLevel);
     EXPECT_TRUE(slot.has_value());
@@ -105,8 +105,8 @@ TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainEmptySlotForInsuffi
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__inactive_logstream");
     RecordProperty("Description", "Verifies the in-ability of returning a slot in case of inactive log level.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const auto slot = recorder_->StartRecord(context_id_, kInActiveLogLevel);
     EXPECT_FALSE(slot.has_value());
@@ -161,9 +161,9 @@ class DataRouterRecorderFixture : public ::testing::Test
 
 TEST_F(DataRouterRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
 {
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
     RecordProperty("Description", "Verifies that too many arguments shall lead to a truncated log.");
-    RecordProperty("TestType", "Interface test");
+    RecordProperty("TestType", "interface-test");
 
     constexpr std::size_t kTypeInfoByteSizeAccordingToSpecification = 4;
     const std::size_t number_of_arguments = log_record_.GetLogEntry().payload.capacity() /
@@ -180,8 +180,8 @@ TEST_F(DataRouterRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
 TEST_F(DataRouterRecorderFixture, TooLargeSinglePayloadWillYieldTruncatedLog)
 {
     RecordProperty("Description", "Verifies that a too large single payload shall lead to truncate the log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::size_t too_big_data_size = log_record_.GetLogEntry().payload.capacity() + 1UL;
     std::vector<char> vec(too_big_data_size);
@@ -196,8 +196,8 @@ TEST_F(DataRouterRecorderFixture, TooLargeSinglePayloadWillYieldTruncatedLog)
 TEST_F(DataRouterRecorderFixture, LogBool)
 {
     RecordProperty("Description", "Verifies the ability of recording boolean datatype log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, bool{});
 }
@@ -205,8 +205,8 @@ TEST_F(DataRouterRecorderFixture, LogBool)
 TEST_F(DataRouterRecorderFixture, LogUint8_t)
 {
     RecordProperty("Description", "Verifies the ability of recording uint8-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::uint8_t{});
 }
@@ -214,8 +214,8 @@ TEST_F(DataRouterRecorderFixture, LogUint8_t)
 TEST_F(DataRouterRecorderFixture, LogInt8_t)
 {
     RecordProperty("Description", "Verifies the ability of recording int8-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::int8_t{});
 }
@@ -223,8 +223,8 @@ TEST_F(DataRouterRecorderFixture, LogInt8_t)
 TEST_F(DataRouterRecorderFixture, LogUint16_t)
 {
     RecordProperty("Description", "Verifies the ability of recording uint16-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::uint16_t{});
 }
@@ -232,8 +232,8 @@ TEST_F(DataRouterRecorderFixture, LogUint16_t)
 TEST_F(DataRouterRecorderFixture, LogInt16_t)
 {
     RecordProperty("Description", "Verifies the ability of recording int16-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::int16_t{});
 }
@@ -241,8 +241,8 @@ TEST_F(DataRouterRecorderFixture, LogInt16_t)
 TEST_F(DataRouterRecorderFixture, LogUint32_t)
 {
     RecordProperty("Description", "Verifies the ability of recording uint32-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::uint32_t{});
 }
@@ -250,8 +250,8 @@ TEST_F(DataRouterRecorderFixture, LogUint32_t)
 TEST_F(DataRouterRecorderFixture, LogInt32_t)
 {
     RecordProperty("Description", "Verifies the ability of recording int32-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::int32_t{});
 }
@@ -259,8 +259,8 @@ TEST_F(DataRouterRecorderFixture, LogInt32_t)
 TEST_F(DataRouterRecorderFixture, LogUint64_t)
 {
     RecordProperty("Description", "Verifies the ability of recording uint64-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::uint64_t{});
 }
@@ -268,8 +268,8 @@ TEST_F(DataRouterRecorderFixture, LogUint64_t)
 TEST_F(DataRouterRecorderFixture, LogInt64_t)
 {
     RecordProperty("Description", "Verifies the ability of recording int64-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::int64_t{});
 }
@@ -277,8 +277,8 @@ TEST_F(DataRouterRecorderFixture, LogInt64_t)
 TEST_F(DataRouterRecorderFixture, LogFloat)
 {
     RecordProperty("Description", "Verifies the ability of recording float datatype log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, float{});
 }
@@ -286,8 +286,8 @@ TEST_F(DataRouterRecorderFixture, LogFloat)
 TEST_F(DataRouterRecorderFixture, LogDouble)
 {
     RecordProperty("Description", "Verifies the ability of recording double datatype log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, double{});
 }
@@ -295,8 +295,8 @@ TEST_F(DataRouterRecorderFixture, LogDouble)
 TEST_F(DataRouterRecorderFixture, LogStringView)
 {
     RecordProperty("Description", "Verifies the ability of recording stringview datatype log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, std::string_view{"Hello world"});
 }
@@ -304,8 +304,8 @@ TEST_F(DataRouterRecorderFixture, LogStringView)
 TEST_F(DataRouterRecorderFixture, Log_LogHex8)
 {
     RecordProperty("Description", "Verifies the ability of recording hex8-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogHex8{});
 }
@@ -313,8 +313,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex8)
 TEST_F(DataRouterRecorderFixture, Log_LogHex16)
 {
     RecordProperty("Description", "Verifies the ability of recording hex16-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogHex16{});
 }
@@ -322,8 +322,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex16)
 TEST_F(DataRouterRecorderFixture, Log_LogHex32)
 {
     RecordProperty("Description", "Verifies the ability of recording hex32-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogHex32{});
 }
@@ -331,8 +331,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex32)
 TEST_F(DataRouterRecorderFixture, Log_LogHex64)
 {
     RecordProperty("Description", "Verifies the ability of recording hex64-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogHex64{});
 }
@@ -340,8 +340,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex64)
 TEST_F(DataRouterRecorderFixture, Log_LogBin8)
 {
     RecordProperty("Description", "Verifies the ability of recording binary8-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogBin8{});
 }
@@ -349,8 +349,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin8)
 TEST_F(DataRouterRecorderFixture, Log_LogBin16)
 {
     RecordProperty("Description", "Verifies the ability of recording binary16-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogBin16{});
 }
@@ -358,8 +358,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin16)
 TEST_F(DataRouterRecorderFixture, Log_LogBin32)
 {
     RecordProperty("Description", "Verifies the ability of recording binary32-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogBin32{});
 }
@@ -367,8 +367,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin32)
 TEST_F(DataRouterRecorderFixture, Log_LogBin64)
 {
     RecordProperty("Description", "Verifies the ability of recording binary64-based log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogBin64{});
 }
@@ -376,8 +376,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin64)
 TEST_F(DataRouterRecorderFixture, Log_LogRawBuffer)
 {
     RecordProperty("Description", "Verifies the ability of recording raw buffer log.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogRawBuffer{"raw", 3});
 }
@@ -385,8 +385,8 @@ TEST_F(DataRouterRecorderFixture, Log_LogRawBuffer)
 TEST_F(DataRouterRecorderFixture, Log_LogSlog2Message)
 {
     RecordProperty("Description", "Verifies the ability of recording LogSlog2Message.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     recorder_->Log(SlotHandle{}, LogSlog2Message{11, "slog message"});
 }
@@ -396,7 +396,7 @@ TEST(DataRouterRecorderTests, DatarouterRecorderShouldClearSlotOnStart)
     RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description", "Recorder should clean slots before reuse.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Test setup is here since we cannot reuse the fixture here because we have a specific construction use case.
     Configuration config{};

@@ -34,7 +34,7 @@ TEST(AlternatingControlBlockTest, GettingOppositeBlockShallSucceed)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_EQ(GetOppositeLinearControlBlock(AlternatingControlBlockSelectId::kBlockEven),
               AlternatingControlBlockSelectId::kBlockOdd);
@@ -47,7 +47,7 @@ TEST(AlternatingControlBlockTest, GettingBlockEvenAndOddBasedOnCoutnerValue)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_EQ(SelectLinearControlBlockId(1UL), AlternatingControlBlockSelectId::kBlockOdd);
     EXPECT_EQ(SelectLinearControlBlockId(3UL), AlternatingControlBlockSelectId::kBlockOdd);
@@ -61,7 +61,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceBlock)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const AlternatingControlBlock const_block;
     EXPECT_EQ(&SelectLinearControlBlockReference(AlternatingControlBlockSelectId::kBlockEven, const_block),
@@ -75,7 +75,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceConstBlock)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     AlternatingControlBlock block;
     EXPECT_EQ(&SelectLinearControlBlockReference(AlternatingControlBlockSelectId::kBlockEven, block),
@@ -86,7 +86,7 @@ TEST(AlternatingControlBlockTest, GettingReferenceConstBlock)
 
 TEST(AlternatingControlBlockTest, GetOppositeLinearControlBlockShallReturnkBlockEvenAsDefaultValue)
 {
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("TestType", "interface-test");
     RecordProperty("Verifies", "::score::mw::log::detail::GetOppositeLinearControlBlock()");
     RecordProperty("Description",

@@ -120,7 +120,7 @@ TEST(WaitFreeLinearWriter, WriterBigDataTest)
     RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719");
     RecordProperty("Description", "Verifies the ability of writing big data.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -193,7 +193,7 @@ TEST(WaitFreeLinearWriter, TooManyConcurrentWriterShouldReturnEmpty)
     RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719");
     RecordProperty("Description", "Shall return empty in case of too many concurrent writers.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -212,7 +212,7 @@ TEST(WaitFreeLinearWriter, BufferSizeExceededShouldReturnEmpty)
     RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "Shall return empty if buffer size exceeded.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("lobster-tracing", "MwLog.MemoryBoundChecking");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
@@ -231,7 +231,7 @@ TEST(WaitFreeLinearWriter, BufferSizeExceededUpperLimitShouldReturnEmpty)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "Acquire shall fail if buffer size exceeded upper limit.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -251,7 +251,7 @@ TEST(WaitFreeLinearWriter, FailedAcquireShouldTerminateBuffer)
                    "If the linear buffer is full, acquire shall fail. In case of failed acquisition, the writer shall "
                    "at least write the length if sufficient space is available.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -300,7 +300,7 @@ TEST(WaitFreeLinearWriter, FailedAcquireWithNoFreeSpaceShouldNotTerminateBuffer)
                    "If the linear buffer is full, acquire shall fail. In a failed acquisition case, the writer should "
                    "not write the length if there is no sufficient space left.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -347,7 +347,7 @@ TEST(WaitFreeLinearWriter, AcquireMoreThanMaximumShouldFail)
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("Description", "Acquiring more than the supported threshold shall fail.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);

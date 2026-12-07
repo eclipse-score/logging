@@ -376,8 +376,8 @@ class MwsrFileNameEmptyFixture : public DatarouterMessageClientFixture
 TEST_F(DatarouterMessageClientFixture, CreateSenderShouldCreateSenderWithExpectedValues)
 {
     RecordProperty("Description", "Verifies creating the sender works properly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
     auto* sender = ExpectSenderCreation();
@@ -388,8 +388,8 @@ TEST_F(DatarouterMessageClientFixture, CreateSenderShouldCreateSenderWithExpecte
 TEST_F(DatarouterMessageClientFixture, SendConnectMessageShouldSendExpectedPayload)
 {
     RecordProperty("Description", "Verifies that 'SendConnectMessage' API will send the expected payload.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::message_passing::IClientConnection::StateCallback state_callback;
     testing::InSequence order_matters;
@@ -407,8 +407,8 @@ TEST_F(DynamicDataRouterIdentifiersFalseFixture,
        SendConnectMessageDynamicDataRouterIdentifiersFalseShouldSendExpectedPayload)
 {
     RecordProperty("Description", "Verifies that 'SendConnectMessage' API will send the expected payload.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::message_passing::IClientConnection::StateCallback state_callback;
     testing::InSequence order_matters;
@@ -425,8 +425,8 @@ TEST_F(DynamicDataRouterIdentifiersFalseFixture,
 TEST_F(MwsrFileNameEmptyFixture, SendConnectMessageMwsrFileNameEmptyShouldSendExpectedPayload)
 {
     RecordProperty("Description", "Verifies that 'SendConnectMessage' API will send the expected payload.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::message_passing::IClientConnection::StateCallback state_callback;
     testing::InSequence order_matters;
@@ -444,8 +444,8 @@ TEST_F(DatarouterMessageClientFixture, ConnectToDatarouterShouldSendConnectMessa
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__send_to_datarouter");
     RecordProperty("Description", "Verifies the ability of sending connect message when connecting to datarouter.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
     score::message_passing::IClientConnection::StateCallback state_callback;
     std::promise<void> callback_registered;
 
@@ -474,8 +474,8 @@ TEST_F(DatarouterMessageClientFixture, AcquireNotifyShouldSendExpectedAcquireRes
     RecordProperty(
         "Description",
         "Verifies that an acquire request delivered via NotifyCallback sends the expected acquire response.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -496,8 +496,8 @@ TEST_F(DatarouterMessageClientFixture, AcquireNotifyShouldSendExpectedAcquireRes
 TEST_F(DatarouterMessageClientFixture, InvalidNotifyShouldNotSendAcquireResponse)
 {
     RecordProperty("Description", "Verifies that invalid NotifyCallback payloads are ignored.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -527,8 +527,8 @@ TEST_F(DatarouterMessageClientFixture, InvalidNotifyShouldNotSendAcquireResponse
 TEST_F(DatarouterMessageClientFixture, SecondAcquireNotifyShouldNotUnlinkMwsrWriter)
 {
     RecordProperty("Description", "Verifies that the second acquire notify should not unlink the mwsr writer file.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -551,8 +551,8 @@ TEST_F(DatarouterMessageClientFixture, SecondAcquireNotifyShouldNotUnlinkMwsrWri
 TEST_F(DatarouterMessageClientFixture, ClientShouldShutdownAfterFailingToSendMessage)
 {
     RecordProperty("Description", "Verifies that the client should shutting down after failing to send message.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -580,8 +580,8 @@ TEST_F(DatarouterMessageClientFixture, ClientShouldShutdownAfterFailingToSendMes
 TEST_F(DatarouterMessageClientFixture, RunShouldSetupAndConnect)
 {
     RecordProperty("Description", "Verifies that 'Run' API should setup the client and connect properly");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -606,8 +606,8 @@ TEST_F(DatarouterMessageClientFixture, RunShouldSetupAndConnect)
 TEST_F(DatarouterMessageClientFixture, RunShallNotBeCalledMoreThanOnce)
 {
     RecordProperty("Description", "Verifies the in-ability of calling 'Run' API twice.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -632,8 +632,8 @@ TEST_F(DatarouterMessageClientFixture, RunShallNotBeCalledMoreThanOnce)
 TEST_F(DatarouterMessageClientFixture, SetThreadNameShouldSetLoggerThreadName)
 {
     RecordProperty("Description", "Verifies that sets the thread name shall sets the logger thread name ");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -645,8 +645,8 @@ TEST_F(DatarouterMessageClientFixture, FailedSetThreadNameShouldBeHandledGracefu
 {
     RecordProperty("Description",
                    "Verifies the ability of failing gracefully in case of in-ability of setting thread name.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -657,8 +657,8 @@ TEST_F(DatarouterMessageClientFixture, FailedSetThreadNameShouldBeHandledGracefu
 TEST_F(DatarouterMessageClientFixture, FailedToChownOwnMsrWriterFileForDataRouter)
 {
     RecordProperty("Description", "Verifies the ability of handling the failure of owning the msr file writer.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -681,8 +681,8 @@ TEST_F(DatarouterMessageClientFixture, GivenExitRequestDuringConnectionShouldNot
 {
     RecordProperty("Description",
                    "Verifies that exit request during the connection shall not be able to send connect message.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -699,8 +699,8 @@ TEST_F(DatarouterMessageClientFixture, GivenExitRequestDuringConnectionShouldNot
 TEST_F(DatarouterMessageClientFixture, FailedToEmptySignalSet)
 {
     RecordProperty("Description", "Verifies the case of in-ability of emptying a signal set.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     testing::InSequence order_matters;
 
@@ -726,8 +726,8 @@ TEST_F(DatarouterMessageClientFixture, ConnectToDatarouterShouldReportErrorAndSh
 {
     RecordProperty("Description",
                    "Verifies ConnectToDatarouter reports an error and shuts down when CreateSender fails.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     testing::InSequence order_matters;
 
@@ -753,8 +753,8 @@ TEST_F(DatarouterMessageClientFixture, CreateSenderFailsWhenFactoryReturnsNullpt
 {
     RecordProperty("Description",
                    "Verifies CreateSender reports an error and returns unexpected when the factory returns nullptr.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     testing::InSequence order_matters;
 
@@ -774,8 +774,8 @@ TEST_F(DatarouterMessageClientFixture, CreateSenderFailsWhenFactoryReturnsNullpt
 TEST_F(DatarouterMessageClientFixture, StateCallbackKStoppedShouldTriggerInternalShutdown)
 {
     RecordProperty("Description", "Verifies dataRouter termination triggers internal shutdown on client side");
-    RecordProperty("TestType", "Verification of the control flow and data flow");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     testing::InSequence order_matters;
 

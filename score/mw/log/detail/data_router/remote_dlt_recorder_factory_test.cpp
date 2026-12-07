@@ -105,7 +105,7 @@ TEST_F(RecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorde
     RecordProperty("Description",
                    "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const Configuration config{};
     const std::unordered_set<LogMode> modes{LogMode::kFile, LogMode::kConsole, LogMode::kRemote};

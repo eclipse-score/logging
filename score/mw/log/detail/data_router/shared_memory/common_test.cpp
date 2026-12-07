@@ -25,8 +25,8 @@ namespace
 TEST(CommonTests, TypesShallBeTriviallyCopyable)
 {
     RecordProperty("Description", "Verifies the copyable ability of some structs.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ASSERT_TRUE(std::is_trivially_copyable<score::mw::log::detail::BufferEntryHeader>::value);
     ASSERT_TRUE(std::is_trivially_copyable<score::mw::log::detail::ReadAcquireResult>::value);

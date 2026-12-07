@@ -89,7 +89,7 @@ TEST_F(DltMessageBuilderFixture, StorageHeaderShallHaveSpecificElements)
     RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
     RecordProperty("Description", "Verifies Dlt Storage Header format.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
 
@@ -109,7 +109,7 @@ TEST_F(DltMessageBuilderFixture, HeaderShallHaveSpecificElements)
     RecordProperty("AutosarRequirement", "PRS_Dlt_00458, PRS_Dlt_00319, PRS_Dlt_00094");
     RecordProperty("Description", "Verifies Dlt Header format.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
 
@@ -131,7 +131,7 @@ TEST_F(DltMessageBuilderFixture, ExtendedHeaderShallHaveSpecificElements)
     RecordProperty("AutosarRequirement", "PRS_Dlt_00617");
     RecordProperty("Description", "Verifies Dlt Extended Header format.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
 
@@ -152,7 +152,7 @@ TEST_F(DltMessageBuilderFixture, PayloadShallHaveSetText)
     RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
     RecordProperty("Description", "Verifies Dlt message format.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
 
@@ -169,7 +169,7 @@ TEST(DltMessageBuilderFunctionTest, TestDisableDltExtendedHeader)
     RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
     RecordProperty("Description", "Verifies DLT standard header types without the exteded header enabled.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::DltVerboseHeader dlt_header;
     constexpr std::uint16_t kMessageSize{0};

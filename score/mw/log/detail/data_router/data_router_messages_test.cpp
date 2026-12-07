@@ -41,8 +41,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnTrueForEqualConnectMessag
     RecordProperty(
         "Description",
         "Checks the equal operator of ConnectMessageFromClient for equaly ConenctMessageFromClients instances.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient lhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
     ConnectMessageFromClient rhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
@@ -52,8 +52,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnTrueForEqualConnectMessag
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentAppids)
 {
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal App ids.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient lhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
     ConnectMessageFromClient rhs{kAppid2, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
@@ -63,8 +63,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentAppids)
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentUids)
 {
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal uids.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient lhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
     ConnectMessageFromClient rhs{kAppid, kUid2, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
@@ -75,8 +75,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentDynamicD
 {
     RecordProperty("Description",
                    "Checks the equal operator of ConnectMessageFromClient for unequal dynamic identifiers.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient lhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
     ConnectMessageFromClient rhs{kAppid, kUid, kDynamicDatarouterIdentifiersTrue, gRandomPart1};
@@ -86,8 +86,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentDynamicD
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentRandomPart)
 {
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal random parts.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient lhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
     ConnectMessageFromClient rhs{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart2};
@@ -97,8 +97,8 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentRandomPa
 TEST(DataRouterMessagesTests, GetGUIShouldReturnCorrectValue)
 {
     RecordProperty("Description", "Checks GetUid function of ConnectMessageFromClient return correct value.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient message{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
 
@@ -113,8 +113,8 @@ TEST(DataRouterMessagesTests, GetUseDynamicIdentifierShouldReturnCorrectValue)
 {
     RecordProperty("Description",
                    "Checks GetUseDynamicIdentifier function of ConnectMessageFromClient return correct value.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient message{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
 
@@ -128,8 +128,8 @@ TEST(DataRouterMessagesTests, GetUseDynamicIdentifierShouldReturnCorrectValue)
 TEST(DataRouterMessagesTests, GetAppIdDynamicIdentifierShouldReturnCorrectValue)
 {
     RecordProperty("Description", "Checks GetAppId function of ConnectMessageFromClient return correct value.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     ConnectMessageFromClient message{kAppid, kUid, kDynamicDatarouterIdentifiersFalse, gRandomPart1};
 

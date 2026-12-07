@@ -257,8 +257,8 @@ class DataRouterBackendFixture : public ::testing::Test, public ::testing::WithP
 TEST_F(DataRouterBackendFixture, AppIDSetCorrectly)
 {
     RecordProperty("Description", "Verifies setting the app id.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -269,8 +269,8 @@ TEST_F(DataRouterBackendFixture, AppIDSetCorrectly)
 TEST_F(DataRouterBackendFixture, ToSmallAppIdSetCorrectlyWithZeroPadding)
 {
     RecordProperty("Description", "Verifies setting the app id with zero padding.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kError, "DFLT", "TES");
 
@@ -281,8 +281,8 @@ TEST_F(DataRouterBackendFixture, ToSmallAppIdSetCorrectlyWithZeroPadding)
 TEST_F(DataRouterBackendFixture, ContextIdSetCorrectly)
 {
     RecordProperty("Description", "Verifies setting the context id.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -293,8 +293,8 @@ TEST_F(DataRouterBackendFixture, ContextIdSetCorrectly)
 TEST_F(DataRouterBackendFixture, ToSmallCtxSetCorrectlyWithZeroPadding)
 {
     RecordProperty("Description", "Verifies setting the context id with zero padding.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging("DFL");
 
@@ -307,8 +307,8 @@ TEST_P(DataRouterBackendFixture, LogLevelSetCorrectly)
     RecordProperty("Description",
                    "DatarouterBackend is internally using the same API as for structured logging. Check that the API "
                    "is used correctly and the log level is propagated.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(GetParam());
 
@@ -342,7 +342,7 @@ TEST_F(DataRouterBackendFixture, LogLevelDebug)
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging debug message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kDebug);
 }
@@ -352,7 +352,7 @@ TEST_F(DataRouterBackendFixture, LogLevelInfo)
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging info message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kInfo);
 }
@@ -362,7 +362,7 @@ TEST_F(DataRouterBackendFixture, LogLevelWarning)
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging warning message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kWarn);
 }
@@ -372,7 +372,7 @@ TEST_F(DataRouterBackendFixture, LogLevelError)
     RecordProperty("ParentRequirement", "SCR-1633144 ");
     RecordProperty("Description", "Verify the ability of logging error message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kError);
 }
@@ -382,7 +382,7 @@ TEST_F(DataRouterBackendFixture, LogLevelFatal)
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of logging fatal message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kFatal);
 }
@@ -392,7 +392,7 @@ TEST_F(DataRouterBackendFixture, LogLevelOff)
     RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of disabling the logging.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kOff);
 }
@@ -400,8 +400,8 @@ TEST_F(DataRouterBackendFixture, LogLevelOff)
 TEST_F(DataRouterBackendFixture, NumberOfArgsSetCorrectly)
 {
     RecordProperty("Description", "Verifies setting the number of arguments correctly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -411,8 +411,8 @@ TEST_F(DataRouterBackendFixture, NumberOfArgsSetCorrectly)
 TEST_F(DataRouterBackendFixture, PayloadSetCorrectly)
 {
     RecordProperty("Description", "Verifies setting the payload correctly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -425,8 +425,8 @@ TEST_F(DataRouterBackendFixture, PayloadSetCorrectly)
 TEST(DataRouterBackendTests, CheckSizeValid)
 {
     RecordProperty("Description", "Verifies the in-ability of reserving more slots above the maximum slot size limit.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t k_max_slots_size = 255UL;
     DatarouterMessageClientStubFactory message_client_factory;
@@ -451,8 +451,8 @@ TEST(DataRouterBackendTests, CheckSizeValid)
 TEST(DataRouterBackendTests, WhenAllPossibleSlotsUsedFailToAllocateMore)
 {
     RecordProperty("Description", "Verifies the in-ability of reserving more slots above the maximum slot size limit.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given maksimum allocation size:
     const std::size_t k_max_slots_size = 255UL;
@@ -479,8 +479,8 @@ TEST(DataRouterBackendTests, WhenAllPossibleSlotsUsedFailToAllocateMore)
 TEST_F(DataRouterBackendFixture, WhenSafeIpcIsTrueMessageClientIsCreated)
 {
     RecordProperty("Description", "Verifies the ability of creating message client instance.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const score::mw::log::SlotIndex k_max_slots_size = 255U;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -500,8 +500,8 @@ TEST_F(DataRouterBackendFixture, WhenSafeIpcIsTrueMessageClientIsCreated)
 TEST_F(DataRouterBackendFixture, WhenIdentifierIsNotDynamicUidShallBeUsed)
 {
     RecordProperty("Description", "Verifies the construction of data router backend without dynamic identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint8_t k_slots_size = 16UL;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -521,8 +521,8 @@ TEST_F(DataRouterBackendFixture, WhenIdentifierIsNotDynamicUidShallBeUsed)
 TEST_F(DataRouterBackendFixture, ConstructWithDynamicIdentifier)
 {
     RecordProperty("Description", "Verifies the construction of data router backend with dynamic identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const score::mw::log::SlotIndex k_max_slots_size = 255U;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -565,8 +565,8 @@ TEST_F(DataRouterBackendFixture, ConstructWithDynamicIdentifierAndChmodSuccess)
 TEST_F(DataRouterBackendFixture, DataRouterBackEndConstructedWithEmptyIdentifierWhenMkstempFail)
 {
     RecordProperty("Description", "Verifies the construction of data router backend when providing empty identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     config.SetDynamicDatarouterIdentifiers(true);
 

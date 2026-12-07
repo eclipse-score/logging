@@ -28,8 +28,8 @@ namespace
 TEST(FileRegistrantTest, FileBackendIsNotRegisteredWhenDisabled)
 {
     RecordProperty("Description", "When file logging is disabled, no creator shall be registered for LogMode::kFile.");
-    RecordProperty("TestType", "Verification of the control flow and data flow");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_FALSE(IsBackendAvailable(LogMode::kFile));
 }
@@ -38,8 +38,8 @@ TEST(FileRegistrantTest, CreateRecorderForModeReturnsNullptrWhenFileLoggingDisab
 {
     RecordProperty("Description",
                    "CreateRecorderForMode shall return nullptr for LogMode::kFile when file logging is disabled.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const Configuration config;
     auto recorder = CreateRecorderForMode(LogMode::kFile, config, score::cpp::pmr::get_default_resource());

@@ -101,8 +101,8 @@ class DatarouterMessageClientFactoryFixture : public ::testing::Test
 TEST_F(DatarouterMessageClientFactoryFixture, CreateOnceShouldReturnClientWithExpectedValues)
 {
     RecordProperty("Description", "Verifies the ability to instantiate a client.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto client = CreateClientWithFactory();
 
@@ -117,8 +117,8 @@ TEST_F(DatarouterMessageClientFactoryFixture, CreateOnceShouldReturnClientWithEx
 TEST_F(DatarouterMessageClientFactoryFixture, CallingCreateMoreThanOnceShallAbort)
 {
     RecordProperty("Description", "Verifies the ability of instantiating a client only once.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::ignore = CreateClientWithFactory();
 

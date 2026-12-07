@@ -120,7 +120,7 @@ TEST(WriterFactory, MissingOsalShallResultInEmptyOptional)
     RecordProperty("Description",
                    "Verifies the in-ability of creating shared memory writer in case of missing all osal parameters.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory::OsalInstances osal{nullptr, nullptr, nullptr};
     WriterFactory writer(std::move(osal));
@@ -135,7 +135,7 @@ TEST(WriterFactory, MissingOsalUnistdAndOsalMmanShallResultInEmptyOptional)
     RecordProperty("Description",
                    "Verify that create writers returns empty in case of missing OSAL parameters for unistd and mman");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory::OsalInstances osal{
         score::cpp::pmr::make_unique<score::os::FcntlMock>(score::cpp::pmr::get_default_resource()), nullptr, nullptr};
@@ -150,7 +150,7 @@ TEST(WriterFactory, MissingOsalMmanShallResultInEmptyOptional)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verify that create writer returns empty in case of missing OSAL parameter for mman");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory::OsalInstances osal{score::cpp::pmr::make_unique<score::os::FcntlMock>(score::cpp::pmr::get_default_resource()),
                                       score::cpp::pmr::make_unique<score::os::UnistdMock>(score::cpp::pmr::get_default_resource()),
@@ -166,7 +166,7 @@ TEST(WriterFactory, MissingStatOsalShallResultInEmptyOptional)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verify that create writer returns empty in case of missing OSAL parameter for mman");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory::OsalInstances osal{score::cpp::pmr::make_unique<score::os::FcntlMock>(score::cpp::pmr::get_default_resource()),
                                       score::cpp::pmr::make_unique<score::os::UnistdMock>(score::cpp::pmr::get_default_resource()),
@@ -183,7 +183,7 @@ TEST(WriterFactory, MissingStdlibShallResultInEmptyOptional)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verify that create writer returns empty in case of missing OSAL parameter for mman");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory::OsalInstances osal{score::cpp::pmr::make_unique<score::os::FcntlMock>(score::cpp::pmr::get_default_resource()),
                                       score::cpp::pmr::make_unique<score::os::UnistdMock>(score::cpp::pmr::get_default_resource()),
@@ -236,7 +236,7 @@ TEST_F(WriterFactoryFixture, WhenTheFileExistsAndCannotBeUnlinkedItShallContinue
                    "Verifies the ability of continue the execution in case of in-ability of unlink an exist file. The "
                    "component shall set the FD_CLOEXEC (or O_CLOEXEC) flag on all the file descriptor it owns");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -263,7 +263,7 @@ TEST_F(WriterFactoryFixture, InDynamicFileExistanceShallNotBeChecked)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verifies that we should not check a dynamic file creation.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -281,7 +281,7 @@ TEST_F(WriterFactoryFixture, FailureToOpenFileShallResultInEmptyOptionalResult)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verifies the in-ability of creating the writer in case of failing to open a file.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -301,7 +301,7 @@ TEST_F(WriterFactoryFixture, FailureToTruncateFileShallResultInEmptyOptionalResu
     RecordProperty("Description",
                    "Verifies the in-ability of creating the writer in case of failing to truncate a file.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -329,7 +329,7 @@ TEST_F(WriterFactoryFixture, MakeSureThatOpenCallWillOnlyBeDoneWithCorrectOpenRe
     RecordProperty("Description",
                    "Logging shared-memory files shall have read-only posix file permission for group and others");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("lobster-tracing", "MwLog.SharedMemoryFilePermissions, MwLog.FileDescriptorFlags");
 
     WriterFactory writer(std::move(osal));
@@ -347,7 +347,7 @@ TEST_F(WriterFactoryFixture, FailureToMapFileShallResultInEmptyOptionalResult)
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Verifies the in-ability of creating the writer in case of failing to map a file.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -380,7 +380,7 @@ TEST_F(WriterFactoryFixture, WhenAllMocksReturnValidShallResultValidOptionalResu
     RecordProperty("Description",
                    "Verifies the ability of creating the writer in case of all osal parameters are valid.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -412,7 +412,7 @@ TEST_F(WriterFactoryFixture, WhenMmapIsValidAndUnmmapIsFailingItShallPrintCerrMe
     RecordProperty("ParentRequirement", "SCR-1016729");
     RecordProperty("Description", "Should fail in case of mmap succeeded and munmap failed.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -447,7 +447,7 @@ TEST_F(WriterFactoryFixture, MmapReturnsNullptrValueShallCallUnmapAndReturnEmpty
         "Description",
         "Verifies that when Mmap calling returns nullptr it will lead invoking to munmap with returning empty.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 
@@ -493,7 +493,7 @@ TEST_F(WriterFactoryFixture, MmapReturingImproperAlignedMemoryShallCallUnmapAndR
                    "Verifies that when Mmap calling returns improper aligned memory it will lead invoking to munmap "
                    "with returning empty.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     WriterFactory writer(std::move(osal));
 

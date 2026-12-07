@@ -69,7 +69,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report statistics if report interval elapsed.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const std::size_t expected_no_slot_available_counter = 0;
     const std::size_t expected_message_too_long_counter = 0;
@@ -82,7 +82,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report warning in case of overdue error.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const std::size_t expected_no_slot_available_counter = 2;
     const std::size_t expected_message_too_long_counter = 1;
@@ -100,7 +100,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report warning in case of error.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(recorder_mock, StopRecord(kSlot)).Times(0);
 
@@ -115,7 +115,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
         "Description",
         "Update function will not report if the time has not passed yet. In that case no output is expected");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     InSequence in_sequence{};
     EXPECT_CALL(recorder_mock, StartRecord(_, _)).Times(0);
@@ -128,7 +128,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfAlreadyReporting)
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will not report if it is already reporting.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     InSequence in_sequence{};
     EXPECT_CALL(recorder_mock, StartRecord(_, _)).Times(1).WillOnce([this](auto, auto) {

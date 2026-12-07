@@ -29,8 +29,8 @@ TEST(RemoteRegistrantTest, RemoteBackendIsNotRegisteredWhenDisabled)
 {
     RecordProperty("Description",
                    "When remote logging is disabled, no creator shall be registered for LogMode::kRemote.");
-    RecordProperty("TestType", "Verification of the control flow and data flow");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_FALSE(IsBackendAvailable(LogMode::kRemote));
 }
@@ -39,8 +39,8 @@ TEST(RemoteRegistrantTest, CreateRecorderForModeReturnsNullptrWhenRemoteLoggingD
 {
     RecordProperty("Description",
                    "CreateRecorderForMode shall return nullptr for LogMode::kRemote when remote logging is disabled.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const Configuration config;
     auto recorder = CreateRecorderForMode(LogMode::kRemote, config, score::cpp::pmr::get_default_resource());

@@ -98,7 +98,7 @@ TEST_F(SlogBackendFixture, SlogRegisterWithCapacityBiggerThanTheMaximum)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies slog registering with slots' capacity bigger than the maximum.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     auto capacity = std::numeric_limits<SlotIndex>::max() + 1;
     config_.SetNumberOfSlots(capacity);
@@ -113,7 +113,7 @@ TEST_F(SlogBackendFixture, SlogRegisterShouldHandleError)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies slog registering in case of returning an error.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _))
         .Times(1)
@@ -128,7 +128,7 @@ TEST_F(SlogBackendFixture, ReserveSlotShouldAcquireSlot)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of reserving slot.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _));
 
@@ -144,7 +144,7 @@ TEST_F(SlogBackendFixture, LevelOffLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verbosity shall be invaild in case of disabling the logging.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_INVALID_VERBOSITY, _)).Times(1);
@@ -158,7 +158,7 @@ TEST_F(SlogBackendFixture, FatalLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging fatal message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_CRITICAL, _)).Times(1);
@@ -172,7 +172,7 @@ TEST_F(SlogBackendFixture, ErrorLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging error message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_ERROR, _)).Times(1);
@@ -186,7 +186,7 @@ TEST_F(SlogBackendFixture, WarningLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging waring message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_WARNING, _)).Times(1);
@@ -200,7 +200,7 @@ TEST_F(SlogBackendFixture, InfoLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging info message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_INFO, _)).Times(1);
@@ -214,7 +214,7 @@ TEST_F(SlogBackendFixture, DebugLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging debug message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_DEBUG1, _)).Times(1);
@@ -228,7 +228,7 @@ TEST_F(SlogBackendFixture, VerboseLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging verbose message.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_DEBUG2, _)).Times(1);
@@ -242,7 +242,7 @@ TEST_F(SlogBackendFixture, DisableTheLog)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of disabling the logging.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
 
@@ -255,7 +255,7 @@ TEST_F(SlogBackendFixture, MessageShouldContainAppCtxPayload)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies lgo message with application and context payload.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_DEBUG2, StrEq("MyAp,MyCt: Hello World"))).Times(1);
@@ -269,7 +269,7 @@ TEST_F(SlogBackendFixture, BackendShouldHandleEmptyPayload)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of hte backend of handling empty payload.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_DEBUG2, StrEq(",: "))).Times(1);
@@ -284,7 +284,7 @@ TEST_F(SlogBackendFixture, LongIdentifiersShouldBeCropped)
     RecordProperty("Description",
                    "Verifies that the application or context IDs should be cropped if it exceeds 4 characters length.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_DEBUG2, StrEq("1234,4567: "))).Times(1);
@@ -297,7 +297,7 @@ TEST_F(SlogBackendFixture, Slog2CodeShouldBeForwarded)
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("Description", "Verify if slog2 code is forwarded to slog2.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, 100, SLOG2_DEBUG2, StrEq("MyAp,MyCt: Slog message"))).Times(1);
@@ -311,7 +311,7 @@ TEST_F(SlogBackendFixture, NoSlotAvailableShouldReturnEmptyHandle)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies returning empty handler in case of no available slots.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SlogBackend backend(config_.GetNumberOfSlots(), log_record_, config_.GetAppId(), std::move(slog2_mock_));
 
@@ -329,7 +329,7 @@ TEST_F(SlogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies requesting too much slots shall be truncated.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto kMaxSlotCount = std::numeric_limits<SlotIndex>::max();
     const std::size_t kSlotNumberOverflow = static_cast<std::size_t>(kMaxSlotCount) + 2UL;
@@ -350,7 +350,7 @@ TEST_F(SlogBackendFixture, ToSloggerLogLevelInvalidLevel)
     RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Tests ToSloggerLogLevel with an invalid log level.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*slog2_mock_raw_ptr_, slog2_register(_, _, _)).Times(1).WillOnce(Return(0));
     EXPECT_CALL(*slog2_mock_raw_ptr_, MockedSlog2f(_, _, SLOG2_INVALID_VERBOSITY, _)).Times(1);

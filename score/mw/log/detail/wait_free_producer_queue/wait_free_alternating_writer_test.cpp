@@ -49,7 +49,7 @@ TEST(WaitFreeAlternatingWriterTests, WriteBufferFullShouldReturnExpectedData)
     RecordProperty("Description",
                    "Producing and consuming of logging data shall work concurrently and without cross-thread locks.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer_even(kBufferSize);
@@ -148,7 +148,7 @@ TEST(AlternatingReaderTest, EnsureSafeSwitchingToReadDataBuffer)
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};
 
@@ -186,7 +186,7 @@ TEST(AlternatingReaderTest, EnsureSwitchingIncrementsInternalCounter)
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};
     std::ignore = score::mw::log::detail::InitializeAlternatingControlBlock(control_block);
@@ -207,7 +207,7 @@ TEST(AlternatingReaderTest, EnsureToNotAcquireAnyBlockAndReturnNullInCaseTheSwit
     RecordProperty("Description",
                    "Verify the ability to not acquiring a block in case of the switch has happened more than once.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer1(kBufferSize);

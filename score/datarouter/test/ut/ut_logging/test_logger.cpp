@@ -134,7 +134,7 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeReges
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size, registering new type shall fail");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     PrepareFixture(score::mw::log::NvConfig{JSON_PATH}, 1);
     SimulateLogging();
@@ -145,7 +145,7 @@ TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
     RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     PrepareFixture(score::mw::log::NvConfig{JSON_PATH});
     EXPECT_EQ(score::platform::LogLevel::kError, logger_->get_type_level<score::mw::log::detail::LogEntry>());
