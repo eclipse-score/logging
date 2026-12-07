@@ -39,7 +39,6 @@ TEST(CommonTests, TypesShallBeLockFree)
     RecordProperty("Description", "Check that the atomic fields of the shared-memory data structure are lock-free.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-861578");
     RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking");
 
     score::mw::log::detail::SharedData data{};

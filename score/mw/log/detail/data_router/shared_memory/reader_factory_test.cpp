@@ -155,10 +155,10 @@ TEST_F(ReaderFactoryFixture, MmapFailingShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmptyOptional)
 {
-    RecordProperty("ParentRequirement", "SCR-861827");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
     RecordProperty("Description",
                    "Reader creation shall fail in case the shared data member is pointing out of bounds.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "fault-injection");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))

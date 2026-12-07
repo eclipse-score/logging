@@ -114,10 +114,10 @@ class TypeInfoTestOversized
 
 TEST_F(SharedMemoryWriterFixture, OversizedTypeRegisterShallReturnEmpty)
 {
-    RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
+    RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "If a type info returns an oversized length the type registration shall fail.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "boundary-values");
     const auto result = shared_memory_writer.TryRegisterType(TypeInfoTestOversized{});
 
     EXPECT_FALSE(result.has_value());
@@ -125,7 +125,6 @@ TEST_F(SharedMemoryWriterFixture, OversizedTypeRegisterShallReturnEmpty)
 
 TEST_F(SharedMemoryWriterFixture, BasicRegisterShallReturnValue)
 {
-    RecordProperty("Requirement", "SCR-1633921");
     RecordProperty("Description", "For a valid type the type registration shall succeed.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -136,7 +135,6 @@ TEST_F(SharedMemoryWriterFixture, BasicRegisterShallReturnValue)
 
 TEST_F(SharedMemoryWriterFixture, RegistrationInSequenceShallYieldUniqueTypes)
 {
-    RecordProperty("Requirement", "SCR-1633921");
     RecordProperty("Description", "For two valid types the type registration shall return unique identifiers.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -149,10 +147,10 @@ TEST_F(SharedMemoryWriterFixture, RegistrationInSequenceShallYieldUniqueTypes)
 
 TEST_F(SharedMemoryWriterFixture, ShallHandleOverflowAndNotFail)
 {
-    RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
+    RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "If more types than supported are registered, the registration shall fail.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     score::cpp::ignore = shared_memory_writer.TryRegisterType(TypeInfoTest{});
     for (auto i = 0UL; i < kRingSize; i++)  //  much more then it is possible
@@ -165,7 +163,6 @@ TEST_F(SharedMemoryWriterFixture, ShallHandleOverflowAndNotFail)
 
 TEST_F(SharedMemoryWriterFixture, SingleWriteReadShallBeReadPresentingTheSameValues)
 {
-    RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
     RecordProperty("Description", "Reading shall return the same type and message as written.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -200,10 +197,12 @@ TEST_F(SharedMemoryWriterFixture, SingleWriteReadShallBeReadPresentingTheSameVal
 
 TEST_P(SharedMemoryWriterOversizedRequestsFixture, WriteWithTooBigRequestShallBeRejected)
 {
-    RecordProperty("Requirement", "SCR-861534,SCR-1016719");
-    RecordProperty("Description", "Out of bounds data shall be dropped.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
+    RecordProperty("Description",
+                   "Check that a write request larger than the available shared-memory space is rejected without "
+                   "writing.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
     const auto oversized = GetParam();
@@ -234,7 +233,6 @@ TEST_P(SharedMemoryWriterOversizedRequestsFixture, WriteWithTooBigRequestShallBe
 
 TEST_F(SharedMemoryWriterFixture, MultipleConcurentRegistrationShallBeValidInCount)
 {
-    RecordProperty("Requirement", "SCR-861534,SCR-1016719,SCR-861550");
     RecordProperty("Description",
                    "Ensures that multiple concurrent type registrations shall be performed without causing memory "
                    "corruption or race conditions.");
@@ -279,7 +277,6 @@ TEST_F(SharedMemoryWriterFixture, MultipleConcurentRegistrationShallBeValidInCou
 
 TEST_F(SharedMemoryWriterFixture, MultipleConcurrentWritesShallAllBeReceivedValidInCountAndValue)
 {
-    RecordProperty("Requirement", "SCR-861550");
     RecordProperty(
         "Description",
         "Ensures that SharedMemoryWriter shall be capable of performing multiple "
