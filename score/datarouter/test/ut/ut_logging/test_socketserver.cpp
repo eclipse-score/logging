@@ -237,8 +237,6 @@ TEST_F(SocketServerCreateDltServerTest, CreateDltServerReturnsNullOnConfigError)
     RecordProperty("TestType", "Fault injection test");
     RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateDltServer()");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
-    RecordProperty("InjectionPoints", "Missing config file");
-    RecordProperty("MeasurementPoints", "Function returns nullptr");
 
     // Remove the config file to force readStaticDlt to fail
     ::remove("./etc/log-channels.json");
@@ -322,8 +320,6 @@ TEST_F(SocketServerRemainingFunctionsTest, LoadNvConfigErrorPath)
     RecordProperty("TestType", "Fault injection test");
     RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::LoadNvConfig()");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
-    RecordProperty("InjectionPoints", "Invalid config file path");
-    RecordProperty("MeasurementPoints", "Function handles error gracefully");
 
     score::mw::log::Logger& logger = score::mw::log::CreateLogger("TEST", "test");
 
@@ -418,8 +414,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateMessagePassingSessionErrorPath)
     RecordProperty("TestType", "Fault injection test");
     RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateMessagePassingSession()");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
-    RecordProperty("InjectionPoints", "Non-existent shared memory file");
-    RecordProperty("MeasurementPoints", "Function returns nullptr");
 
     // Create DltLogServer
     auto dlt_server = SocketServer::CreateDltServer(storage_handlers_);
@@ -495,8 +489,6 @@ TEST_F(SocketServerRemainingFunctionsTest, CreateMessagePassingSessionCloseFailu
     RecordProperty("TestType", "Fault injection test");
     RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::CreateMessagePassingSession()");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
-    RecordProperty("InjectionPoints", "File close() system call failure");
-    RecordProperty("MeasurementPoints", "Function continues execution despite close failure");
 
     // Create DltLogServer
     auto dlt_server = SocketServer::CreateDltServer(storage_handlers_);
@@ -588,8 +580,6 @@ TEST_F(SocketServerTest, SetThreadNameFailureHandling)
     RecordProperty("TestType", "Fault injection test");
     RecordProperty("Verifies", "::score::platform::datarouter::SocketServer::SetThreadName()");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
-    RecordProperty("InjectionPoints", "score::os::Pthread::setname_np returns unexpected error");
-    RecordProperty("MeasurementPoints", "Function does not throw");
 
     pthread_t thread_id = pthread_self();
     const score::os::Error error = score::os::Error::createFromErrno(EINVAL);

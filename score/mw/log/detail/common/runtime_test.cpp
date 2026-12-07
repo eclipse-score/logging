@@ -56,7 +56,6 @@ class RuntimeFixture : public ::testing::Test
 
 TEST_F(RuntimeFixture, CanSetALoggingBackend)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to set backend logging without exception.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -71,7 +70,6 @@ TEST_F(RuntimeFixture, CanSetALoggingBackend)
 
 TEST_F(RuntimeFixture, CanRetrieveSetRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to get the recorder properly.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -86,7 +84,6 @@ TEST_F(RuntimeFixture, CanRetrieveSetRecorder)
 
 TEST_F(RuntimeFixture, CanRetrieveFallbackRecorder)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability to get a fallback recorder.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -102,7 +99,6 @@ TEST_F(RuntimeFixture, CanRetrieveFallbackRecorder)
 
 TEST_F(RuntimeFixture, DefaultRecorderShallBeReturned)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability of returning the default recorder in case of null recorder is set.");
     RecordProperty("TestType", "Interface test");
@@ -121,7 +117,6 @@ TEST_F(RuntimeFixture, DefaultRecorderShallBeReturned)
 
 TEST_F(RuntimeFixture, WithLoggerContainerHasFreeCapacityExpectedThatNewLoggerContainsCorrectContext)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify if logger container has capacity will create this logger if it's not available.");
     RecordProperty("TestType", "Interface test");
@@ -133,7 +128,6 @@ TEST_F(RuntimeFixture, WithLoggerContainerHasFreeCapacityExpectedThatNewLoggerCo
 
 TEST(RuntimeTest, RuntimeInitializationWithPointer)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "This suite only exists to test the second branch of the runtime initialization. Since this is "
                    "static state we need a separate binary for this.");

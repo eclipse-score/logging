@@ -25,7 +25,6 @@ namespace test
 
 TEST(LoggingErrorDomainTest, TestkNoFileFoundCode)
 {
-    RecordProperty("ASIL", "QM");
     RecordProperty("TestType", "Interface test");
     RecordProperty("Description", "Verify receiving 'No file was found' message for the error code kNoFileFound.");
     RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
@@ -37,7 +36,6 @@ TEST(LoggingErrorDomainTest, TestkNoFileFoundCode)
 
 TEST(LoggingErrorDomainTest, TestkParseErrorCode)
 {
-    RecordProperty("ASIL", "QM");
     RecordProperty("TestType", "Interface test");
     RecordProperty("Description",
                    "Verify receiving 'Error when try to parse json file' message for the error"
@@ -51,7 +49,6 @@ TEST(LoggingErrorDomainTest, TestkParseErrorCode)
 
 TEST(LoggingErrorDomainTest, TestkNoChannelsFoundCode)
 {
-    RecordProperty("ASIL", "QM");
     RecordProperty("TestType", "Interface test");
     RecordProperty("Description",
                    "Verify receiving 'No channels information found' message for the error"
@@ -70,7 +67,6 @@ enum ExtendLoggingErrorCode : std::underlying_type_t<LoggingErrorCode>
 
 TEST(LoggingErrorDomainTest, TestUnknownCode)
 {
-    RecordProperty("ASIL", "QM");
     RecordProperty("TestType", "Interface test");
     RecordProperty("Description", "Verify receiving 'Unknown generic error' message for unknown error codes.");
     RecordProperty("DerivationTechnique", "Analysis of boundary values");

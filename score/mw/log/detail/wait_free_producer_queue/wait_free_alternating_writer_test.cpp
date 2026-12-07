@@ -36,7 +36,6 @@ TEST(WaitFreeAlternatingWriterTests, EnsureAtomicRequirements)
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "The used atomic data types shall be lock free");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.CrossLockingPrevention");
@@ -48,7 +47,6 @@ TEST(WaitFreeAlternatingWriterTests, EnsureAtomicRequirements)
 TEST(WaitFreeAlternatingWriterTests, WriteBufferFullShouldReturnExpectedData)
 {
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Producing and consuming of logging data shall work concurrently and without cross-thread locks.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -147,7 +145,6 @@ TEST(WaitFreeAlternatingWriterTests, WriteBufferFullShouldReturnExpectedData)
 TEST(AlternatingReaderTest, EnsureSafeSwitchingToReadDataBuffer)
 {
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
@@ -186,7 +183,6 @@ TEST(AlternatingReaderTest, EnsureSafeSwitchingToReadDataBuffer)
 TEST(AlternatingReaderTest, EnsureSwitchingIncrementsInternalCounter)
 {
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
@@ -209,7 +205,6 @@ TEST(AlternatingReaderTest, EnsureSwitchingIncrementsInternalCounter)
 TEST(AlternatingReaderTest, EnsureToNotAcquireAnyBlockAndReturnNullInCaseTheSwitchingHappenedMoreThanOnce)
 {
     RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability to not acquiring a block in case of the switch has happened more than once.");
     RecordProperty("TestingTechnique", "Requirements-based test");

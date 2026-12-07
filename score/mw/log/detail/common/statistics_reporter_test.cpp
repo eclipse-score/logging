@@ -67,7 +67,6 @@ struct StatisticsReporterFixture : public ::testing::Test
 TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Update function will report statistics if report interval elapsed.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -81,7 +80,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
 TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Update function will report warning in case of overdue error.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -100,7 +98,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
 TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Update function will report warning in case of error.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -114,7 +111,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
 TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Update function will not report if the time has not passed yet. In that case no output is expected");
@@ -130,7 +126,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
 TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfAlreadyReporting)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Update function will not report if it is already reporting.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");

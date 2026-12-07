@@ -115,7 +115,6 @@ class TypeInfoTestOversized
 TEST_F(SharedMemoryWriterFixture, OversizedTypeRegisterShallReturnEmpty)
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "If a type info returns an oversized length the type registration shall fail.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -127,7 +126,6 @@ TEST_F(SharedMemoryWriterFixture, OversizedTypeRegisterShallReturnEmpty)
 TEST_F(SharedMemoryWriterFixture, BasicRegisterShallReturnValue)
 {
     RecordProperty("Requirement", "SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "For a valid type the type registration shall succeed.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -139,7 +137,6 @@ TEST_F(SharedMemoryWriterFixture, BasicRegisterShallReturnValue)
 TEST_F(SharedMemoryWriterFixture, RegistrationInSequenceShallYieldUniqueTypes)
 {
     RecordProperty("Requirement", "SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "For two valid types the type registration shall return unique identifiers.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -153,7 +150,6 @@ TEST_F(SharedMemoryWriterFixture, RegistrationInSequenceShallYieldUniqueTypes)
 TEST_F(SharedMemoryWriterFixture, ShallHandleOverflowAndNotFail)
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "If more types than supported are registered, the registration shall fail.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -170,7 +166,6 @@ TEST_F(SharedMemoryWriterFixture, ShallHandleOverflowAndNotFail)
 TEST_F(SharedMemoryWriterFixture, SingleWriteReadShallBeReadPresentingTheSameValues)
 {
     RecordProperty("Requirement", "SCR-1633921,SCR-861534,SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reading shall return the same type and message as written.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -206,7 +201,6 @@ TEST_F(SharedMemoryWriterFixture, SingleWriteReadShallBeReadPresentingTheSameVal
 TEST_P(SharedMemoryWriterOversizedRequestsFixture, WriteWithTooBigRequestShallBeRejected)
 {
     RecordProperty("Requirement", "SCR-861534,SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Out of bounds data shall be dropped.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -241,7 +235,6 @@ TEST_P(SharedMemoryWriterOversizedRequestsFixture, WriteWithTooBigRequestShallBe
 TEST_F(SharedMemoryWriterFixture, MultipleConcurentRegistrationShallBeValidInCount)
 {
     RecordProperty("Requirement", "SCR-861534,SCR-1016719,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Ensures that multiple concurrent type registrations shall be performed without causing memory "
                    "corruption or race conditions.");
@@ -287,7 +280,6 @@ TEST_F(SharedMemoryWriterFixture, MultipleConcurentRegistrationShallBeValidInCou
 TEST_F(SharedMemoryWriterFixture, MultipleConcurrentWritesShallAllBeReceivedValidInCountAndValue)
 {
     RecordProperty("Requirement", "SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Ensures that SharedMemoryWriter shall be capable of performing multiple "

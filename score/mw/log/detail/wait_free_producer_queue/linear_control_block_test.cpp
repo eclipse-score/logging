@@ -37,7 +37,6 @@ namespace
 TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
 {
     RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "The helper function shall check if the length and offset are valid");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -56,7 +55,6 @@ TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
 TEST(LinearControlBlockTests, BytesShallNotFitInRemainingCCapacityIfOffsetBiggerThanTheBufferSize)
 {
     RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verify that the bytes can't fit in the remaining capacity in case the offset is bigger than the buffer size.");

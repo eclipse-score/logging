@@ -92,7 +92,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsInvalidS
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting the number of drops invalid size value properly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
 
@@ -105,7 +104,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsInvalidS
 TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsBufferFull)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting the number of drops buffer full value properly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -119,7 +117,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsBufferFu
 TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataSizeOfDropsBufferFull)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting the size of drops buffer full value properly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -133,7 +130,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataSizeOfDropsBufferFull
 TEST_F(SharedMemoryReaderFixture, RingBufferSizeShallReturnValueBasedOnControlBlock)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting ring buffer size bytes value properly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -153,7 +149,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsWithType
 TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallBeCalledWhenDestructing)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that the Unmap callback will get called when destructing the shared memory reader instance.");
@@ -178,7 +173,6 @@ TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallBeCalledWhenDestructing)
 TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallNotBeCalledWhenMoving)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the Unmap callback will not get called in case of moving the shared memory reader to "
                    "another instance.");
@@ -207,7 +201,6 @@ TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallNotBeCalledWhenMoving)
 TEST_F(SharedMemoryReaderFixture, ReaderNotNotifiedShallNotPerformReads)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -244,7 +237,6 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotNotifiedShallNotPerformReads)
 TEST_F(SharedMemoryReaderFixture, ReadDetached)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -277,7 +269,6 @@ TEST_F(SharedMemoryReaderFixture, ReadDetached)
 TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallReturnNulloptWhenNotReleasedByWriters)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -307,7 +298,6 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallReturnNulloptWhenNotRelease
 TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallAcquireData)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of doing read when Notifying acquisition first.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -371,7 +361,6 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallAcquireData)
 TEST_F(SharedMemoryReaderFixture, WriterAcquireShallAllowDataToBeWritten)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of writing data when allocate for writing.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -435,7 +424,6 @@ TEST_F(SharedMemoryReaderFixture, WriterAcquireShallAllowDataToBeWritten)
 TEST_F(SharedMemoryReaderFixture, CorruptedHeaderSizeTooSmallShallIgnoreEntry)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies ignoring the entry in case of using corrupted header.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -486,7 +474,6 @@ TEST_F(SharedMemoryReaderFixture, CorruptedHeaderSizeTooSmallShallIgnoreEntry)
 TEST_F(SharedMemoryReaderFixture, CorruptedRegistrationHeaderSizeTooSmallShallIgnoreEntry)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies ignoring the entry in case of using corrupted registration header.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -551,7 +538,6 @@ TEST_F(SharedMemoryReaderFixture, CorruptedRegistrationHeaderSizeTooSmallShallIg
 TEST_F(SharedMemoryReaderFixture, WriterDetachedShallAllowDataToBeReadWithoutSwitching)
 {
     RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the ability of read the data without switching in case of detached the writer.");
     RecordProperty("TestingTechnique", "Requirements-based test");

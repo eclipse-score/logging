@@ -84,7 +84,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "RecorderFactory can create DataRouterRecorder if remote is configured.");
     RecordProperty("TestingTechnique", "Requirements-based test");
 
@@ -104,7 +103,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
 TEST_F(RecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
 {
     RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
     RecordProperty("TestingTechnique", "Requirements-based test");

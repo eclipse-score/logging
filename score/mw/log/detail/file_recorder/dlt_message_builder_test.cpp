@@ -71,7 +71,6 @@ TEST_F(DltMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
     RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt will deplete after header and payload.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.AutosarLogTraceSpec");
@@ -89,7 +88,6 @@ TEST_F(DltMessageBuilderFixture, StorageHeaderShallHaveSpecificElements)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt Storage Header format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -110,7 +108,6 @@ TEST_F(DltMessageBuilderFixture, HeaderShallHaveSpecificElements)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00458, PRS_Dlt_00319, PRS_Dlt_00094");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt Header format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -133,7 +130,6 @@ TEST_F(DltMessageBuilderFixture, ExtendedHeaderShallHaveSpecificElements)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00617");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt Extended Header format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -155,7 +151,6 @@ TEST_F(DltMessageBuilderFixture, PayloadShallHaveSetText)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt message format.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
@@ -173,7 +168,6 @@ TEST(DltMessageBuilderFunctionTest, TestDisableDltExtendedHeader)
 {
     RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies DLT standard header types without the exteded header enabled.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");

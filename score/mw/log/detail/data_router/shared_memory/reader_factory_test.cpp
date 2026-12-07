@@ -71,7 +71,6 @@ class ReaderFactoryFixture : public ::testing::Test
 
 TEST_F(ReaderFactoryFixture, FailingCallToFstatShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of failing invocation of fstat.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -88,7 +87,6 @@ TEST_F(ReaderFactoryFixture, FailingCallToFstatShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, FstatInvalidReturnShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of invalid return value from fstat invocation.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -109,7 +107,6 @@ TEST_F(ReaderFactoryFixture, FstatInvalidReturnShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, FstatReturningSizeTooSmallShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Reader creation shall fail in case of returning too small size from fstat invocation.");
     RecordProperty("TestType", "Interface test");
@@ -132,7 +129,6 @@ TEST_F(ReaderFactoryFixture, FstatReturningSizeTooSmallShallResultInEmptyOptiona
 
 TEST_F(ReaderFactoryFixture, MmapFailingShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of failing invocation of mmap.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -160,7 +156,6 @@ TEST_F(ReaderFactoryFixture, MmapFailingShallResultInEmptyOptional)
 TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmptyOptional)
 {
     RecordProperty("ParentRequirement", "SCR-861827");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Reader creation shall fail in case the shared data member is pointing out of bounds.");
     RecordProperty("TestingTechnique", "Requirements-based test");
@@ -192,7 +187,6 @@ TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmp
 
 TEST_F(ReaderFactoryFixture, UnexpectedPidShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of using unexpected pid.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -223,7 +217,6 @@ TEST_F(ReaderFactoryFixture, UnexpectedPidShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, ProperSetupShallResultValidReader)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Testing the creation of the reader correctly.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -255,7 +248,6 @@ TEST_F(ReaderFactoryFixture, ProperSetupShallResultValidReader)
 
 TEST_F(ReaderFactoryFixture, UnmapFailureShallResultValidReader)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies returning a vaild reader in case of unmap failure.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -285,7 +277,6 @@ TEST_F(ReaderFactoryFixture, UnmapFailureShallResultValidReader)
 
 TEST(ReaderFactoryTests, DefaultShallCreateReaderFactoryImpl)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the default reader factory shall create a reader factory implementation instance.");
     RecordProperty("TestType", "Interface test");
@@ -298,7 +289,6 @@ TEST(ReaderFactoryTests, DefaultShallCreateReaderFactoryImpl)
 
 TEST(ReaderFactoryTests, NullPtrResourceShallNotCreateReaderFactoryImpl)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the null ptr resource shall not create a reader factory implementation instance.");
     RecordProperty("TestType", "Interface test");

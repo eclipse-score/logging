@@ -38,7 +38,6 @@ std::array<char, 6> gRandomPart2{"y"};
 
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnTrueForEqualConnectMessageFromClientInstances)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Checks the equal operator of ConnectMessageFromClient for equaly ConenctMessageFromClients instances.");
@@ -52,7 +51,6 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnTrueForEqualConnectMessag
 
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentAppids)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal App ids.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -64,7 +62,6 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentAppids)
 
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentUids)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal uids.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -76,7 +73,6 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentUids)
 
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentDynamicDatarouterIdentifiers)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Checks the equal operator of ConnectMessageFromClient for unequal dynamic identifiers.");
     RecordProperty("TestType", "Interface test");
@@ -89,7 +85,6 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentDynamicD
 
 TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentRandomPart)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Checks the equal operator of ConnectMessageFromClient for unequal random parts.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -101,7 +96,6 @@ TEST(DataRouterMessagesTests, EqualOperatorShouldReturnFalseForDifferentRandomPa
 
 TEST(DataRouterMessagesTests, GetGUIShouldReturnCorrectValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Checks GetUid function of ConnectMessageFromClient return correct value.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -117,7 +111,6 @@ TEST(DataRouterMessagesTests, GetGUIShouldReturnCorrectValue)
 
 TEST(DataRouterMessagesTests, GetUseDynamicIdentifierShouldReturnCorrectValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Checks GetUseDynamicIdentifier function of ConnectMessageFromClient return correct value.");
     RecordProperty("TestType", "Interface test");
@@ -134,7 +127,6 @@ TEST(DataRouterMessagesTests, GetUseDynamicIdentifierShouldReturnCorrectValue)
 
 TEST(DataRouterMessagesTests, GetAppIdDynamicIdentifierShouldReturnCorrectValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Checks GetAppId function of ConnectMessageFromClient return correct value.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");

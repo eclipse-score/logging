@@ -100,7 +100,6 @@ class DatarouterMessageClientFactoryFixture : public ::testing::Test
 
 TEST_F(DatarouterMessageClientFactoryFixture, CreateOnceShouldReturnClientWithExpectedValues)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability to instantiate a client.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -117,7 +116,6 @@ TEST_F(DatarouterMessageClientFactoryFixture, CreateOnceShouldReturnClientWithEx
 
 TEST_F(DatarouterMessageClientFactoryFixture, CallingCreateMoreThanOnceShallAbort)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of instantiating a client only once.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");

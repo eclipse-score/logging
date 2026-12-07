@@ -60,7 +60,6 @@ class DataRouterRecorderFixtureWithDepletedBackend : public testing::Test
 
 TEST_F(DataRouterRecorderFixtureWithDepletedBackend, WillReturnEmptySlot)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the in-ability of reserving a slot with depleted backend.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -94,7 +93,6 @@ class DataRouterRecorderFixtureWithLogLevelCheck : public testing::Test
 
 TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainSlotForSufficientLogLevel)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of reserving a slot with proper context ID.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -106,7 +104,6 @@ TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainSlotForSufficientLo
 TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainEmptySlotForInsufficentLogLevel)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__inactive_logstream");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the in-ability of returning a slot in case of inactive log level.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -118,7 +115,6 @@ TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, WillObtainEmptySlotForInsuffi
 TEST_F(DataRouterRecorderFixtureWithLogLevelCheck, DisablesOrEnablesLogAccordingToLevel)
 {
     RecordProperty("PartiallyVerifies", "comp_req__log__inactive_logstream");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of checking the log availability using 'IsLogEnabled' API.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -165,7 +161,6 @@ class DataRouterRecorderFixture : public ::testing::Test
 
 TEST_F(DataRouterRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
     RecordProperty("Description", "Verifies that too many arguments shall lead to a truncated log.");
     RecordProperty("TestType", "Interface test");
@@ -184,7 +179,6 @@ TEST_F(DataRouterRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
 
 TEST_F(DataRouterRecorderFixture, TooLargeSinglePayloadWillYieldTruncatedLog)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that a too large single payload shall lead to truncate the log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -201,7 +195,6 @@ TEST_F(DataRouterRecorderFixture, TooLargeSinglePayloadWillYieldTruncatedLog)
 
 TEST_F(DataRouterRecorderFixture, LogBool)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording boolean datatype log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -211,7 +204,6 @@ TEST_F(DataRouterRecorderFixture, LogBool)
 
 TEST_F(DataRouterRecorderFixture, LogUint8_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording uint8-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -221,7 +213,6 @@ TEST_F(DataRouterRecorderFixture, LogUint8_t)
 
 TEST_F(DataRouterRecorderFixture, LogInt8_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording int8-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -231,7 +222,6 @@ TEST_F(DataRouterRecorderFixture, LogInt8_t)
 
 TEST_F(DataRouterRecorderFixture, LogUint16_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording uint16-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -241,7 +231,6 @@ TEST_F(DataRouterRecorderFixture, LogUint16_t)
 
 TEST_F(DataRouterRecorderFixture, LogInt16_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording int16-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -251,7 +240,6 @@ TEST_F(DataRouterRecorderFixture, LogInt16_t)
 
 TEST_F(DataRouterRecorderFixture, LogUint32_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording uint32-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -261,7 +249,6 @@ TEST_F(DataRouterRecorderFixture, LogUint32_t)
 
 TEST_F(DataRouterRecorderFixture, LogInt32_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording int32-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -271,7 +258,6 @@ TEST_F(DataRouterRecorderFixture, LogInt32_t)
 
 TEST_F(DataRouterRecorderFixture, LogUint64_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording uint64-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -281,7 +267,6 @@ TEST_F(DataRouterRecorderFixture, LogUint64_t)
 
 TEST_F(DataRouterRecorderFixture, LogInt64_t)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording int64-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -291,7 +276,6 @@ TEST_F(DataRouterRecorderFixture, LogInt64_t)
 
 TEST_F(DataRouterRecorderFixture, LogFloat)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording float datatype log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -301,7 +285,6 @@ TEST_F(DataRouterRecorderFixture, LogFloat)
 
 TEST_F(DataRouterRecorderFixture, LogDouble)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording double datatype log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -311,7 +294,6 @@ TEST_F(DataRouterRecorderFixture, LogDouble)
 
 TEST_F(DataRouterRecorderFixture, LogStringView)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording stringview datatype log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -321,7 +303,6 @@ TEST_F(DataRouterRecorderFixture, LogStringView)
 
 TEST_F(DataRouterRecorderFixture, Log_LogHex8)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording hex8-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -331,7 +312,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex8)
 
 TEST_F(DataRouterRecorderFixture, Log_LogHex16)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording hex16-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -341,7 +321,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex16)
 
 TEST_F(DataRouterRecorderFixture, Log_LogHex32)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording hex32-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -351,7 +330,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex32)
 
 TEST_F(DataRouterRecorderFixture, Log_LogHex64)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording hex64-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -361,7 +339,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogHex64)
 
 TEST_F(DataRouterRecorderFixture, Log_LogBin8)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording binary8-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -371,7 +348,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin8)
 
 TEST_F(DataRouterRecorderFixture, Log_LogBin16)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording binary16-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -381,7 +357,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin16)
 
 TEST_F(DataRouterRecorderFixture, Log_LogBin32)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording binary32-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -391,7 +366,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin32)
 
 TEST_F(DataRouterRecorderFixture, Log_LogBin64)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording binary64-based log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -401,7 +375,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogBin64)
 
 TEST_F(DataRouterRecorderFixture, Log_LogRawBuffer)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording raw buffer log.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -411,7 +384,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogRawBuffer)
 
 TEST_F(DataRouterRecorderFixture, Log_LogSlog2Message)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of recording LogSlog2Message.");
     RecordProperty("TestType", "Interface test");
     RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
@@ -422,7 +394,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogSlog2Message)
 TEST(DataRouterRecorderTests, DatarouterRecorderShouldClearSlotOnStart)
 {
     RecordProperty("Requirement", "SCR-1633236");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Recorder should clean slots before reuse.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
