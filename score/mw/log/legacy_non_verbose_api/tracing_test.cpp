@@ -159,7 +159,6 @@ class LoggerFixture : public ::testing::Test
 
 TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeRegesteringNewTypeShallFail)
 {
-    RecordProperty("Requirement", "SCR-861827,SCR-1633921,SCR-861550");
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size, registering new type shall fail");
     RecordProperty("TestType", "requirements-based");
@@ -171,7 +170,6 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeReges
 
 TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithOneKiloBytesBufferSizeRegesteringNewTypeShallFail)
 {
-    RecordProperty("Requirement", "SCR-861827,SCR-1633921,SCR-861550");
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size (1 kiloBytes), registering new type "
                    "shall fail");
@@ -185,7 +183,6 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithOneKiloBytesBufferSizeRe
 
 TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -199,7 +196,6 @@ TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
 
 TEST_F(LoggerFixture, WhenProvidingNvConfigWithErrorShallGetErrorContent)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-7263547,SCR-1633921");
     RecordProperty("Description", "Unable to parse the JSON file due to error in the content.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -251,7 +247,6 @@ TEST(LoggerFallback, AllArgsNulloptShallReturnFailsafeFallback)
 
 TEST_F(LoggerFixture, WhenProvidingWrongCtxIdWillLeadToVerboseLogLevelThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "The log level should set to verbose when providing wrong ctx id.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -262,7 +257,6 @@ TEST_F(LoggerFixture, WhenProvidingWrongCtxIdWillLeadToVerboseLogLevelThreshold)
 
 TEST_F(LoggerFixture, GetSharedMemoryWriterShallFailWhenThereIsNoSharedMemoryAllocatedUsingLoggerInstanceInitialization)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty(
         "Description",
         "The code should terminate when getting the shared memory writer when there is no shared memory allocated. ");
@@ -280,7 +274,6 @@ TEST_F(
     LoggerFixture,
     GetSharedMemoryWriterShallFailWhenThereIsNoSharedMemoryAllocatedUsingLoggerInstanceInitializationAndCallingRegisterType)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description",
                    "The code should terminate when getting the shared-memory writer if there is no shared memory "
                    "allocated during the RegisterType call.");
@@ -297,7 +290,6 @@ TEST_F(
 
 TEST_F(LoggerFixture, WhenTraceWithLoggerIsNotEnabled)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "The testcase verifies logentry enable() as false case.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -331,7 +323,6 @@ SCORE_STRUCT_TRACEABLE(DropCounterTestEntry, test_value)
 
 TEST(TraceFixtureTest, WhenTraceWithLogEnabledAndTraceLevelDoesNotExceed)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "This testcase verifies that we can enable log entry with kVerbose(valid) log level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -346,7 +337,6 @@ TEST(TraceFixtureTest, WhenTraceWithLogEnabledAndTraceLevelDoesNotExceed)
 
 TEST(TraceFixtureTest, WhenTraceWithLogLevelEnabledButLevelExceeded)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description", "This testcase verifies that we can't enabled logentry with invalid log level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -387,7 +377,6 @@ TEST_F(LoggerFixture, WhenTypeRegistrationFailsDroppedLogsCounterIsIncremented)
 
 TEST_F(LoggerFixture, WhenContextIdNotInContextLogLevelMapGetTypeThresholdReturnsVerbose)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
     RecordProperty("Description",
                    "When a type is registered in nvconfig but its context ID is not in the context log level map, "
                    "get_type_threshold shall return kVerbose (default)");
@@ -410,7 +399,6 @@ TEST_F(LoggerFixture, WhenContextIdNotInContextLogLevelMapGetTypeThresholdReturn
 
 TEST(TraceFixtureTest, TraceFatalFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that TRACE_FATAL calls TRACE_LEVEL with kFatal level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -423,7 +411,6 @@ TEST(TraceFixtureTest, TraceFatalFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceWarnFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that TRACE_WARN calls TRACE_LEVEL with kWarn level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -436,7 +423,6 @@ TEST(TraceFixtureTest, TraceWarnFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceVerboseFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that TRACE_VERBOSE calls TRACE_LEVEL with kVerbose level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -449,7 +435,6 @@ TEST(TraceFixtureTest, TraceVerboseFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceDebugFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that TRACE_DEBUG calls TRACE_LEVEL with kDebug level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -462,7 +447,6 @@ TEST(TraceFixtureTest, TraceDebugFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceInfoFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
     RecordProperty("Description", "Verifies that TRACE_INFO calls TRACE_LEVEL with kInfo level");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
