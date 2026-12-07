@@ -330,7 +330,6 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
     RecordProperty("Description", "Check that a message logged at verbose level is sent in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("lobster-tracing", "MwLog.DltVerboseMode");
 
     SimulateLogging(LogLevel::kVerbose);
@@ -338,57 +337,62 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
 
 TEST_F(DataRouterBackendFixture, LogLevelDebug)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("Description", "Verify the ability of logging debug message.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at debug level is handed over to the Datarouter in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kDebug);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelInfo)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("Description", "Verify the ability of logging info message.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at info level is handed over to the Datarouter in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kInfo);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelWarning)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("Description", "Verify the ability of logging warning message.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at warning level is handed over to the Datarouter in DLT verbose "
+                   "mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kWarn);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelError)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144 ");
-    RecordProperty("Description", "Verify the ability of logging error message.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at error level is handed over to the Datarouter in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kError);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelFatal)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("Description", "Verify the ability of logging fatal message.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at fatal level is handed over to the Datarouter in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
-    RecordProperty("DerivationTechnique", "requirements-analysis");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kFatal);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelOff)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
     RecordProperty("Description", "Verify the ability of disabling the logging.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");

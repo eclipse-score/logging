@@ -83,7 +83,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
                    "when remote mode is configured.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("Requirement", "SCR-861534");
 
     const Configuration config{};
     auto recorder =
@@ -100,9 +99,10 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
 
 TEST_F(RecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
+    RecordProperty("PartiallyVerifies", "comp_req__log__remote_backend_activation");
     RecordProperty("Description",
-                   "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
+                   "Check that a log mode set containing kRemote yields a composite recorder that includes the "
+                   "DataRouterRecorder when the remote backend is available.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 

@@ -393,7 +393,6 @@ TEST_F(DataRouterRecorderFixture, Log_LogSlog2Message)
 
 TEST(DataRouterRecorderTests, DatarouterRecorderShouldClearSlotOnStart)
 {
-    RecordProperty("Requirement", "SCR-1633236");
     RecordProperty("Description", "Recorder should clean slots before reuse.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
