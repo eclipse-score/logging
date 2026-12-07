@@ -69,8 +69,6 @@ TEST_F(DltMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
                    "Check that the DLT message builder depletes after the header and payload spans are consumed.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
     RecordProperty("lobster-tracing", "MwLog.AutosarLogTraceSpec");
 
     unit_.SetNextMessage(log_record_);
@@ -84,10 +82,9 @@ TEST_F(DltMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
 
 TEST_F(DltMessageBuilderFixture, StorageHeaderShallHaveSpecificElements)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00405");
+    RecordProperty("PartiallyVerifies", "comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Dlt Storage Header format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
@@ -104,10 +101,9 @@ TEST_F(DltMessageBuilderFixture, StorageHeaderShallHaveSpecificElements)
 
 TEST_F(DltMessageBuilderFixture, HeaderShallHaveSpecificElements)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00458, PRS_Dlt_00319, PRS_Dlt_00094");
+    RecordProperty("PartiallyVerifies", "comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Dlt Header format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
@@ -126,10 +122,9 @@ TEST_F(DltMessageBuilderFixture, HeaderShallHaveSpecificElements)
 
 TEST_F(DltMessageBuilderFixture, ExtendedHeaderShallHaveSpecificElements)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00617");
+    RecordProperty("PartiallyVerifies", "comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Dlt Extended Header format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
@@ -147,10 +142,9 @@ TEST_F(DltMessageBuilderFixture, ExtendedHeaderShallHaveSpecificElements)
 
 TEST_F(DltMessageBuilderFixture, PayloadShallHaveSetText)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
+    RecordProperty("PartiallyVerifies", "comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Dlt message format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     unit_.SetNextMessage(log_record_);
@@ -164,10 +158,9 @@ TEST_F(DltMessageBuilderFixture, PayloadShallHaveSetText)
 
 TEST(DltMessageBuilderFunctionTest, TestDisableDltExtendedHeader)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00459");
+    RecordProperty("PartiallyVerifies", "comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies DLT standard header types without the exteded header enabled.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::DltVerboseHeader dlt_header;
