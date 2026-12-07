@@ -36,10 +36,9 @@ class DLTFormatFixture : public ::testing::Test
 
 TEST_F(DLTFormatFixture, TypeInfomrationForBoolean)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00139, PRS_Dlt_00625");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for boolean value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, true);
@@ -52,10 +51,9 @@ TEST_F(DLTFormatFixture, TypeInfomrationForBoolean)
 
 TEST_F(DLTFormatFixture, BooleanValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00422, PRS_Dlt_00423, PRS_Dlt_00369");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies boolean value TRUE is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, true);
@@ -65,10 +63,9 @@ TEST_F(DLTFormatFixture, BooleanValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, BooleanValueFalseCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236, PRS_Dlt_00423, PRS_Dlt_00369");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00423, PRS_Dlt_00369");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies boolean value FALSE is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, false);
@@ -78,10 +75,9 @@ TEST_F(DLTFormatFixture, BooleanValueFalseCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInfomrationForUint8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for uint8 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint8_t{42U});
@@ -94,10 +90,9 @@ TEST_F(DLTFormatFixture, TypeInfomrationForUint8)
 
 TEST_F(DLTFormatFixture, Uint8ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies uint8 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint8_t{0x42});
@@ -107,10 +102,9 @@ TEST_F(DLTFormatFixture, Uint8ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeIsNotStoredIfNotWholePayloadFitsIntoBuffer)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for uint8 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Given a buffer that is to small to fit TypeInformation + Payload
@@ -126,10 +120,9 @@ TEST_F(DLTFormatFixture, TypeIsNotStoredIfNotWholePayloadFitsIntoBuffer)
 
 TEST_F(DLTFormatFixture, TypeInfomrationForUint16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for uint16 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint16_t{0xABCD});
@@ -142,10 +135,9 @@ TEST_F(DLTFormatFixture, TypeInfomrationForUint16)
 
 TEST_F(DLTFormatFixture, Uint16ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies uint16 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint16_t{0x42AB});
@@ -156,10 +148,9 @@ TEST_F(DLTFormatFixture, Uint16ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInfomrationForUint32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for uint32 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint32_t{0xABCDEF00});
@@ -172,10 +163,9 @@ TEST_F(DLTFormatFixture, TypeInfomrationForUint32)
 
 TEST_F(DLTFormatFixture, Uint32ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies uint32 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint32_t{0x42ABCDEF});
@@ -188,10 +178,9 @@ TEST_F(DLTFormatFixture, Uint32ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInfomrationForUint64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for uint64 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint64_t{0xABCDEF00ABCDEF00});
@@ -204,10 +193,9 @@ TEST_F(DLTFormatFixture, TypeInfomrationForUint64)
 
 TEST_F(DLTFormatFixture, Uint64ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies uint64 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint64_t{0x42ABCDEF01020304});
@@ -224,10 +212,9 @@ TEST_F(DLTFormatFixture, Uint64ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForInt8)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for int8 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int8_t{-42});
@@ -240,10 +227,9 @@ TEST_F(DLTFormatFixture, TypeInformationForInt8)
 
 TEST_F(DLTFormatFixture, Int8ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies int8 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int8_t{-42});
@@ -253,10 +239,9 @@ TEST_F(DLTFormatFixture, Int8ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForInt16)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for int16 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int16_t{-32768});
@@ -269,10 +254,9 @@ TEST_F(DLTFormatFixture, TypeInformationForInt16)
 
 TEST_F(DLTFormatFixture, Int16ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies int16 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int16_t{-32768});
@@ -283,10 +267,9 @@ TEST_F(DLTFormatFixture, Int16ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForInt32)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for int32 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int32_t{-2147483648});
@@ -299,10 +282,9 @@ TEST_F(DLTFormatFixture, TypeInformationForInt32)
 
 TEST_F(DLTFormatFixture, Int32ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies int32 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::int32_t{-2147483648});
@@ -315,10 +297,9 @@ TEST_F(DLTFormatFixture, Int32ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForInt64)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for int64 value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::numeric_limits<std::int64_t>::min());
@@ -331,10 +312,9 @@ TEST_F(DLTFormatFixture, TypeInformationForInt64)
 
 TEST_F(DLTFormatFixture, Int64ValueTrueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00370");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies int64 value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::numeric_limits<std::int64_t>::min());
@@ -351,10 +331,9 @@ TEST_F(DLTFormatFixture, Int64ValueTrueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForFloat)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00390, PRS_Dlt_00145, PRS_Dlt_00371");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for float value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, float{1.0F});
@@ -367,10 +346,9 @@ TEST_F(DLTFormatFixture, TypeInformationForFloat)
 
 TEST_F(DLTFormatFixture, FloatValueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00371");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies float value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, float{1.0F});
@@ -383,10 +361,9 @@ TEST_F(DLTFormatFixture, FloatValueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForDouble)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00390, PRS_Dlt_00145, PRS_Dlt_00371");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for double value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, double{1.0});
@@ -399,10 +376,9 @@ TEST_F(DLTFormatFixture, TypeInformationForDouble)
 
 TEST_F(DLTFormatFixture, DoubleValueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00371");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies double value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, double{1.0});
@@ -419,10 +395,9 @@ TEST_F(DLTFormatFixture, DoubleValueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, TypeInformationForString)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00420, PRS_Dlt_00155");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for string value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::string_view{"Hello World"});
@@ -435,10 +410,9 @@ TEST_F(DLTFormatFixture, TypeInformationForString)
 
 TEST_F(DLTFormatFixture, StringValueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00156, PRS_Dlt_00373");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies string value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::string_view{"Hello World"});
@@ -464,10 +438,9 @@ TEST_F(DLTFormatFixture, StringValueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, StringValueDoesNotFitNullTermination)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00156, PRS_Dlt_00373");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies string value does not fit in buffer shall be cropped.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     buffer.clear();
@@ -491,11 +464,10 @@ TEST_F(DLTFormatFixture, StringValueDoesNotFitNullTermination)
 
 TEST_F(DLTFormatFixture, TypeInformationForUint8InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint8 value with hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint8_t{42U}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -508,10 +480,10 @@ TEST_F(DLTFormatFixture, TypeInformationForUint8InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForHex8InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 8 bits value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogHex8{0xFF}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -524,10 +496,10 @@ TEST_F(DLTFormatFixture, TypeInformationForHex8InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForHex16InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 16 bits value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogHex16{0xFFFF}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -540,10 +512,10 @@ TEST_F(DLTFormatFixture, TypeInformationForHex16InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForHex32InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 32 bits value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogHex32{0xFFFFFF}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -556,10 +528,10 @@ TEST_F(DLTFormatFixture, TypeInformationForHex32InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForHex64InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 64 bits value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogHex64{0xFFFFFFFF}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -572,10 +544,10 @@ TEST_F(DLTFormatFixture, TypeInformationForHex64InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForBin8InBin)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 8 bits value in binary representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogBin8{0xFF}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -588,10 +560,10 @@ TEST_F(DLTFormatFixture, TypeInformationForBin8InBin)
 
 TEST_F(DLTFormatFixture, TypeInformationForBin16InBin)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 16 bits value in binary representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogBin16{0xFFFF}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -604,10 +576,10 @@ TEST_F(DLTFormatFixture, TypeInformationForBin16InBin)
 
 TEST_F(DLTFormatFixture, TypeInformationForBin32InBin)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 32 bits value in binary representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogBin32{0xFFFFFF}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -620,10 +592,10 @@ TEST_F(DLTFormatFixture, TypeInformationForBin32InBin)
 
 TEST_F(DLTFormatFixture, TypeInformationForBin64InBin)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode");
     RecordProperty("Description",
                    "Verifies Type-Information for 64 bits value in binary representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, LogBin64{0xFFFFFFFF}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -636,11 +608,10 @@ TEST_F(DLTFormatFixture, TypeInformationForBin64InBin)
 
 TEST_F(DLTFormatFixture, TypeInformationForUint16InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint16 value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint16_t{0xABCD}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -653,11 +624,10 @@ TEST_F(DLTFormatFixture, TypeInformationForUint16InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForUint32InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint32 value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint32_t{0xABCDEF00}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -670,11 +640,10 @@ TEST_F(DLTFormatFixture, TypeInformationForUint32InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationForUint64InHex)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint64 value in hex representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint64_t{0xABCDEF00ABCDEF00}, score::mw::log::detail::IntegerRepresentation::kHex);
@@ -687,11 +656,10 @@ TEST_F(DLTFormatFixture, TypeInformationForUint64InHex)
 
 TEST_F(DLTFormatFixture, TypeInformationUInt8InBinary)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint8 value with bin representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint8_t{42U}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -704,11 +672,10 @@ TEST_F(DLTFormatFixture, TypeInformationUInt8InBinary)
 
 TEST_F(DLTFormatFixture, TypeInformationUint16InBinary)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint16 value in bin representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint16_t{0xABCD}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -721,11 +688,10 @@ TEST_F(DLTFormatFixture, TypeInformationUint16InBinary)
 
 TEST_F(DLTFormatFixture, TypeInformationUint32InBinary)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint32 value in bin representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint32_t{0xABCDEF00}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -738,11 +704,10 @@ TEST_F(DLTFormatFixture, TypeInformationUint32InBinary)
 
 TEST_F(DLTFormatFixture, TypeInformationUint64InBinary)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00386, PRS_Dlt_00356, PRS_Dlt_00358, PRS_Dlt_00370, PRS_Dlt_00782");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description",
                    "Verifies Type-Information for uint64 value in bin representation is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     DLTFormat::Log(payload, std::uint64_t{0xABCDEF00ABCDEF00}, score::mw::log::detail::IntegerRepresentation::kBinary);
@@ -755,10 +720,9 @@ TEST_F(DLTFormatFixture, TypeInformationUint64InBinary)
 
 TEST_F(DLTFormatFixture, TypeInformationForRaw)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00625");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies Type-Information for raw value is in correct format.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     std::vector<char> data{{1, 2, 3}};
@@ -772,10 +736,9 @@ TEST_F(DLTFormatFixture, TypeInformationForRaw)
 
 TEST_F(DLTFormatFixture, RawValueCorrectlyTransformed)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00160, PRS_Dlt_00374");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies raw value is correctly transformed.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     std::vector<char> data{{1, 2, 3}};
@@ -793,10 +756,9 @@ TEST_F(DLTFormatFixture, RawValueCorrectlyTransformed)
 
 TEST_F(DLTFormatFixture, RawValueDoesNotFitWhole)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00160, PRS_Dlt_00374");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies raw buffer does not fit in buffer shall be cropped.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     buffer.clear();
@@ -816,10 +778,9 @@ TEST_F(DLTFormatFixture, RawValueDoesNotFitWhole)
 
 TEST_F(DLTFormatFixture, RawValueDoesNotFitAny)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144, SCR-1633236");
-    RecordProperty("AutosarRequirement", "PRS_Dlt_00160, PRS_Dlt_00374");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__autosar_log_trace_spec");
     RecordProperty("Description", "Verifies empty buffer does not fit any byte, shall be skipped.");
-    RecordProperty("TestType", "requirements-based");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
     buffer.clear();

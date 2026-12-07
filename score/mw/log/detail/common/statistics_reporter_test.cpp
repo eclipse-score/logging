@@ -66,8 +66,10 @@ struct StatisticsReporterFixture : public ::testing::Test
 
 TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
-    RecordProperty("Description", "Update function will report statistics if report interval elapsed.");
+    RecordProperty("PartiallyVerifies", "comp_req__log__log_loss_detect");
+    RecordProperty("Description",
+                   "Check that Update reports the slot and drop statistics, including the number of messages dropped "
+                   "for lack of a free slot, once the report interval has elapsed.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
 
@@ -79,7 +81,7 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportIfOverDue)
 
 TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
+    RecordProperty("PartiallyVerifies", "comp_req__log__log_loss_detect");
     RecordProperty("Description", "Update function will report warning in case of overdue error.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -97,7 +99,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningIfOverDueAndErrors)
 
 TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will report warning in case of error.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -110,7 +111,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallReportWarningMessageIsTooooLong)
 
 TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty(
         "Description",
         "Update function will not report if the time has not passed yet. In that case no output is expected");
@@ -125,7 +125,6 @@ TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfNotYetTimeToReport)
 
 TEST_F(StatisticsReporterFixture, UpdateShallGiveUpIfAlreadyReporting)
 {
-    RecordProperty("ParentRequirement", "SCR-1633236");
     RecordProperty("Description", "Update function will not report if it is already reporting.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
