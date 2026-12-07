@@ -81,7 +81,6 @@ TEST_F(SyslogBackendFixture, SyslogOpenlog)
     RecordProperty("Description", "Check that the system logger backend registers with syslog and forwards logs to it.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-8017664");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _));
 
@@ -92,7 +91,6 @@ TEST_F(SyslogBackendFixture, SyslogOpenlogWithCapacityBiggerThanTheMaximum)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies backend construction with slots' capacity bigger than the maximum.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -108,7 +106,6 @@ TEST_F(SyslogBackendFixture, ReserveSlotShouldAcquireSlot)
 {
     RecordProperty("lobster-tracing", "MwLog.CrossLockingPrevention");
     RecordProperty("PartiallyVerifies", "comp_req__log__cross_locking");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of reserving slot.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -125,7 +122,6 @@ TEST_F(SyslogBackendFixture, LevelOffProducesNoEmit)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "A kOff level shall not be emitted to syslog.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -140,7 +136,6 @@ TEST_F(SyslogBackendFixture, FatalLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging fatal message.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -155,7 +150,6 @@ TEST_F(SyslogBackendFixture, ErrorLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging error message.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -170,7 +164,6 @@ TEST_F(SyslogBackendFixture, WarningLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging warning message.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -185,7 +178,6 @@ TEST_F(SyslogBackendFixture, InfoLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging info message.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -200,7 +192,6 @@ TEST_F(SyslogBackendFixture, DebugLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging debug message.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -215,7 +206,6 @@ TEST_F(SyslogBackendFixture, VerboseLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies verbose maps to LOG_DEBUG (syslog has no separate verbose level).");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -230,7 +220,6 @@ TEST_F(SyslogBackendFixture, MessageShouldContainAppCtxPayload)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies log message contains application id, context id and payload.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -245,7 +234,6 @@ TEST_F(SyslogBackendFixture, BackendShouldHandleEmptyPayload)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of the backend of handling empty payload.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -260,7 +248,6 @@ TEST_F(SyslogBackendFixture, LongIdentifiersShouldBeCropped)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description",
                    "Verifies that the application or context IDs should be cropped if it exceeds 4 characters length.");
     RecordProperty("TestType", "requirements-based");
@@ -276,7 +263,6 @@ TEST_F(SyslogBackendFixture, NoSlotAvailableShouldReturnEmptyHandle)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies returning empty handler in case of no available slots.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -295,7 +281,6 @@ TEST_F(SyslogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies requesting too much slots shall be truncated.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -316,7 +301,6 @@ TEST_F(SyslogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
 TEST_F(SyslogBackendFixture, ToSyslogPriorityInvalidLevel)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Tests ToSyslogPriority with an invalid log level, which must not be emitted.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
