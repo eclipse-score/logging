@@ -31,10 +31,9 @@ const std::string kIdentifier{"/test_identifier"};
 
 TEST(MessagePassingFactoryTests, CreateReceiverShouldReturnValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of creating message passing receiver.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MessagePassingFactoryImpl factory{};
 
@@ -48,10 +47,9 @@ TEST(MessagePassingFactoryTests, CreateReceiverShouldReturnValue)
 
 TEST(MessagePassingFactoryTests, CreateSenderShouldReturnValue)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of creating message passing sender.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     MessagePassingFactoryImpl factory{};
 

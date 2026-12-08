@@ -256,10 +256,9 @@ class DataRouterBackendFixture : public ::testing::Test, public ::testing::WithP
 
 TEST_F(DataRouterBackendFixture, AppIDSetCorrectly)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the app id.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -269,10 +268,9 @@ TEST_F(DataRouterBackendFixture, AppIDSetCorrectly)
 
 TEST_F(DataRouterBackendFixture, ToSmallAppIdSetCorrectlyWithZeroPadding)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the app id with zero padding.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kError, "DFLT", "TES");
 
@@ -282,10 +280,9 @@ TEST_F(DataRouterBackendFixture, ToSmallAppIdSetCorrectlyWithZeroPadding)
 
 TEST_F(DataRouterBackendFixture, ContextIdSetCorrectly)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the context id.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -295,10 +292,9 @@ TEST_F(DataRouterBackendFixture, ContextIdSetCorrectly)
 
 TEST_F(DataRouterBackendFixture, ToSmallCtxSetCorrectlyWithZeroPadding)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the context id with zero padding.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging("DFL");
 
@@ -308,12 +304,11 @@ TEST_F(DataRouterBackendFixture, ToSmallCtxSetCorrectlyWithZeroPadding)
 
 TEST_P(DataRouterBackendFixture, LogLevelSetCorrectly)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "DatarouterBackend is internally using the same API as for structured logging. Check that the API "
                    "is used correctly and the log level is propagated.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(GetParam());
 
@@ -335,10 +330,6 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
     RecordProperty("Description", "Check that a message logged at verbose level is sent in DLT verbose mode.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging verbose message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.DltVerboseMode");
 
     SimulateLogging(LogLevel::kVerbose);
@@ -346,76 +337,74 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
 
 TEST_F(DataRouterBackendFixture, LogLevelDebug)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging debug message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at debug level is handed over to the Datarouter in DLT verbose mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kDebug);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelInfo)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging info message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at info level is handed over to the Datarouter in DLT verbose mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kInfo);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelWarning)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging warning message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at warning level is handed over to the Datarouter in DLT verbose "
+                   "mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kWarn);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelError)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144 ");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging error message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at error level is handed over to the Datarouter in DLT verbose mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kError);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelFatal)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verify the ability of logging fatal message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__dlt_verbose_mode, comp_req__log__send_to_datarouter");
+    RecordProperty("Description",
+                   "Check that a message logged at fatal level is handed over to the Datarouter in DLT verbose mode.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging(LogLevel::kFatal);
 }
 
 TEST_F(DataRouterBackendFixture, LogLevelOff)
 {
-    RecordProperty("ParentRequirement", "SCR-1633144");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of disabling the logging.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SimulateLogging(LogLevel::kOff);
 }
 
 TEST_F(DataRouterBackendFixture, NumberOfArgsSetCorrectly)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the number of arguments correctly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -424,10 +413,9 @@ TEST_F(DataRouterBackendFixture, NumberOfArgsSetCorrectly)
 
 TEST_F(DataRouterBackendFixture, PayloadSetCorrectly)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies setting the payload correctly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     SimulateLogging();
 
@@ -439,10 +427,9 @@ TEST_F(DataRouterBackendFixture, PayloadSetCorrectly)
 
 TEST(DataRouterBackendTests, CheckSizeValid)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the in-ability of reserving more slots above the maximum slot size limit.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     const std::size_t k_max_slots_size = 255UL;
     DatarouterMessageClientStubFactory message_client_factory;
@@ -466,10 +453,9 @@ TEST(DataRouterBackendTests, CheckSizeValid)
 
 TEST(DataRouterBackendTests, WhenAllPossibleSlotsUsedFailToAllocateMore)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the in-ability of reserving more slots above the maximum slot size limit.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // Given maksimum allocation size:
     const std::size_t k_max_slots_size = 255UL;
@@ -495,10 +481,9 @@ TEST(DataRouterBackendTests, WhenAllPossibleSlotsUsedFailToAllocateMore)
 
 TEST_F(DataRouterBackendFixture, WhenSafeIpcIsTrueMessageClientIsCreated)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of creating message client instance.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const score::mw::log::SlotIndex k_max_slots_size = 255U;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -517,10 +502,9 @@ TEST_F(DataRouterBackendFixture, WhenSafeIpcIsTrueMessageClientIsCreated)
 
 TEST_F(DataRouterBackendFixture, WhenIdentifierIsNotDynamicUidShallBeUsed)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the construction of data router backend without dynamic identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const std::uint8_t k_slots_size = 16UL;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -539,10 +523,9 @@ TEST_F(DataRouterBackendFixture, WhenIdentifierIsNotDynamicUidShallBeUsed)
 
 TEST_F(DataRouterBackendFixture, ConstructWithDynamicIdentifier)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the construction of data router backend with dynamic identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     const score::mw::log::SlotIndex k_max_slots_size = 255U;
     DatarouterMessageClientFactoryMock message_client_factory{};
@@ -584,10 +567,9 @@ TEST_F(DataRouterBackendFixture, ConstructWithDynamicIdentifierAndChmodSuccess)
 
 TEST_F(DataRouterBackendFixture, DataRouterBackEndConstructedWithEmptyIdentifierWhenMkstempFail)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the construction of data router backend when providing empty identifier.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     config.SetDynamicDatarouterIdentifiers(true);
 

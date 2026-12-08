@@ -30,10 +30,6 @@ TEST(WaitFreeLinearWriter, EnsureAtomicRequirements)
     RecordProperty("Description", "Check that the atomic types used by the wait-free linear writer are lock-free.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("Requirement", "SCR-861578, SCR-1016724");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "The used atomic data types shall be lock free");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking, MwLog.CrossLockingPrevention");
 
     score::mw::log::detail::LinearControlBlock control_block{};
@@ -49,10 +45,6 @@ TEST(WaitFreeLinearWriter, WriteBufferFullShouldReturnExpectedData)
                    "looping unbounded.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "boundary-values");
-    RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719, SCR-861550");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Returning the expected data if the write buffer is full.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.BoundedLoopExecution");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;
@@ -121,11 +113,9 @@ TEST(WaitFreeLinearWriter, WriteBufferFullShouldReturnExpectedData)
 
 TEST(WaitFreeLinearWriter, WriterBigDataTest)
 {
-    RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of writing big data.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -195,11 +185,12 @@ TEST(WaitFreeLinearWriter, WriterBigDataTest)
 
 TEST(WaitFreeLinearWriter, TooManyConcurrentWriterShouldReturnEmpty)
 {
-    RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Shall return empty in case of too many concurrent writers.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__avoid_locks");
+    RecordProperty("Description",
+                   "Check that Acquire returns empty at once, instead of waiting, when the maximum number of "
+                   "concurrent writers is reached.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -214,12 +205,10 @@ TEST(WaitFreeLinearWriter, TooManyConcurrentWriterShouldReturnEmpty)
 
 TEST(WaitFreeLinearWriter, BufferSizeExceededShouldReturnEmpty)
 {
-    RecordProperty("Requirement", "SCR-861578, SCR-1016724, SCR-1016719");
-    RecordProperty("ASIL", "B");
     RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "Shall return empty if buffer size exceeded.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     RecordProperty("lobster-tracing", "MwLog.MemoryBoundChecking");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
@@ -235,11 +224,10 @@ TEST(WaitFreeLinearWriter, BufferSizeExceededShouldReturnEmpty)
 
 TEST(WaitFreeLinearWriter, BufferSizeExceededUpperLimitShouldReturnEmpty)
 {
-    RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "Acquire shall fail if buffer size exceeded upper limit.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -254,13 +242,11 @@ TEST(WaitFreeLinearWriter, BufferSizeExceededUpperLimitShouldReturnEmpty)
 
 TEST(WaitFreeLinearWriter, FailedAcquireShouldTerminateBuffer)
 {
-    RecordProperty("Requirement", "SCR-1016719, SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "If the linear buffer is full, acquire shall fail. In case of failed acquisition, the writer shall "
                    "at least write the length if sufficient space is available.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -304,13 +290,11 @@ TEST(WaitFreeLinearWriter, FailedAcquireShouldTerminateBuffer)
 
 TEST(WaitFreeLinearWriter, FailedAcquireWithNoFreeSpaceShouldNotTerminateBuffer)
 {
-    RecordProperty("Requirement", "SCR-1016719, SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "If the linear buffer is full, acquire shall fail. In a failed acquisition case, the writer should "
                    "not write the length if there is no sufficient space left.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -354,11 +338,10 @@ TEST(WaitFreeLinearWriter, FailedAcquireWithNoFreeSpaceShouldNotTerminateBuffer)
 
 TEST(WaitFreeLinearWriter, AcquireMoreThanMaximumShouldFail)
 {
-    RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__memory_bound_checking");
     RecordProperty("Description", "Acquiring more than the supported threshold shall fail.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);

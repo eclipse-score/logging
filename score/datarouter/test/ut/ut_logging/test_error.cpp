@@ -25,10 +25,9 @@ namespace test
 
 TEST(LoggingErrorDomainTest, TestkNoFileFoundCode)
 {
-    RecordProperty("ASIL", "QM");
-    RecordProperty("TestType", "Interface test");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("Description", "Verify receiving 'No file was found' message for the error code kNoFileFound.");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     std::string_view expected_result("No file was found");
     LoggingErrorDomain obj;
@@ -37,12 +36,11 @@ TEST(LoggingErrorDomainTest, TestkNoFileFoundCode)
 
 TEST(LoggingErrorDomainTest, TestkParseErrorCode)
 {
-    RecordProperty("ASIL", "QM");
-    RecordProperty("TestType", "Interface test");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("Description",
                    "Verify receiving 'Error when try to parse json file' message for the error"
                    "code kParseError.");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     std::string_view expected_result("Error when try to parse json file");
     LoggingErrorDomain obj;
@@ -51,12 +49,11 @@ TEST(LoggingErrorDomainTest, TestkParseErrorCode)
 
 TEST(LoggingErrorDomainTest, TestkNoChannelsFoundCode)
 {
-    RecordProperty("ASIL", "QM");
-    RecordProperty("TestType", "Interface test");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("Description",
                    "Verify receiving 'No channels information found' message for the error"
                    "code kNoChannelsFound");
-    RecordProperty("DerivationTechnique", "Error guessing based on knowledge or experience");
+    RecordProperty("DerivationTechnique", "error-guessing");
 
     std::string_view expected_result("No channels information found");
     LoggingErrorDomain obj;
@@ -70,10 +67,9 @@ enum ExtendLoggingErrorCode : std::underlying_type_t<LoggingErrorCode>
 
 TEST(LoggingErrorDomainTest, TestUnknownCode)
 {
-    RecordProperty("ASIL", "QM");
-    RecordProperty("TestType", "Interface test");
+    RecordProperty("TestType", "interface-test");
     RecordProperty("Description", "Verify receiving 'Unknown generic error' message for unknown error codes.");
-    RecordProperty("DerivationTechnique", "Analysis of boundary values");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     std::string_view expected_result("Unknown generic error");
     LoggingErrorDomain obj;

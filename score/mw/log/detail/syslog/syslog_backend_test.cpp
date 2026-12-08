@@ -81,9 +81,6 @@ TEST_F(SyslogBackendFixture, SyslogOpenlog)
     RecordProperty("Description", "Check that the system logger backend registers with syslog and forwards logs to it.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-8017664");
-    RecordProperty("Description", "Verifies the backend opens the syslog connection on construction.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _));
 
@@ -94,10 +91,9 @@ TEST_F(SyslogBackendFixture, SyslogOpenlogWithCapacityBiggerThanTheMaximum)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies backend construction with slots' capacity bigger than the maximum.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     auto capacity = std::numeric_limits<SlotIndex>::max() + 1;
     config_.SetNumberOfSlots(capacity);
@@ -110,10 +106,9 @@ TEST_F(SyslogBackendFixture, ReserveSlotShouldAcquireSlot)
 {
     RecordProperty("lobster-tracing", "MwLog.CrossLockingPrevention");
     RecordProperty("PartiallyVerifies", "comp_req__log__cross_locking");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of reserving slot.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _));
 
@@ -127,10 +122,9 @@ TEST_F(SyslogBackendFixture, LevelOffProducesNoEmit)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "A kOff level shall not be emitted to syslog.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(_, _)).Times(0);
@@ -142,10 +136,9 @@ TEST_F(SyslogBackendFixture, FatalLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging fatal message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_CRIT, _)).Times(1);
@@ -157,10 +150,9 @@ TEST_F(SyslogBackendFixture, ErrorLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging error message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_ERR, _)).Times(1);
@@ -172,10 +164,9 @@ TEST_F(SyslogBackendFixture, WarningLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging warning message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_WARNING, _)).Times(1);
@@ -187,10 +178,9 @@ TEST_F(SyslogBackendFixture, InfoLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging info message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_INFO, _)).Times(1);
@@ -202,10 +192,9 @@ TEST_F(SyslogBackendFixture, DebugLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of logging debug message.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_DEBUG, _)).Times(1);
@@ -217,10 +206,9 @@ TEST_F(SyslogBackendFixture, VerboseLog)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies verbose maps to LOG_DEBUG (syslog has no separate verbose level).");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_DEBUG, _)).Times(1);
@@ -232,10 +220,9 @@ TEST_F(SyslogBackendFixture, MessageShouldContainAppCtxPayload)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies log message contains application id, context id and payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_DEBUG, StrEq("MyAp,MyCt: Hello World"))).Times(1);
@@ -247,10 +234,9 @@ TEST_F(SyslogBackendFixture, BackendShouldHandleEmptyPayload)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies the ability of the backend of handling empty payload.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_DEBUG, StrEq(",: "))).Times(1);
@@ -262,11 +248,10 @@ TEST_F(SyslogBackendFixture, LongIdentifiersShouldBeCropped)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description",
                    "Verifies that the application or context IDs should be cropped if it exceeds 4 characters length.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(LOG_DEBUG, StrEq("1234,4567: "))).Times(1);
@@ -278,10 +263,9 @@ TEST_F(SyslogBackendFixture, NoSlotAvailableShouldReturnEmptyHandle)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies returning empty handler in case of no available slots.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     SyslogBackend backend(config_.GetNumberOfSlots(), log_record_, config_.GetAppId(), std::move(syslog_mock_));
 
@@ -297,10 +281,9 @@ TEST_F(SyslogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
     RecordProperty("PartiallyVerifies", "comp_req__log__forward_to_system_logger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Verifies requesting too much slots shall be truncated.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto kMaxSlotCount = std::numeric_limits<SlotIndex>::max();
     const std::size_t kSlotNumberOverflow = static_cast<std::size_t>(kMaxSlotCount) + 2UL;
@@ -318,10 +301,9 @@ TEST_F(SyslogBackendFixture, TooMuchSlotsRequestedShallBeTruncated)
 TEST_F(SyslogBackendFixture, ToSyslogPriorityInvalidLevel)
 {
     RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
-    RecordProperty("ParentRequirement", "SCR-8017664");
     RecordProperty("Description", "Tests ToSyslogPriority with an invalid log level, which must not be emitted.");
-    RecordProperty("TestingTechnique", "Boundary value analysis");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*syslog_mock_raw_ptr_, openlog(_, _, _)).Times(1);
     EXPECT_CALL(*syslog_mock_raw_ptr_, MockedSyslog(_, _)).Times(0);

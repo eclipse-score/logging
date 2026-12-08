@@ -91,10 +91,6 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsInvalidS
                    "explicit memory-boundary check.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the ability of getting the number of drops invalid size value properly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
 
     static constexpr Length kNumberOfDrops{13UL};
     shared_data.number_of_drops_invalid_size.store(kNumberOfDrops);
@@ -104,11 +100,11 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsInvalidS
 
 TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsBufferFull)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the ability of getting the number of drops buffer full value properly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__log_loss_detect");
+    RecordProperty("Description",
+                   "Check that the reader reports the number of log messages dropped because the buffer was full.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     static constexpr Length kNumberOfDrops{17UL};
     shared_data.number_of_drops_buffer_full.store(kNumberOfDrops);
@@ -118,11 +114,11 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsBufferFu
 
 TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataSizeOfDropsBufferFull)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies the ability of getting the size of drops buffer full value properly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__log_loss_detect");
+    RecordProperty("Description",
+                   "Check that the reader reports the size of the log messages dropped because the buffer was full.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     static constexpr Length kSizeOfDrops{2048UL};
     shared_data.size_of_drops_buffer_full.store(kSizeOfDrops);
@@ -132,11 +128,9 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataSizeOfDropsBufferFull
 
 TEST_F(SharedMemoryReaderFixture, RingBufferSizeShallReturnValueBasedOnControlBlock)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting ring buffer size bytes value properly.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_EQ(kRingSize, shared_memory_reader.GetRingBufferSizeBytes());
 }
@@ -152,13 +146,11 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsWithType
 
 TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallBeCalledWhenDestructing)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verifies that the Unmap callback will get called when destructing the shared memory reader instance.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     MockFunction<void()> check;
     UnmapCallback callback = [&check]() noexcept {
@@ -177,13 +169,11 @@ TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallBeCalledWhenDestructing)
 
 TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallNotBeCalledWhenMoving)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the Unmap callback will not get called in case of moving the shared memory reader to "
                    "another instance.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     MockFunction<void()> check;
     UnmapCallback callback = [&check]() noexcept {
@@ -206,12 +196,10 @@ TEST_F(SharedMemoryReaderFixture, UnmapCallbackShallNotBeCalledWhenMoving)
 
 TEST_F(SharedMemoryReaderFixture, ReaderNotNotifiedShallNotPerformReads)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
     EXPECT_TRUE(type_id.has_value());
@@ -243,12 +231,10 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotNotifiedShallNotPerformReads)
 
 TEST_F(SharedMemoryReaderFixture, ReadDetached)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
     EXPECT_TRUE(type_id.has_value());
@@ -276,12 +262,10 @@ TEST_F(SharedMemoryReaderFixture, ReadDetached)
 
 TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallReturnNulloptWhenNotReleasedByWriters)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the in-ability of doing read in case of missing Notifying acquisition first.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
     EXPECT_TRUE(type_id.has_value());
@@ -306,11 +290,9 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallReturnNulloptWhenNotRelease
 
 TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallAcquireData)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of doing read when Notifying acquisition first.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     auto on_new_type_discard = [&](const score::mw::log::detail::TypeRegistration&) noexcept {};
     auto on_new_record_discard = [&](const score::mw::log::detail::SharedMemoryRecord&) noexcept {};
@@ -370,11 +352,9 @@ TEST_F(SharedMemoryReaderFixture, ReaderNotifiedShallAcquireData)
 
 TEST_F(SharedMemoryReaderFixture, WriterAcquireShallAllowDataToBeWritten)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of writing data when allocate for writing.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
 
@@ -434,11 +414,12 @@ TEST_F(SharedMemoryReaderFixture, WriterAcquireShallAllowDataToBeWritten)
 
 TEST_F(SharedMemoryReaderFixture, CorruptedHeaderSizeTooSmallShallIgnoreEntry)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies ignoring the entry in case of using corrupted header.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
+    RecordProperty("Description",
+                   "Check that the reader discards an entry whose header length is corrupted to a value that is too "
+                   "small.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
 
@@ -485,11 +466,12 @@ TEST_F(SharedMemoryReaderFixture, CorruptedHeaderSizeTooSmallShallIgnoreEntry)
 
 TEST_F(SharedMemoryReaderFixture, CorruptedRegistrationHeaderSizeTooSmallShallIgnoreEntry)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "Verifies ignoring the entry in case of using corrupted registration header.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
+    RecordProperty("Description",
+                   "Check that the reader discards a type registration whose header length is corrupted to a value "
+                   "that is too small.");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     class CorruptHeaderTypeInfoTest
     {
@@ -550,12 +532,10 @@ TEST_F(SharedMemoryReaderFixture, CorruptedRegistrationHeaderSizeTooSmallShallIg
 
 TEST_F(SharedMemoryReaderFixture, WriterDetachedShallAllowDataToBeReadWithoutSwitching)
 {
-    RecordProperty("ParentRequirement", "SCR-861827, SCR-12206795");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies the ability of read the data without switching in case of detached the writer.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const auto type_id = shared_memory_writer.TryRegisterType(TypeInfoTest{});
 

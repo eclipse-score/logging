@@ -36,11 +36,11 @@ namespace
 
 TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
 {
-    RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "The helper function shall check if the length and offset are valid");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
+    RecordProperty("Description",
+                   "Check that DoBytesFitInRemainingCapacity rejects an offset one past the end of the buffer.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     constexpr auto kBufferSize = 5UL;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);
@@ -55,13 +55,12 @@ TEST(LinearControlBlock, LengthExceedingMaxThresholdShouldReturnTruncated)
 
 TEST(LinearControlBlockTests, BytesShallNotFitInRemainingCCapacityIfOffsetBiggerThanTheBufferSize)
 {
-    RecordProperty("Requirement", "SCR-1016719");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
     RecordProperty(
         "Description",
         "Verify that the bytes can't fit in the remaining capacity in case the offset is bigger than the buffer size.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "boundary-values");
 
     // When offset is biggeer than the buffer size.
     const score::cpp::span<score::mw::log::detail::Byte> buffer;
