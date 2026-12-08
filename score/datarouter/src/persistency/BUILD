@@ -18,7 +18,7 @@ cc_library(
     name = "interface",
     hdrs = ["i_persistent_dictionary.h"],
     features = COMPILER_WARNING_FEATURES,
-    visibility = ["@score_logging//score/datarouter:__subpackages__"],
+    visibility = ["//visibility:public"],
 )
 
 cc_library(
@@ -27,7 +27,7 @@ cc_library(
         "persistent_dictionary_factory.hpp",
     ],
     features = COMPILER_WARNING_FEATURES,
-    visibility = ["@score_logging//score/datarouter:__subpackages__"],
+    visibility = ["//visibility:public"],
     deps = [
         ":interface",
     ],
@@ -40,7 +40,7 @@ cc_library(
         "mock_persistent_dictionary.h",
     ],
     features = COMPILER_WARNING_FEATURES,
-    visibility = ["@score_logging//score/datarouter:__subpackages__"],
+    visibility = ["//visibility:public"],
     deps = [
         ":interface",
         "@googletest//:gtest",

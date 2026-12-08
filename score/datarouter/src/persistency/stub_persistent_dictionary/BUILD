@@ -23,7 +23,7 @@ cc_library(
         "stub_persistent_dictionary.h",
     ],
     features = COMPILER_WARNING_FEATURES,
-    visibility = ["@score_logging//score/datarouter:__subpackages__"],
+    visibility = ["//visibility:public"],
     deps = [
         "//score/datarouter/src/persistency:interface",
     ],
@@ -37,7 +37,7 @@ cc_library(
     hdrs = [
         "stub_persistent_dictionary_factory.h",
     ],
-    visibility = ["@score_logging//score/datarouter:__subpackages__"],
+    visibility = ["//visibility:public"],
     deps = [
         ":stub",
         "//score/datarouter/src/persistency:persistency_factory",
