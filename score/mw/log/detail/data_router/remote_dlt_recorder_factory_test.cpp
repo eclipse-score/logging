@@ -87,6 +87,7 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "RecorderFactory can create DataRouterRecorder if remote is configured.");
     RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("lobster-tracing", "comp_req__log__remote_backend_activation, comp_req__log__send_to_datarouter");
 
     const Configuration config{};
     auto recorder =

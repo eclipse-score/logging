@@ -74,7 +74,7 @@ TEST_F(DltMessageBuilderFixture, ShallDepleteAfterHeaderAndPayload)
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies Dlt will deplete after header and payload.");
     RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("lobster-tracing", "MwLog.AutosarLogTraceSpec");
+    RecordProperty("lobster-tracing", "MwLog.AutosarLogTraceSpec, comp_req__log__autosar_log_trace_spec");
 
     unit_.SetNextMessage(log_record_);
     const auto first = unit_.GetNextSpan();

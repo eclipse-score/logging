@@ -14,6 +14,7 @@
 load(
     "@score_tooling//bazel/rules/rules_score:rules_score.bzl",
     "feature_requirements",
+    "feature_requirements_spn",
 )
 
 feature_requirements(
@@ -25,4 +26,16 @@ feature_requirements(
         "//score/mw/log/requirements:__subpackages__",
     ],
     deps = ["//score/mw/log/requirements/assumed_system_requirements"],
+)
+
+# Same requirements, read from the rst sources (needs.json) instead of TRLC.
+feature_requirements_spn(
+    name = "feature_requirements_spn",
+    feat_id = "feat__log_and_trace",
+    needs = ["@score_platform//:needs_json_file"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = [
+        "//score/mw/log/dependability:__subpackages__",
+        "//score/mw/log/requirements:__subpackages__",
+    ],
 )

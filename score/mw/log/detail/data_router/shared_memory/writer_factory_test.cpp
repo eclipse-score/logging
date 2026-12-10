@@ -353,7 +353,7 @@ TEST_F(WriterFactoryFixture, MakeSureThatOpenCallWillOnlyBeDoneWithCorrectOpenRe
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
     RecordProperty("Priority", "3");
-    RecordProperty("lobster-tracing", "MwLog.SharedMemoryFilePermissions, MwLog.FileDescriptorFlags");
+    RecordProperty("lobster-tracing", "MwLog.SharedMemoryFilePermissions, comp_req__log__shm_file_permissions, MwLog.FileDescriptorFlags, comp_req__log__file_descriptor_flags");
 
     WriterFactory writer(std::move(osal));
     EXPECT_CALL(
