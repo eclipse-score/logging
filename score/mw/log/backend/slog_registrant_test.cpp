@@ -31,14 +31,14 @@ TEST(SlogRegistrantTest, SlogBackendIsRegisteredAfterStaticInitialization)
     RecordProperty("Description", "The slog backend registrant is registered for LogMode::kSystem during static init.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("lobster-tracing", "MwLog.SystemBackendActivation");
+    RecordProperty("lobster-tracing", "MwLog.SystemBackendActivation, comp_req__log__system_backend_activation");
 
     EXPECT_TRUE(IsBackendAvailable(LogMode::kSystem));
 }
 
 TEST(SlogRegistrantTest, SlogBackendCreatorReturnsNonNullRecorder)
 {
-    RecordProperty("lobster-tracing", "MwLog.SystemBackendActivation");
+    RecordProperty("lobster-tracing", "MwLog.SystemBackendActivation, comp_req__log__system_backend_activation");
     RecordProperty("Description",
                    "The registered slog backend creator shall return a non-null Recorder given valid configuration.");
     RecordProperty("TestType", "Interface test");

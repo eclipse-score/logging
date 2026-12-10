@@ -339,7 +339,7 @@ TEST_F(DataRouterBackendFixture, LogLevelVerbose)
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verify the ability of logging verbose message.");
     RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("lobster-tracing", "MwLog.DltVerboseMode");
+    RecordProperty("lobster-tracing", "MwLog.DltVerboseMode, comp_req__log__dlt_verbose_mode");
 
     SimulateLogging(LogLevel::kVerbose);
 }

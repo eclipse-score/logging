@@ -164,7 +164,7 @@ TEST_F(FileRecorderFixture, TooManyArgumentsWillYieldTruncatedLog)
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "The log will be truncated in case of too many arguments.");
     RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("lobster-tracing", "MwLog.LocalAllocationStrategy");
+    RecordProperty("lobster-tracing", "MwLog.LocalAllocationStrategy, comp_req__log__local_allocation_strategy");
 
     constexpr std::size_t kTypeInfoByteSizeAccordingToSpecification = 4;
     const std::size_t number_of_arguments = log_record_.GetLogEntry().payload.capacity() /
@@ -202,6 +202,7 @@ TEST_F(FileRecorderFixture, LogUint8)
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "FileRecorder can log uint8_t.");
     RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("lobster-tracing", "comp_req__log__write_to_local_file");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     recorder_->Log(SlotHandle{}, std::uint8_t{});

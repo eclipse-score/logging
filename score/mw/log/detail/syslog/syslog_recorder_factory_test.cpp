@@ -35,7 +35,7 @@ bool IsRecorderOfType(const std::unique_ptr<Recorder>& recorder) noexcept
 
 TEST(SyslogRecorderFactoryTest, CreateRecorder)
 {
-    RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger");
+    RecordProperty("lobster-tracing", "MwLog.ForwardToSystemLogger, comp_req__log__forward_to_system_logger");
     Configuration config;
     score::cpp::pmr::memory_resource* memory_resource = score::cpp::pmr::get_default_resource();
 
