@@ -108,6 +108,7 @@ TEST_F(SharedMemoryReaderFixture, GetterShallReadSharedDataNumberOfDropsBufferFu
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies the ability of getting the number of drops buffer full value properly.");
     RecordProperty("TestingTechnique", "Requirements-based test");
+    RecordProperty("lobster-tracing", "comp_req__log__log_loss_detect");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
 
     static constexpr Length kNumberOfDrops{17UL};

@@ -34,7 +34,7 @@ TEST(WaitFreeLinearWriter, EnsureAtomicRequirements)
     RecordProperty("ASIL", "B");
     RecordProperty("Description", "The used atomic data types shall be lock free");
     RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking, MwLog.CrossLockingPrevention");
+    RecordProperty("lobster-tracing", "MwLog.TimeBoundedLocking, comp_req__log__avoid_locks, MwLog.CrossLockingPrevention, comp_req__log__cross_locking");
 
     score::mw::log::detail::LinearControlBlock control_block{};
     ASSERT_TRUE(control_block.acquired_index.is_lock_free());
@@ -220,7 +220,7 @@ TEST(WaitFreeLinearWriter, BufferSizeExceededShouldReturnEmpty)
     RecordProperty("Description", "Shall return empty if buffer size exceeded.");
     RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("DerivationTechnique", "Analysis of requirements");
-    RecordProperty("lobster-tracing", "MwLog.MemoryBoundChecking");
+    RecordProperty("lobster-tracing", "MwLog.MemoryBoundChecking, comp_req__log__memory_bound_checking");
 
     constexpr auto kBufferSize = 10U * 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);

@@ -92,7 +92,7 @@ TEST_F(SignalHandlingTest, PThreadBlockSigTerm_AllSucceed_ReturnsSuccess)
                    "signal handler.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("lobster-tracing", "MwLog.AvoidSignalProcessing");
+    RecordProperty("lobster-tracing", "MwLog.AvoidSignalProcessing, comp_req__log__avoid_signal_processing");
 
     EXPECT_CALL(*signal_mock_, SigEmptySet(_)).WillOnce(Return(score::cpp::expected<std::int32_t, score::os::Error>{0}));
 
