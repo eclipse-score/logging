@@ -24,6 +24,7 @@ import logging
 import os
 import tempfile
 
+from attribute_plugin import add_test_properties
 import dlt.dlt as python_dlt
 from logging_plugin import download_dlt
 
@@ -61,6 +62,19 @@ def _verify_kfile_messages(target, expected):
         )
 
 
+@add_test_properties(
+    partially_verifies=[
+        "comp_arc_sta__log__sv",
+        "comp_arc_sta__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_recorder_factory",
+        "comp_arc_dyn__log__cpp_slot_drainer_sequence",
+        "comp_arc_dyn__log__cpp_slot_drainer_flush",
+    ],
+    fully_verifies=["comp_req__log__file_backend_activation"],
+    test_type="requirements-based",
+    derivation_technique="equivalence-classes",
+)
 def test_mw_log_kfile(target, datarouter_on_target, dlt_capture):
     """Verify kFile logging produces the expected number of messages."""
     expected = ITERATIONS * MESSAGES_PER_ITERATION
@@ -80,6 +94,16 @@ def test_mw_log_kfile(target, datarouter_on_target, dlt_capture):
     _verify_kfile_messages(target, expected)
 
 
+@add_test_properties(
+    partially_verifies=[
+        "comp_arc_dyn__log__cpp_slot_allocation",
+        "comp_arc_dyn__log__cpp_slot_drainer_sequence",
+        "comp_arc_dyn__log__cpp_slot_drainer_flush",
+    ],
+    fully_verifies=["comp_req__log__file_backend_activation"],
+    test_type="requirements-based",
+    derivation_technique="equivalence-classes",
+)
 def test_mw_log_kfile_multiple_threads(target, datarouter_on_target, dlt_capture):
     """Verify kFile logging with multiple threads."""
     threads = 4

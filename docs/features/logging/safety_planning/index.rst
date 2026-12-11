@@ -49,7 +49,7 @@ Safety Work products List
     * - :need:`wp__feat_request`
       - :need:`gd_temp__change_feature_request`
       - :ndf:`copy('status', need_id='gd_temp__change_feature_request')`
-      - :need:`doc__logging`
+      - :need:`doc__log_and_trace`
 
     * - :need:`wp__requirements_feat`
       - :need:`gd_temp__req_feat_req`

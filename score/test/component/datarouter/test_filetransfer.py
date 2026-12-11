@@ -25,6 +25,7 @@ that the test files are created on the target filesystem.
 
 import logging
 
+from attribute_plugin import add_test_properties
 from logging_plugin import download_dlt
 
 
@@ -34,6 +35,11 @@ APP_ID = "FTEA"
 NUM_TRANSFERS = 50
 
 
+@add_test_properties(
+    partially_verifies=["comp_arc_dyn__data_router__message_processing"],
+    test_type="interface-test",
+    derivation_technique="design-analysis",
+)
 def test_filetransfer(target, datarouter_on_target, dlt_capture):
     """Verify that file transfer DLT messages are sent and received."""
     with dlt_capture() as receiver:

@@ -23,7 +23,7 @@ Datarouter
    :safety: QM
    :status: valid
    :uses: logic_arc_int__logging__shared_memory, logic_arc_int__logging__datarouter_msg_client
-   :belongs_to: feat__logging
+   :belongs_to: feat__log_and_trace
 
    Datarouter is the DLT (Diagnostic log and trace) daemon executable. It reads records from source shared-memory ring buffers, manages source
    sessions, routes messages to configured channels via UDP multicast, and reports source statistics and message drops.
@@ -33,4 +33,5 @@ Datarouter
    :maxdepth: 1
 
    requirements/index
+   architecture/index
    detailed_design/index

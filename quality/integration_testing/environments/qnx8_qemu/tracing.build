@@ -10,3 +10,6 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+
+/usr/sbin/tracelogger=${QNX_TARGET}/${PROCESSOR}/usr/sbin/tracelogger
+/usr/bin/traceprinter=${QNX_TARGET}/${PROCESSOR}/usr/bin/traceprinter

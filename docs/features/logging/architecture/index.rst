@@ -113,7 +113,7 @@ Static Architecture
    :version: 1
    :includes: logic_arc_int__log_cpp__logging
    :fulfils: feat_req__logging__log_sources_user_app, feat_req__logging__asil_support
-   :belongs_to: feat__logging
+   :belongs_to: feat__log_and_trace
 
    .. needarch::
       :scale: 50

@@ -35,7 +35,15 @@ CONTEXT_IDS = ["FAT", "ERR", "WRN", "INF", "DBG", "VBS"]
 
 
 @add_test_properties(
-    fully_verifies=["comp_req__log__inactive_logstream"],
+    partially_verifies=[
+        "comp_arc_sta__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_configuration",
+        "comp_arc_dyn__log__cpp_wait_free_stack",
+    ],
+    fully_verifies=[
+        "comp_req__log__inactive_logstream",
+        "comp_req__log__memory_bound_checking",
+    ],
     test_type="requirements-based",
     derivation_technique="equivalence-classes",
 )

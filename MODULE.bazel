@@ -25,13 +25,7 @@ git_override(
 bazel_dep(name = "rules_cc", version = "0.2.17")
 
 bazel_dep(name = "aspect_rules_lint", version = "2.5.0", dev_dependency = True)
-bazel_dep(name = "score_cpp_policies", version = "0.0.0", dev_dependency = True)
-git_override(
-    module_name = "score_cpp_policies",
-    commit = "b6551c217fbb0daf948b493c4ba69eb7fe8359a5",
-    remote = "https://github.com/eclipse-score/score_cpp_policies.git",
-)
-
+bazel_dep(name = "score_cpp_policies", version = "0.1.3", dev_dependency = True)
 bazel_dep(name = "toolchains_llvm", version = "1.8.0", dev_dependency = True)
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1", dev_dependency = True)
 
@@ -39,8 +33,8 @@ bazel_dep(name = "platforms", version = "1.1.0")
 
 # S-CORE process rules
 bazel_dep(name = "score_bazel_platforms", version = "1.3.0")
-bazel_dep(name = "score_docs_as_code", version = "9.1.1")
-bazel_dep(name = "score_tooling", version = "3.1.0")
+bazel_dep(name = "score_docs_as_code", version = "9.2.0")
+bazel_dep(name = "score_tooling", version = "3.2.1")
 
 # LLVM source-based coverage pipeline (C++ + Rust): the qualified S-CORE
 # coverage tool, successor of @score_tooling//coverage. See quality/coverage/.
@@ -51,9 +45,9 @@ bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = Tru
 
 bazel_dep(name = "score_rust_policies", version = "0.0.5")
 bazel_dep(name = "score_process_description", version = "2.2.5")
-bazel_dep(name = "score_platform", version = "0.7.6")
+bazel_dep(name = "score_platform", version = "0.7.8")
 
-bazel_dep(name = "score_itf", version = "0.7.0", dev_dependency = True)
+bazel_dep(name = "score_itf", version = "1.0.0", dev_dependency = True)
 
 # OCI / Docker image rules for integration tests
 bazel_dep(name = "rules_oci", version = "2.2.7", dev_dependency = True)
@@ -61,7 +55,7 @@ bazel_dep(name = "rules_oci", version = "2.2.7", dev_dependency = True)
 bazel_dep(name = "rules_pkg", version = "1.2.0")
 
 # QNX image filesystem rules for QNX integration tests
-bazel_dep(name = "score_rules_imagefs", version = "0.2.0", dev_dependency = True)
+bazel_dep(name = "score_rules_imagefs", version = "0.2.1", dev_dependency = True)
 
 imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
 imagefs.toolchain(
@@ -111,9 +105,39 @@ git_override(
     remote = "https://github.com/bmw-software-engineering/trlc.git",
 )
 
+# S-CORE Warning Features
+# score_bazel_cpp_toolchains >= 1.0.0 no longer defines warning features; the
+# policy-owned ones from score_cpp_policies are injected here. They are only
+# made known: the warning level is enabled in REPO.bazel (this repository's
+# code only) and -Werror in .bazelrc (root module builds only).
+_WARNING_FEATURES = [
+    "@score_cpp_policies//warnings/gcc/features:all_wall_warnings",
+    "@score_cpp_policies//warnings/gcc/features:minimal_warnings",
+    "@score_cpp_policies//warnings/gcc/features:strict_warnings",
+    "@score_cpp_policies//warnings/gcc/features:warnings_as_errors",
+]
+# end S-CORE Warning Features
+
+# S-CORE Sanitizer Features
+# These features are shared by GCC and Clang. The toolchain adds its own
+# UBSan variant, which implies the base feature and supplies the correct link flags.
+_SANITIZER_FEATURES = [
+    "@score_cpp_policies//sanitizers/features:asan",
+    "@score_cpp_policies//sanitizers/features:debug_symbols",
+    "@score_cpp_policies//sanitizers/features:lsan",
+    "@score_cpp_policies//sanitizers/features:tsan",
+    "@score_cpp_policies//sanitizers/features:ubsan_base",
+]
+# end S-CORE Sanitizer Features
+
+_LINUX_GCC_SANITIZER_FEATURES = _SANITIZER_FEATURES + [
+    "@score_cpp_policies//sanitizers/features:ubsan_gcc",
+]
+
 gcc = use_extension("@score_bazel_cpp_toolchains//extensions:gcc.bzl", "gcc", dev_dependency = True)
 gcc.toolchain(
     name = "score_qcc_aarch64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     sdp_version = "8.0.0",
     target_cpu = "aarch64",
     target_os = "qnx",
@@ -122,6 +146,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_gcc_aarch64_toolchain",
+    extra_known_features = _WARNING_FEATURES + _LINUX_GCC_SANITIZER_FEATURES,
     target_cpu = "aarch64",
     target_os = "linux",
     use_default_package = True,
@@ -129,6 +154,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_gcc_x86_64_toolchain",
+    extra_known_features = _WARNING_FEATURES + _LINUX_GCC_SANITIZER_FEATURES,
     target_cpu = "x86_64",
     target_os = "linux",
     use_default_package = True,
@@ -136,6 +162,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_qcc_x86_64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     sdp_version = "8.0.0",
     target_cpu = "x86_64",
     target_os = "qnx",
@@ -144,6 +171,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_ebclfsa_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "ebclfsa",
     sdk_version = "2.0.0-beta2",
     target_cpu = "aarch64",
@@ -152,6 +180,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_autosd10_x86_64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "autosd10",
     target_cpu = "x86_64",
     target_os = "linux",
@@ -159,6 +188,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_autosd10_aarch64_toolchain",
+    extra_known_features = _WARNING_FEATURES,
     runtime_ecosystem = "autosd10",
     target_cpu = "aarch64",
     target_os = "linux",
@@ -248,23 +278,7 @@ python.toolchain(
 
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
 bazel_dep(name = "rapidjson", version = "1.1.0.bcr.20241007")
-bazel_dep(name = "score_baselibs", version = "0.2.19")
+bazel_dep(name = "score_baselibs", version = "0.2.22")
 bazel_dep(name = "score_communication", version = "0.6.0")
 
-single_version_override(
-    module_name = "score_baselibs",
-    patch_strip = 1,
-    patches = [
-        # Export the AoU requirements file so downstream repos can consume it directly.
-        "//third_party/score_baselibs:0001-logging-export-aou-requirements.patch",
-    ],
-)
-
 # Rust dependencies
-
-# Due to incoming transitive deps from baselibs flatbuffers module.
-# FIXME: To be removed after https://github.com/eclipse-score/baselibs/issues/266 is resolved
-single_version_override(
-    module_name = "grpc-java",
-    version = "1.70.0",
-)
