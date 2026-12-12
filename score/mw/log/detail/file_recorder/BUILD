@@ -95,6 +95,7 @@ cc_test(
         "dlt_message_builder_test.cpp",
         "file_recorder_factory_test.cpp",
         "file_recorder_test.cpp",
+        "file_recorder_write_to_file_test.cpp",
     ],
     data = [
     ],
@@ -108,9 +109,11 @@ cc_test(
         "//score/mw/log/test/console_logging_environment",
         "@googletest//:gtest_main",
         "@score_baselibs//score/mw/log/detail:backend_mock",
+        "@score_baselibs//score/mw/log/detail:circular_allocator",
         "@score_baselibs//score/mw/log/detail/text_recorder:file_output_backend",
         "@score_baselibs//score/mw/log/detail/text_recorder:file_output_backend_mocks",
         "@score_baselibs//score/os/mocklib:fcntl_mock",
+        "@score_baselibs//score/os/mocklib:unistd_mock",
     ],
 )
 
