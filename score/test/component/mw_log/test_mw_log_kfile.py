@@ -15,8 +15,8 @@
 
 Verifies that dlt_generator binary correctly writes DLT messages to a local
 file when configured with kFile|kRemote log mode. Message counts are asserted
-against the on-disk .dlt file (written directly by the datarouter from shared
-memory). Remote DLT output via UDP is logged for diagnostics but not asserted
+against the on-disk .dlt file written in-process by mw::log's FileRecorder.
+Remote DLT output via datarouter/UDP is logged for diagnostics but not asserted
 exactly, because UDP multicast can truncate messages under load.
 """
 
