@@ -111,6 +111,34 @@ cc_library(
     alwayslink = True,
 )
 
+# Plugin: Android logcat System Logging
+cc_library(
+    name = "logcat",
+    srcs = ["logcat_registrant.cpp"],
+    features = COMPILER_WARNING_FEATURES,
+    tags = ["FFI"],
+    target_compatible_with = ["@platforms//os:android"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//score/mw/log/detail/logcat:logcat_recorder_factory",
+        "@score_baselibs//score/mw/log:minimal",
+    ],
+    alwayslink = True,
+)
+
+cc_test(
+    name = "logcat_registrant_test",
+    srcs = ["logcat_registrant_test.cpp"],
+    features = COMPILER_WARNING_FEATURES + ["aborts_upon_exception"],
+    tags = ["unit"],
+    target_compatible_with = ["@platforms//os:android"],
+    deps = [
+        ":logcat",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/mw/log",
+    ],
+)
+
 # Plugin: Custom user-provided Logging backend
 # Opt-in. Build with --@score_logging//score/mw/log/flags:KCustom_Logging=True
 # and --@score_logging//score/mw/log/flags:custom_recorder_impl=//your:target.
