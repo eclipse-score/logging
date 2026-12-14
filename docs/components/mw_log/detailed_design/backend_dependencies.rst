@@ -392,6 +392,8 @@ Targets of the unit
      - yes
    * - ``//score/mw/log/backend:file``
      - yes
+   * - ``//score/mw/log/backend:logcat``
+     - yes
    * - ``//score/mw/log/backend:remote``
      - yes
    * - ``//score/mw/log/backend:slog``
@@ -413,6 +415,9 @@ Direct dependencies
      - cc_library
      - yes
    * - ``//score/mw/log/detail/file_recorder:file_recorder_factory``
+     - cc_library
+     - yes
+   * - ``//score/mw/log/detail/logcat:logcat_recorder_factory``
      - cc_library
      - yes
    * - ``//score/mw/log/detail/slog:slog_recorder_factory``

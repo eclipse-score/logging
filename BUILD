@@ -12,8 +12,9 @@
 # *******************************************************************************
 load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 load("@score_docs_as_code//:docs.bzl", "docs")
-load("@score_tooling//:defs.bzl", "copyright_checker", "setup_starpls")
+load("@score_tooling//:defs.bzl", "copyright_checker", "dash_license_checker", "setup_starpls")
 load("@score_tooling//third_party/format:macros.bzl", "use_format_targets")
+load("//:project_config.bzl", "PROJECT_CONFIG")
 
 setup_starpls(
     name = "starpls_server",
@@ -112,4 +113,11 @@ docs(
     ],
     primary_need_id = "mod__logging",
     source_dir = "docs",
+)
+
+# Dash license check for the C++ and Rust dependencies (CI: bazel run //:license-check).
+dash_license_checker(
+    src = "//examples:cargo_lock",
+    project_config = PROJECT_CONFIG,
+    visibility = ["//visibility:public"],
 )
