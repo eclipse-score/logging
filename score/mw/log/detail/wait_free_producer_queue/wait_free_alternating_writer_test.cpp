@@ -35,10 +35,6 @@ TEST(WaitFreeAlternatingWriterTests, EnsureAtomicRequirements)
                    "Check that the atomic types used by the wait-free alternating writer are lock-free.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "The used atomic data types shall be lock free");
-    RecordProperty("TestingTechnique", "Requirements-based test");
     RecordProperty("lobster-tracing", "MwLog.CrossLockingPrevention");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};
@@ -47,12 +43,11 @@ TEST(WaitFreeAlternatingWriterTests, EnsureAtomicRequirements)
 
 TEST(WaitFreeAlternatingWriterTests, WriteBufferFullShouldReturnExpectedData)
 {
-    RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__cross_locking");
     RecordProperty("Description",
                    "Producing and consuming of logging data shall work concurrently and without cross-thread locks.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer_even(kBufferSize);
@@ -146,13 +141,11 @@ TEST(WaitFreeAlternatingWriterTests, WriteBufferFullShouldReturnExpectedData)
 
 TEST(AlternatingReaderTest, EnsureSafeSwitchingToReadDataBuffer)
 {
-    RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};
 
@@ -185,13 +178,11 @@ TEST(AlternatingReaderTest, EnsureSafeSwitchingToReadDataBuffer)
 
 TEST(AlternatingReaderTest, EnsureSwitchingIncrementsInternalCounter)
 {
-    RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "Verify the ability to safely switch in case of un-equally index for written_index and acquired_index.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::mw::log::detail::AlternatingControlBlock control_block{};
     std::ignore = score::mw::log::detail::InitializeAlternatingControlBlock(control_block);
@@ -208,12 +199,10 @@ TEST(AlternatingReaderTest, EnsureSwitchingIncrementsInternalCounter)
 
 TEST(AlternatingReaderTest, EnsureToNotAcquireAnyBlockAndReturnNullInCaseTheSwitchingHappenedMoreThanOnce)
 {
-    RecordProperty("Requirement", "SCR-861578,SCR-1016724,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability to not acquiring a block in case of the switch has happened more than once.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 10U * 64U * 1024U;
     std::vector<score::mw::log::detail::Byte> buffer1(kBufferSize);

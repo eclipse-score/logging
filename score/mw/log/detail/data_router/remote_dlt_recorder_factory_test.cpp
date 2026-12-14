@@ -83,10 +83,6 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
                    "when remote mode is configured.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
-    RecordProperty("Description", "RecorderFactory can create DataRouterRecorder if remote is configured.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
 
     const Configuration config{};
     auto recorder =
@@ -103,12 +99,12 @@ TEST_F(RecorderFactoryConfigFixture, RemoteConfiguredShallReturnDataRouterRecord
 
 TEST_F(RecorderFactoryConfigFixture, MultipleLogModesShallReturnCompositeRecorder)
 {
-    RecordProperty("Requirement", "SCR-861534");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__remote_backend_activation");
     RecordProperty("Description",
-                   "RecorderFactory shall create CompositeRecorder in case of multiple log mode is configured.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+                   "Check that a log mode set containing kRemote yields a composite recorder that includes the "
+                   "DataRouterRecorder when the remote backend is available.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     const Configuration config{};
     const std::unordered_set<LogMode> modes{LogMode::kFile, LogMode::kConsole, LogMode::kRemote};

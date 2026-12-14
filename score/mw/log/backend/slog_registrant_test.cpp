@@ -41,8 +41,8 @@ TEST(SlogRegistrantTest, SlogBackendCreatorReturnsNonNullRecorder)
     RecordProperty("lobster-tracing", "MwLog.SystemBackendActivation");
     RecordProperty("Description",
                    "The registered slog backend creator shall return a non-null Recorder given valid configuration.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     ASSERT_TRUE(IsBackendAvailable(LogMode::kSystem));
 
