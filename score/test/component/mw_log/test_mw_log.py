@@ -160,6 +160,7 @@ def test_mw_log_console_logging(target, datarouter_on_target):
     fully_verifies=[
         "comp_req__log__autosar_log_trace_spec",
         "comp_req__log__dlt_verbose_mode",
+        "comp_req__log__write_to_local_file",
     ],
     test_type="requirements-based",
     derivation_technique="requirements-analysis",
