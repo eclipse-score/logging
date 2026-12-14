@@ -33,7 +33,7 @@ TEST(LinearReaderTests, LengthExceedingMaxThresholdShouldReturnEmpty)
     RecordProperty("DerivationTechnique", "boundary-values");
     RecordProperty("Requirement", "SCR-1016719");
     RecordProperty("ASIL", "B");
-    RecordProperty("lobster-tracing", "MwLog.IndexAndSizeChecking");
+    RecordProperty("lobster-tracing", "MwLog.IndexAndSizeChecking, comp_req__log__index_size_checking");
 
     constexpr auto kBufferSize = score::mw::log::detail::GetLengthOffsetBytes() * 2U;
     std::vector<score::mw::log::detail::Byte> buffer(kBufferSize);

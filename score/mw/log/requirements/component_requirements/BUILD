@@ -14,6 +14,7 @@
 load(
     "@score_tooling//bazel/rules/rules_score:rules_score.bzl",
     "component_requirements",
+    "component_requirements_spn",
 )
 
 component_requirements(
@@ -25,4 +26,16 @@ component_requirements(
         "//score/mw/log/requirements:__subpackages__",
     ],
     deps = ["//score/mw/log/requirements/feature_requirements"],
+)
+
+# Same requirements, read from docs/components/mw_log/requirements (needs.json) instead of TRLC.
+component_requirements_spn(
+    name = "component_requirements_spn",
+    comp_id = "comp__mw_log_backend",
+    needs = ["//:needs_json_file"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = [
+        "//score/mw/log/dependability:__subpackages__",
+        "//score/mw/log/requirements:__subpackages__",
+    ],
 )
