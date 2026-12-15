@@ -265,6 +265,7 @@ void DataRouter::SourceSession::ProcessAndRouteLogMessages(uint64_t& message_cou
 
     bool enabled_logging = local_subscriber_data_.lock()->enabled_logging_at_server;
 
+    bool needs_acquire = false;
     {
         auto cmd = command_data_.lock();
         if (acquire_finalized_in_this_tick)
@@ -282,8 +283,7 @@ void DataRouter::SourceSession::ProcessAndRouteLogMessages(uint64_t& message_cou
                 if ((peek_bytes.has_value() && peek_bytes.value() > 0) ||
                     (cmd->ticks_without_write > kTicksWithoutAcquireWhileNoWrites))
                 {
-                    cmd->acquire_requested = RequestAcquire();
-                    needs_fast_reschedule = cmd->acquire_requested;
+                    needs_acquire = true;
                 }
                 else
                 {
@@ -293,10 +293,16 @@ void DataRouter::SourceSession::ProcessAndRouteLogMessages(uint64_t& message_cou
             }
             else
             {
-                cmd->acquire_requested = RequestAcquire();
-                needs_fast_reschedule = cmd->acquire_requested;
+                needs_acquire = true;
             }
         }
+    }
+
+    if (needs_acquire)
+    {
+        bool acquire_requested = RequestAcquire();
+        command_data_.lock()->acquire_requested = acquire_requested;
+        needs_fast_reschedule = acquire_requested;
     }
 
     local_subscriber_data_.lock()->time_to_process_records =
