@@ -106,11 +106,11 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
      - Are the static and dynamic code analysis reports verified for violations?
      - All violations in ASIL related code must be justified. This includes the checks of coding guidelines.
      - no
-     - Static code analysis is covered by: AddressSanitizer + UndefinedBehaviorSanitizer + LeakSanitizer + ThreadSanitizer.
+     - Dynamic code analysis is covered by: AddressSanitizer + UndefinedBehaviorSanitizer + LeakSanitizer + ThreadSanitizer.
 
        Static code analysis with MISRA cpp23 checks is planned: `#262 <https://github.com/eclipse-score/logging/issues/262>`_
 
-       Dynamic code analysis using valgrind is planned: `#389 <https://github.com/eclipse-score/logging/issues/389>`_
+       Dynamic code analysis with Valgrind Memcheck runs daily in CI (bazel test --config=memcheck, see .github/workflows/memcheck.yml).
      -
    * - IMPL_02_02
      - Do manual checks, that are derived from the coding guideline, find no safety critical error?
