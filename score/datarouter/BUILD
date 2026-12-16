@@ -803,6 +803,8 @@ cc_library(
         "@score_baselibs//score/concurrency:thread_pool",
         "@score_baselibs//score/mw/log/configuration:nvconfigfactory",
         "@score_baselibs//score/os:pthread",
+        "@score_baselibs//score/os:stdlib",
+        "@score_baselibs//score/os:unistd",
     ],
 )
 
@@ -833,6 +835,8 @@ cc_library(
         "@score_baselibs//score/concurrency:thread_pool",
         "@score_baselibs//score/mw/log/configuration:nvconfigfactory",
         "@score_baselibs//score/os:pthread",
+        "@score_baselibs//score/os:stdlib",
+        "@score_baselibs//score/os:unistd",
     ],
 )
 

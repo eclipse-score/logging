@@ -625,6 +625,12 @@ Direct dependencies
    * - ``@score_baselibs//score/os:pthread``
      - alias
      - no
+   * - ``@score_baselibs//score/os:stdlib``
+     - cc_library
+     - yes
+   * - ``@score_baselibs//score/os:unistd``
+     - cc_library
+     - yes
    * - ``@score_baselibs//score/result:result``
      - cc_library
      - yes

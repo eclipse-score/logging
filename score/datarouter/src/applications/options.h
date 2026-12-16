@@ -66,8 +66,8 @@ class Options
     }
 
     // Override for the non-verbose configuration file (class-id.json). Holds a
-    // value only when --nv-config was provided; std::nullopt keeps the built-in
-    // default path.
+    // value only when --nv-config was provided; std::nullopt falls back to
+    // MW_LOG_NV_CONFIG_FILE or the default path.
     const std::optional<std::string>& NvConfigPath() const
     {
         return nv_config_path_;
