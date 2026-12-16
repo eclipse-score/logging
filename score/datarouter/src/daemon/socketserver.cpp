@@ -281,7 +281,8 @@ std::unique_ptr<MessagePassingServer::ISession> SocketServer::CreateMessagePassi
     const score::mw::log::detail::ConnectMessageFromClient& conn,
     score::cpp::pmr::unique_ptr<score::platform::internal::daemon::ISessionHandle> handle)
 {
-    const auto appid_sv = conn.GetAppId().GetStringView();
+    const auto app_id = conn.GetAppId();
+    const auto appid_sv = app_id.GetStringView();
     const std::string appid{appid_sv.data(), appid_sv.size()};
     const std::string shared_memory_file_name = ResolveSharedMemoryFileName(conn, appid);
     // The reason for banning is, because it's error-prone to use. One should use abstractions e.g. provided by

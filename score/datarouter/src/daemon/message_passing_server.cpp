@@ -439,7 +439,8 @@ void MessagePassingServer::OnConnectRequest(score::message_passing::IServerConne
     std::ignore = std::copy_n(
         message.begin(), std::min(message.size(), static_cast<std::size_t>(conn_span.size())), conn_span.begin());
 
-    auto appid_sv = conn.GetAppId().GetStringView();
+    const auto app_id = conn.GetAppId();
+    auto appid_sv = app_id.GetStringView();
     std::string appid{appid_sv.data(), appid_sv.size()};
 
     // check for timeout or exit request
@@ -577,7 +578,7 @@ bool MessagePassingServer::NotifyAcquireRequest(const pid_t pid)
     // The mutex must be held to prevent a use-after-free race where
     // disconnect_callback could destroy the connection object between
     // releasing the lock and calling Notify().
-    
+
     constexpr std::array<std::uint8_t, 1> kMessage{score::cpp::to_underlying(DatarouterMessageIdentifier::kAcquireRequest)};
     auto ret = wrapper.connection->Notify(kMessage);
 
