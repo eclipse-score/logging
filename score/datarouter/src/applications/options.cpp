@@ -43,8 +43,8 @@ void PrintUsage(std::string_view program)
            "  -V, --version Print the version number of make and exit.\n"
            "  -c, --config <path> Path to the channel configuration (log-channels.json). Defaults to the "
            "built-in path when omitted.\n"
-           "  -C, --nv-config <path> Path to the non-verbose configuration (class-id.json). Defaults to the "
-           "built-in path when omitted.\n";
+           "  -C, --nv-config <path> Path to the non-verbose configuration (class-id.json). Defaults to "
+           "$MW_LOG_NV_CONFIG_FILE or /opt/datarouter/etc/class-id.json when omitted.\n";
 }
 
 }  // namespace
