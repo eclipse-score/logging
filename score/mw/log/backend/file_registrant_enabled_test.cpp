@@ -29,8 +29,8 @@ TEST(FileRegistrantTest, FileBackendIsRegisteredAfterStaticInitialization)
 {
     RecordProperty("Description",
                    "The file backend registrant shall register a creator for LogMode::kFile during static init.");
-    RecordProperty("TestType", "Verification of the control flow and data flow");
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     EXPECT_TRUE(IsBackendAvailable(LogMode::kFile));
 }
@@ -39,8 +39,8 @@ TEST(FileRegistrantTest, FileBackendCreatorReturnsNonNullRecorder)
 {
     RecordProperty("Description",
                    "The registered file backend creator shall return a non-null Recorder given valid configuration.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     ASSERT_TRUE(IsBackendAvailable(LogMode::kFile));
 

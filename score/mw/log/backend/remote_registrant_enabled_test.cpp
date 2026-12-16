@@ -29,8 +29,8 @@ TEST(RemoteRegistrantTest, RemoteBackendIsRegisteredAfterStaticInitialization)
 {
     RecordProperty("Description",
                    "The remote backend registrant shall register a creator for LogMode::kRemote during static init.");
-    RecordProperty("TestType", "Verification of the control flow and data flow");
-    RecordProperty("DerivationTechnique", "Analysis of functional dependencies");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "design-analysis");
 
     EXPECT_TRUE(IsBackendAvailable(LogMode::kRemote));
 }

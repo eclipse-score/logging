@@ -71,10 +71,9 @@ class ReaderFactoryFixture : public ::testing::Test
 
 TEST_F(ReaderFactoryFixture, FailingCallToFstatShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of failing invocation of fstat.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(Return(score::cpp::make_unexpected(score::os::Error::createFromErrno(EINVAL))));
@@ -88,10 +87,9 @@ TEST_F(ReaderFactoryFixture, FailingCallToFstatShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, FstatInvalidReturnShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of invalid return value from fstat invocation.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -109,11 +107,10 @@ TEST_F(ReaderFactoryFixture, FstatInvalidReturnShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, FstatReturningSizeTooSmallShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Reader creation shall fail in case of returning too small size from fstat invocation.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -132,10 +129,9 @@ TEST_F(ReaderFactoryFixture, FstatReturningSizeTooSmallShallResultInEmptyOptiona
 
 TEST_F(ReaderFactoryFixture, MmapFailingShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of failing invocation of mmap.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -159,12 +155,11 @@ TEST_F(ReaderFactoryFixture, MmapFailingShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmptyOptional)
 {
-    RecordProperty("ParentRequirement", "SCR-861827");
-    RecordProperty("ASIL", "B");
+    RecordProperty("PartiallyVerifies", "comp_req__log__index_size_checking");
     RecordProperty("Description",
                    "Reader creation shall fail in case the shared data member is pointing out of bounds.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -192,10 +187,9 @@ TEST_F(ReaderFactoryFixture, SharedDataMemberPointingOutOfBoundsShallResultInEmp
 
 TEST_F(ReaderFactoryFixture, UnexpectedPidShallResultInEmptyOptional)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Reader creation shall fail in case of using unexpected pid.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -223,10 +217,9 @@ TEST_F(ReaderFactoryFixture, UnexpectedPidShallResultInEmptyOptional)
 
 TEST_F(ReaderFactoryFixture, ProperSetupShallResultValidReader)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Testing the creation of the reader correctly.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -255,10 +248,9 @@ TEST_F(ReaderFactoryFixture, ProperSetupShallResultValidReader)
 
 TEST_F(ReaderFactoryFixture, UnmapFailureShallResultValidReader)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies returning a vaild reader in case of unmap failure.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     EXPECT_CALL(*stat_mock, fstat(kFileHandle, _))
         .WillOnce(
@@ -285,11 +277,10 @@ TEST_F(ReaderFactoryFixture, UnmapFailureShallResultValidReader)
 
 TEST(ReaderFactoryTests, DefaultShallCreateReaderFactoryImpl)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the default reader factory shall create a reader factory implementation instance.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = ReaderFactory::Default(score::cpp::pmr::get_default_resource());
     ASSERT_NE(result, nullptr);
@@ -298,11 +289,10 @@ TEST(ReaderFactoryTests, DefaultShallCreateReaderFactoryImpl)
 
 TEST(ReaderFactoryTests, NullPtrResourceShallNotCreateReaderFactoryImpl)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verifies that the null ptr resource shall not create a reader factory implementation instance.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     auto result = ReaderFactory::Default(nullptr);
     ASSERT_EQ(result, nullptr);

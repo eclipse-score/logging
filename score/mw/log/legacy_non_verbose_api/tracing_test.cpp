@@ -159,12 +159,10 @@ class LoggerFixture : public ::testing::Test
 
 TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeRegesteringNewTypeShallFail)
 {
-    RecordProperty("Requirement", "SCR-861827,SCR-1633921,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size, registering new type shall fail");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     PrepareFixture(NvConfigFactory::CreateEmpty(), 1);
     SimulateLogging();
@@ -172,13 +170,11 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithNotEnoughBufferSizeReges
 
 TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithOneKiloBytesBufferSizeRegesteringNewTypeShallFail)
 {
-    RecordProperty("Requirement", "SCR-861827,SCR-1633921,SCR-861550");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When Creating Shared memory writer with not enough buffer size (1 kiloBytes), registering new type "
                    "shall fail");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     constexpr auto kBufferSize = 1024UL;
     PrepareFixture(NvConfigFactory::CreateEmpty(), kBufferSize);
@@ -187,11 +183,9 @@ TEST_F(LoggerFixture, WhenCreatingSharedMemoryWriterwithOneKiloBytesBufferSizeRe
 
 TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "The log message shall be disabled if the log level is above to the threshold.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     auto nv_config_result = NvConfigFactory::CreateAndInit(kJsonPath);
     ASSERT_TRUE(nv_config_result.has_value());
@@ -202,22 +196,19 @@ TEST_F(LoggerFixture, WhenProvidingCorrectNvConfigGetTypeLevelAndThreshold)
 
 TEST_F(LoggerFixture, WhenProvidingNvConfigWithErrorShallGetErrorContent)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-7263547,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Unable to parse the JSON file due to error in the content.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     PrepareFixture(NvConfigFactory::CreateEmpty());
 }
 
 TEST(LoggerFallback, WhenProperWriterNotProvidedFailSafeFallbackShallBeReturned)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability of returning failsafe fallback in case of a wrong writer was provided.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     score::cpp::optional<SharedMemoryWriter> writer{score::cpp::nullopt};
     Configuration config{};
@@ -231,11 +222,10 @@ TEST(LoggerFallback, WhenProperWriterNotProvidedFailSafeFallbackShallBeReturned)
 
 TEST(LoggerFallback, AllArgsNulloptShallReturnFailsafeFallback)
 {
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "Verify the ability of returning failsafe fallback in case of initialize logger with no arguments.");
-    RecordProperty("TestType", "Interface test");
-    RecordProperty("DerivationTechnique", "Generation and analysis of equivalence classes");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
 
     std::unique_ptr<score::platform::Logger> logger{};
     logger = std::make_unique<score::platform::Logger>(score::cpp::nullopt, std::nullopt, score::cpp::nullopt);
@@ -257,11 +247,9 @@ TEST(LoggerFallback, AllArgsNulloptShallReturnFailsafeFallback)
 
 TEST_F(LoggerFixture, WhenProvidingWrongCtxIdWillLeadToVerboseLogLevelThreshold)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "The log level should set to verbose when providing wrong ctx id.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     PrepareContextLogLevelFixture(NvConfigFactory::CreateEmpty(), "not supported ctx id");
     EXPECT_EQ(score::platform::LogLevel::kVerbose, logger->GetTypeThreshold<score::mw::log::detail::LogEntry>());
@@ -269,13 +257,11 @@ TEST_F(LoggerFixture, WhenProvidingWrongCtxIdWillLeadToVerboseLogLevelThreshold)
 
 TEST_F(LoggerFixture, GetSharedMemoryWriterShallFailWhenThereIsNoSharedMemoryAllocatedUsingLoggerInstanceInitialization)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty(
         "Description",
         "The code should terminate when getting the shared memory writer when there is no shared memory allocated. ");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::cpp::optional<score::mw::log::detail::SharedMemoryWriter> shared_memory{};
     logger = std::make_unique<score::platform::Logger>(config, NvConfigFactory::CreateEmpty(), std::move(shared_memory));
@@ -288,13 +274,11 @@ TEST_F(
     LoggerFixture,
     GetSharedMemoryWriterShallFailWhenThereIsNoSharedMemoryAllocatedUsingLoggerInstanceInitializationAndCallingRegisterType)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "The code should terminate when getting the shared-memory writer if there is no shared memory "
                    "allocated during the RegisterType call.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     score::cpp::optional<score::mw::log::detail::SharedMemoryWriter> shared_memory;
     logger = std::make_unique<score::platform::Logger>(config, NvConfigFactory::CreateEmpty(), std::move(shared_memory));
@@ -306,11 +290,9 @@ TEST_F(
 
 TEST_F(LoggerFixture, WhenTraceWithLoggerIsNotEnabled)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "The testcase verifies logentry enable() as false case.");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Create a config with our test type that has ctxid "STDA" and loglevel kError
     std::unordered_map<std::string, score::mw::log::config::NvMsgDescriptor> test_map;
@@ -341,11 +323,9 @@ SCORE_STRUCT_TRACEABLE(DropCounterTestEntry, test_value)
 
 TEST(TraceFixtureTest, WhenTraceWithLogEnabledAndTraceLevelDoesNotExceed)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "This testcase verifies that we can enable log entry with kVerbose(valid) log level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     NonVerboseMessage entry{false};
     auto& logger = GetLogEntry<NonVerboseMessage>();
@@ -357,11 +337,9 @@ TEST(TraceFixtureTest, WhenTraceWithLogEnabledAndTraceLevelDoesNotExceed)
 
 TEST(TraceFixtureTest, WhenTraceWithLogLevelEnabledButLevelExceeded)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "This testcase verifies that we can't enabled logentry with invalid log level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
     score::platform::LogLevel level = static_cast<score::platform::LogLevel>(0x08U);
@@ -373,8 +351,8 @@ TEST_F(LoggerFixture, WhenTypeRegistrationFailsDroppedLogsCounterIsIncremented)
 {
     RecordProperty("Description",
                    "When type registration fails, dropped logs counter is incremented for each failed log attempt");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Create a logger with insufficient buffer size to cause registration failures
     constexpr uint64_t kInsufficientBufferSizeToForceRegistrationFailure = 1UL;
@@ -399,13 +377,11 @@ TEST_F(LoggerFixture, WhenTypeRegistrationFailsDroppedLogsCounterIsIncremented)
 
 TEST_F(LoggerFixture, WhenContextIdNotInContextLogLevelMapGetTypeThresholdReturnsVerbose)
 {
-    RecordProperty("Requirement", "SCR-1633147,SCR-1633921");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description",
                    "When a type is registered in nvconfig but its context ID is not in the context log level map, "
                    "get_type_threshold shall return kVerbose (default)");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     // Create nvconfig with "score::mw::log::detail::LogEntry" type that has ctxId "STDA"
     auto nv_config_result = NvConfigFactory::CreateAndInit(kJsonPath);
@@ -423,11 +399,9 @@ TEST_F(LoggerFixture, WhenContextIdNotInContextLogLevelMapGetTypeThresholdReturn
 
 TEST(TraceFixtureTest, TraceFatalFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TRACE_FATAL calls TRACE_LEVEL with kFatal level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
@@ -437,11 +411,9 @@ TEST(TraceFixtureTest, TraceFatalFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceWarnFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TRACE_WARN calls TRACE_LEVEL with kWarn level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
@@ -451,11 +423,9 @@ TEST(TraceFixtureTest, TraceWarnFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceVerboseFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TRACE_VERBOSE calls TRACE_LEVEL with kVerbose level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
@@ -465,11 +435,9 @@ TEST(TraceFixtureTest, TraceVerboseFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceDebugFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TRACE_DEBUG calls TRACE_LEVEL with kDebug level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
@@ -479,11 +447,9 @@ TEST(TraceFixtureTest, TraceDebugFunctionCallsTraceLevel)
 
 TEST(TraceFixtureTest, TraceInfoFunctionCallsTraceLevel)
 {
-    RecordProperty("Requirement", "SCR-1633147");
-    RecordProperty("ASIL", "B");
     RecordProperty("Description", "Verifies that TRACE_INFO calls TRACE_LEVEL with kInfo level");
-    RecordProperty("TestingTechnique", "Requirements-based test");
-    RecordProperty("DerivationTechnique", "Analysis of requirements");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
 
     LogEntry entry{};
     auto& logger = GetLogEntry<score::mw::log::detail::LogEntry>();
