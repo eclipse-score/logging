@@ -324,6 +324,7 @@ cc_test(
         "@googletest//:gtest_main",
         "@score_baselibs//score/mw/log/configuration:nvconfig_mock",
         "@score_baselibs//score/os/mocklib:pthread_mock",
+        "@score_baselibs//score/os/mocklib:stdlib_mock",
         "@score_baselibs//score/os/mocklib:unistd_mock",
         "@score_logging//score/datarouter:datarouter_socketserver_testing",
     ],

@@ -15,6 +15,7 @@
 #include "daemon/socketserver.h"
 #include "logparser/logparser.h"
 #include "score/os/mocklib/mock_pthread.h"
+#include "score/os/mocklib/stdlib_mock.h"
 #include "score/os/mocklib/unistdmock.h"
 #include "score/mw/log/configuration/invconfig_mock.h"
 #include "score/mw/log/detail/data_router/data_router_messages.h"
@@ -27,6 +28,7 @@
 
 #include <sys/stat.h>
 #include <array>
+#include <cerrno>
 #include <fstream>
 #include <string>
 
@@ -45,6 +47,7 @@ namespace
 
 const std::string kConfigDatabaseKey = "dltConfig";
 const std::string kConfigOutputEnabledKey = "dltOutputEnabled";
+const std::string kDefaultNvConfigPath = "/opt/datarouter/etc/class-id.json";
 
 class SocketServerInitializePersistentStorageTest : public ::testing::Test
 {
@@ -321,6 +324,109 @@ TEST_F(SocketServerRemainingFunctionsTest, LoadNvConfigErrorPath)
     // Verify that we got an empty config by checking for any type
     const auto* descriptor = nv_config.GetDltMsgDesc("score::logging::PersistentLogFileEvent");
     EXPECT_EQ(nullptr, descriptor);  // Empty config returns nullptr for all queries
+}
+
+class SocketServerNvConfigPathTest : public SocketServerRemainingFunctionsTest
+{
+  public:
+    // Initialize mw::log before the strict OS mocks are installed, otherwise its lazy start-up hits them.
+    static void SetUpTestSuite()
+    {
+        score::mw::log::CreateLogger("TEST", "test");
+    }
+
+  protected:
+    void ExpectEnvironmentVariable(const char* value)
+    {
+        EXPECT_CALL(*stdlib_mock_, getenv(StrEq("MW_LOG_NV_CONFIG_FILE"))).WillOnce(Return(const_cast<char*>(value)));
+    }
+
+    void ExpectFileExists(const std::string& path, const bool exists)
+    {
+        const score::cpp::expected_blank<score::os::Error> access_result{
+            exists ? score::cpp::expected_blank<score::os::Error>{}
+                   : score::cpp::expected_blank<score::os::Error>{
+                         score::cpp::make_unexpected(score::os::Error::createFromErrno(ENOENT))}};
+        EXPECT_CALL(*unistd_mock_, access(StrEq(path), score::os::Unistd::AccessMode::kExists))
+            .WillOnce(Return(access_result));
+    }
+
+    ::score::os::MockGuard<StrictMock<score::os::StdlibMock>> stdlib_mock_{};
+    ::score::os::MockGuard<StrictMock<score::os::UnistdMock>> unistd_mock_{};
+};
+
+TEST_F(SocketServerNvConfigPathTest, ResolveNvConfigPathUsesEnvironmentVariable)
+{
+    RecordProperty("Description",
+                   "Verify ResolveNvConfigPath returns the file named by MW_LOG_NV_CONFIG_FILE when that file exists");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    ExpectEnvironmentVariable(test_config_path_.c_str());
+    ExpectFileExists(test_config_path_, true);
+
+    EXPECT_EQ(test_config_path_, SocketServer::ResolveNvConfigPath());
+}
+
+TEST_F(SocketServerNvConfigPathTest, ResolveNvConfigPathUsesDefaultIfEnvironmentVariableIsUnset)
+{
+    RecordProperty("Description",
+                   "Verify ResolveNvConfigPath returns /opt/datarouter/etc/class-id.json when MW_LOG_NV_CONFIG_FILE "
+                   "is not set");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    ExpectEnvironmentVariable(nullptr);
+
+    EXPECT_EQ(kDefaultNvConfigPath, SocketServer::ResolveNvConfigPath());
+}
+
+TEST_F(SocketServerNvConfigPathTest, ResolveNvConfigPathUsesDefaultIfEnvironmentVariableIsEmpty)
+{
+    RecordProperty("Description",
+                   "Verify ResolveNvConfigPath returns /opt/datarouter/etc/class-id.json when MW_LOG_NV_CONFIG_FILE "
+                   "is empty");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "boundary-values");
+
+    ExpectEnvironmentVariable("");
+
+    EXPECT_EQ(kDefaultNvConfigPath, SocketServer::ResolveNvConfigPath());
+}
+
+TEST_F(SocketServerNvConfigPathTest, ResolveNvConfigPathUsesDefaultIfFileFromEnvironmentVariableIsMissing)
+{
+    RecordProperty("Description",
+                   "Verify ResolveNvConfigPath returns /opt/datarouter/etc/class-id.json when MW_LOG_NV_CONFIG_FILE "
+                   "names a file that does not exist");
+    RecordProperty("TestType", "fault-injection");
+    RecordProperty("DerivationTechnique", "error-guessing");
+
+    ExpectEnvironmentVariable(test_config_path_.c_str());
+    ExpectFileExists(test_config_path_, false);
+
+    EXPECT_EQ(kDefaultNvConfigPath, SocketServer::ResolveNvConfigPath());
+}
+
+TEST_F(SocketServerNvConfigPathTest, LoadNvConfigWithoutPathLoadsFileFromEnvironmentVariable)
+{
+    RecordProperty("Description",
+                   "Verify LoadNvConfig without an explicit path loads the file named by MW_LOG_NV_CONFIG_FILE");
+    RecordProperty("TestType", "interface-test");
+    RecordProperty("DerivationTechnique", "equivalence-classes");
+
+    if constexpr (!score::platform::datarouter::kNonVerboseDltEnabled)
+    {
+        GTEST_SKIP() << "Test requires NON_VERBOSE_DLT feature to be enabled";
+    }
+
+    score::mw::log::Logger& logger = score::mw::log::CreateLogger("TEST", "test");
+    ExpectEnvironmentVariable(test_config_path_.c_str());
+    ExpectFileExists(test_config_path_, true);
+
+    const auto nv_config = SocketServer::LoadNvConfig(logger);
+
+    EXPECT_NE(nullptr, nv_config.GetDltMsgDesc("score::logging::PersistentLogFileEvent"));
 }
 
 TEST_F(SocketServerRemainingFunctionsTest, CreateUnixDomainServerExecutesSuccessfully)

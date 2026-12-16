@@ -115,10 +115,13 @@ By default the datarouter reads `log-channels.json` from `./etc/log-channels.jso
 
 This is useful for image-level configuration (different deployment images can supply different channel layouts without recompilation) or for manual testing against a local config file without modifying the installed `etc/` tree.
 
-Similarly, the non-verbose configuration file (`class-id.json`) uses a compiled-in deployment path when no override is given, and can be overridden with `-C` / `--nv-config`:
+Similarly, the non-verbose configuration file (`class-id.json`) can be overridden with `-C` / `--nv-config` or with the `MW_LOG_NV_CONFIG_FILE` environment variable:
 
 ```bash
 ./datarouter --no_adaptive_runtime --nv-config /path/to/class-id.json
+MW_LOG_NV_CONFIG_FILE=/path/to/class-id.json ./datarouter --no_adaptive_runtime
 ```
 
-When neither flag is provided the datarouter uses its compiled-in default paths: `./etc/log-channels.json` for the channel configuration and a fixed deployment path for the non-verbose configuration.
+`-C` / `--nv-config` takes precedence. The environment variable is ignored if it is empty or names a missing file.
+
+When no override is provided the datarouter uses its default paths: `./etc/log-channels.json` for the channel configuration and `/opt/datarouter/etc/class-id.json` for the non-verbose configuration.
