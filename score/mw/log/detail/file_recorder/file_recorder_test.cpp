@@ -13,7 +13,12 @@
 #include "score/mw/log/detail/file_recorder/file_recorder.h"
 
 #include "score/mw/log/detail/backend_mock.h"
+#include "score/mw/log/log_stream_factory.h"
+#include "score/mw/log/runtime.h"
+#include "score/os/utils/high_resolution_steady_clock.h"
 
+#include <chrono>
+#include <cstdint>
 #include <limits>
 #include <memory>
 
@@ -40,6 +45,14 @@ constexpr LogLevel kInActiveLogLevel = LogLevel::kInfo;
 static_assert(static_cast<std::underlying_type_t<LogLevel>>(kActiveLogLevel) <
                   static_cast<std::underlying_type_t<LogLevel>>(kInActiveLogLevel),
               "Log Level setup for this test makes no sense.");
+
+std::uint64_t SteadyNowInNanoseconds() noexcept
+{
+    return static_cast<std::uint64_t>(
+        std::chrono::duration_cast<std::chrono::nanoseconds>(
+            score::os::HighResolutionSteadyClock::now().time_since_epoch())
+            .count());
+}
 
 class FileRecorderFixtureWithLogLevelCheck : public testing::Test
 {
@@ -409,6 +422,82 @@ TEST(FileRecorderTests, FileRecorderShouldClearSlotOnStart)
     recorder->StartRecord(kContext, kActiveLogLevel);
     EXPECT_EQ(log_record.GetVerbosePayload().GetSpan().size(), 0);
     EXPECT_EQ(log_record.GetLogEntry().num_of_args, 0);
+}
+
+class FileRecorderLogEntryTimestampFixture : public ::testing::Test
+{
+  public:
+    void SetUp() override
+    {
+        config_.SetDefaultLogLevel(kActiveLogLevel);
+        ON_CALL(*backend_, ReserveSlot()).WillByDefault(Return(slot_));
+        ON_CALL(*backend_, GetLogRecord(slot_)).WillByDefault(ReturnRef(log_record_));
+        recorder_ = std::make_unique<FileRecorder>(config_, std::move(backend_));
+        // Keep the recorder installed by the global test environment so it can be restored after the test.
+        previous_recorder_ = &Runtime::GetRecorder();
+        Runtime::SetRecorder(recorder_.get());
+    }
+
+    void TearDown() override
+    {
+        Runtime::SetRecorder(previous_recorder_);
+    }
+
+  protected:
+    std::unique_ptr<NiceMock<BackendMock>> backend_ = std::make_unique<NiceMock<BackendMock>>();
+    const std::string_view context_id_ = "DFLT";
+    Configuration config_{};
+    std::unique_ptr<FileRecorder> recorder_;
+    Recorder* previous_recorder_{nullptr};
+    SlotHandle slot_{};
+    LogRecord log_record_{};
+};
+
+TEST_F(FileRecorderLogEntryTimestampFixture, LogStreamShallAttachNonZeroTimestamps)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
+    RecordProperty("Description",
+                   "Verifies that creating a LogStream on the FileRecorder attaches non-zero steady and system "
+                   "timestamps to the log entry.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    {
+        LogStreamFactory::GetStream(kActiveLogLevel, context_id_) << "test message";
+    }
+
+    const auto& log_entry = log_record_.GetLogEntry();
+    EXPECT_NE(log_entry.timestamp_steady_nsec, 0U)
+        << "LogEntry shall have a non-zero steady timestamp after logging via LogStream.";
+    EXPECT_NE(log_entry.timestamp_system_nsec, 0U)
+        << "LogEntry shall have a non-zero system timestamp after logging via LogStream.";
+}
+
+TEST_F(FileRecorderLogEntryTimestampFixture, LogStreamTimestampShallReflectCreationTime)
+{
+    RecordProperty("PartiallyVerifies", "comp_req__log__timestamp_local");
+    RecordProperty("Description",
+                   "Verifies that the timestamp attached via LogStream on the FileRecorder is captured at creation "
+                   "time, not later.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
+    const auto before = SteadyNowInNanoseconds();
+
+    std::uint64_t timestamp_at_creation{};
+    {
+        auto stream{LogStreamFactory::GetStream(kActiveLogLevel, context_id_)};
+        const auto after_creation = SteadyNowInNanoseconds();
+        timestamp_at_creation = log_record_.GetLogEntry().timestamp_steady_nsec;
+        EXPECT_GE(timestamp_at_creation, before)
+            << "Steady timestamp shall not precede the time before LogStream creation.";
+        EXPECT_LE(timestamp_at_creation, after_creation)
+            << "Steady timestamp shall already be present immediately after LogStream creation.";
+        stream << "test message";
+    }
+
+    EXPECT_EQ(log_record_.GetLogEntry().timestamp_steady_nsec, timestamp_at_creation)
+        << "Steady timestamp shall remain unchanged through logging and destruction.";
 }
 
 }  // namespace
