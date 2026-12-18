@@ -92,6 +92,11 @@ TEST(UdpStreamOutput, ConstructionAndDestructionOnHeap)
 
 TEST_F(UdpStreamOutputFixture, SetsockoptMethodShallNotReturnValueInCaseOfFailure)
 {
+    RecordProperty("PartiallyVerifies", "comp_req__data_router__dlt_udp_multicast");
+    RecordProperty("Description", "Verifies error handling when multicast socket options fail.");
+    RecordProperty("TestType", "requirements-based");
+    RecordProperty("DerivationTechnique", "requirements-analysis");
+
     // When mocking socket's bind to return error.
     EXPECT_CALL(*sock_mock_, setsockopt(_, _, _, _, _))
         .Times(Exactly(4))
@@ -131,7 +136,7 @@ TEST_F(UdpStreamOutputFixture, BindMethodShallReturnValueIfItSucceeded)
         return {};
     });
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's bind method.
@@ -151,7 +156,7 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallFailIfSendmmsgFailed)
     struct mmsghdr mmsg_hdr_array[4UL];
     std::uint32_t size = 0UL;
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's send method.
@@ -164,7 +169,8 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallFailIfSendmmsgFailed)
 
 TEST_F(UdpStreamOutputFixture, SendMethodShallSucceedIfSendmmsgSucceeded)
 {
-    RecordProperty("PartiallyVerifies", "comp_req__data_router__dlt_server");
+    RecordProperty("PartiallyVerifies",
+                   "comp_req__data_router__dlt_server, comp_req__data_router__dlt_udp_multicast");
     RecordProperty("Description", "Check that DLT messages are sent over the UDP socket output.");
     RecordProperty("TestType", "requirements-based");
     RecordProperty("DerivationTechnique", "requirements-analysis");
@@ -181,7 +187,7 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallSucceedIfSendmmsgSucceeded)
     struct mmsghdr mmsg_hdr_array[4UL];
     std::uint32_t size = 0UL;
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's send method.
@@ -206,7 +212,7 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallSucceedIfSendmmsgSucceededWithMmsg
     struct mmsghdr mmsg_hdr_array[4UL];
     std::uint32_t size = 1UL;
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's send method.
@@ -227,7 +233,7 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallSucceedIfSendmsgSucceeded)
     iovec io_vec[4UL];
     std::uint32_t size = 0UL;
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's send method.
@@ -251,7 +257,7 @@ TEST_F(UdpStreamOutputFixture, SendMethodShallFailIfSendmsgFailed)
     iovec io_vec[4UL];
     std::uint32_t size = 0UL;
 
-    // And instantiating a UdpStreamOutpur instance.
+    // And instantiating a UdpStreamOutput instance.
     stream_output_ = std::make_unique<UdpStreamOutput>(addr_, port_, multicast_interface_, std::move(sock_mock_));
 
     // And calling UdpStreamOutput's send method.
