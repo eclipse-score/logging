@@ -100,6 +100,7 @@ def _upload_log_channels(target, remote_path):
     fully_verifies=[
         "comp_req__data_router__dlt_multiple_channels",
         "comp_req__data_router__dlt_channel_config",
+        "comp_req__data_router__dlt_udp_multicast",
     ],
     test_type="requirements-based",
     derivation_technique="requirements-analysis",
