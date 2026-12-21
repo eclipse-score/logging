@@ -22,5 +22,9 @@
   {
     "version": "pr-482",
     "url": "https://eclipse-score.github.io/logging/pr-482/"
+  },
+  {
+    "version": "pr-561",
+    "url": "https://eclipse-score.github.io/logging/pr-561/"
   }
 ]
