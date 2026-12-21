@@ -141,6 +141,7 @@ cc_library(
         "//score/datarouter/src/configuration/dynamic_config:i_session",
         "@score_baselibs//score/os:pthread",
         "@score_baselibs//score/os:socket",
+        "@score_baselibs//score/os:stat",
         "@score_baselibs//score/os:sys_poll",
         "@score_baselibs//score/os:unistd",
         "@score_baselibs//score/os/utils:signal",
@@ -165,6 +166,7 @@ cc_library(
         "//score/datarouter/src/configuration/dynamic_config:i_session",
         "@score_baselibs//score/os:pthread",
         "@score_baselibs//score/os:socket",
+        "@score_baselibs//score/os:stat",
         "@score_baselibs//score/os:sys_poll",
         "@score_baselibs//score/os:unistd",
         "@score_baselibs//score/os/utils:signal",
@@ -685,6 +687,23 @@ cc_library(
 ]
 
 cc_library(
+    name = "socket_config",
+    srcs = ["src/daemon/socket_config.cpp"],
+    hdrs = ["include/daemon/socket_config.h"],
+    features = COMPILER_WARNING_FEATURES,
+    strip_include_prefix = "include",
+    visibility = [
+        "//score/datarouter:__subpackages__",
+        "//score/mw/log/detail/data_router:__subpackages__",
+    ],
+    deps = [
+        ":unixdomain_common",
+        "@score_baselibs//score/language/futurecpp",
+        "@score_baselibs//score/os:stdlib",
+    ],
+)
+
+cc_library(
     name = "socketserver_config_helpers",
     hdrs = [
         "include/daemon/socketserver_json_helpers.h",
@@ -799,6 +818,7 @@ cc_library(
         ":datarouter_lib",
         ":dltserver",
         ":persistentlogconfig",
+        ":socket_config",
         ":socketserver_config_lib",
         "@score_baselibs//score/concurrency:thread_pool",
         "@score_baselibs//score/mw/log/configuration:nvconfigfactory",
@@ -829,6 +849,7 @@ cc_library(
         ":datarouter_testing",
         ":dltserver_testing",
         ":persistentlogconfig",
+        ":socket_config",
         ":socketserver_config_lib_testing",
         "@score_baselibs//score/concurrency:thread_pool",
         "@score_baselibs//score/mw/log/configuration:nvconfigfactory",
