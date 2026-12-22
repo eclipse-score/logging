@@ -1,0 +1,188 @@
+Assumed System Requirements
+===========================
+
+**Coverage:** 100.0% (6 of 6 items OK)
+
+.. _lobster-item-3e119d3059694912c39f5b876fbd0e6e2c851861:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_LoggingSupport
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The platform shall support Diagnostic Log and Trace (DLT) / Logcat format as well as logging of early startup events.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.TimestampingLocal <lobster-item-3ad526b3ca6bc3cad8006f7fe7f21453c13d13ae>`
+   * :ref:`MwLogFeature.TimestampingOriginal <lobster-item-93c5495224828e744d310b8c560a29b7e08d3ce4>`
+   * :ref:`MwLogFeature.TimestampingSync <lobster-item-49168ec192a867d2a2e43360c30229dc6fafbe98>`
+   * :ref:`MwLogFeature.SeverityLevels <lobster-item-e2bd9b58ae62d2d6f94923330143eb1299e37a61>`
+   * :ref:`MwLogFeature.Prioritization <lobster-item-2ad440eab4e396c3b1c94edb4abf440212fed51b>`
+   * :ref:`MwLogFeature.EarlyStartupLogging <lobster-item-aa650183c72ea63efb42dab07ffd3b2932544558>`
+   * :ref:`MwLogFeature.EntityIdentifier <lobster-item-546ba5ac42ac99b95e45e8ae1b71a632cc3ff581>`
+   * :ref:`MwLogFeature.FilteringLogLevels <lobster-item-df8e2dbb357e00fcb7e43674549208a3228fbd74>`
+   * :ref:`MwLogFeature.FilteringEntityId <lobster-item-bed01cecc0c0d02d23024374ee1a65212701a09a>`
+   * :ref:`MwLogFeature.MessageLossDetection <lobster-item-896a0c84a5fe3a0ffa5ffabf83f03038984c79f3>`
+   * :ref:`MwLogFeature.MessageLossHandling <lobster-item-d7c95a2a1cbac1ffce2db5c31fe712e396df2f9b>`
+   * :ref:`MwLogFeature.ContextLogLevelActivation <lobster-item-73df2baba998ff6a4b575d1dcea989f13adba714>`
+   * :ref:`MwLogFeature.LogSourcesUserApp <lobster-item-3575c38585c677145a7077f44c77b6b05a5178ff>`
+   * :ref:`MwLogFeature.LogSourcesComponentPlatform <lobster-item-75afab8534e650b792dd01973b2e06133b01878e>`
+   * :ref:`MwLogFeature.LogSinksConsole <lobster-item-fc3ef24df4cbb101c31e972b5df3f6a58098759c>`
+   * :ref:`MwLogFeature.LogSinksLocalFs <lobster-item-934c37ba34c937b375502e7d7d07af4a8c9a723a>`
+   * :ref:`MwLogFeature.LogSinksCloudDrive <lobster-item-6682a03c6abbd3c86356588d9db371afb11de855>`
+   * :ref:`MwLogFeature.LogSinksNetwork <lobster-item-4c543ec8339cf438e4987f3604acde32ca15019a>`
+   * :ref:`MwLogFeature.LogSinksStdout <lobster-item-143bf995e123805fa2e4e452f8e22cadb9adfd35>`
+   * :ref:`MwLogFeature.BootLogging <lobster-item-c3bfff067c540b07d4de24192a93df72385fb760>`
+   * :ref:`MwLogFeature.ConfigLogLevel <lobster-item-0d1c50b2b9cac17c7afca48c5513807ae8116bce>`
+   * :ref:`MwLogFeature.SinkDevice <lobster-item-1805c188fbb291092f262b4cae727c64eac99b6d>`
+   * :ref:`MwLogFeature.SinkMultipleDevice <lobster-item-c6dd46a3f3d08409c67111ddbe06ac8e6577f92c>`
+   * :ref:`MwLogFeature.SinkStrategy <lobster-item-9569b6e4258c7a88bc7a29acca80951327e048cf>`
+   * :ref:`MwLogFeature.ConfigBufferSize <lobster-item-a2830940764a35e750c364e5da319b974669bee0>`
+   * :ref:`MwLogFeature.ConfigStorageSize <lobster-item-dad3b4e6199c26371a3d083715357e2ce8f1bfd8>`
+   * :ref:`MwLogFeature.ConfigPermissions <lobster-item-cd219caba97d69d808bc31fc6d91a9f0a04e7fd0>`
+   * :ref:`MwLogFeature.ConfigLogFilter <lobster-item-57f2d49cf6004e6cd072f5911f686ec150e46363>`
+   * :ref:`MwLogFeature.ConfigEntityId <lobster-item-b291f1f6dc84c9dff05f33d0b1e6f8b2cc0541fd>`
+   * :ref:`MwLogFeature.ConfigOnDemand <lobster-item-a88495ae75cb1097e64d4fa98fc5bdae61c695df>`
+   * :ref:`MwLogFeature.ConfigFallback <lobster-item-de4ddfae3c09b5caab649715cea4e5daa951a76f>`
+   * :ref:`MwLogFeature.ConfigCustomTypes <lobster-item-8c49f035cd7a1ee6bd45041c43580fb819d4e9cb>`
+   * :ref:`MwLogFeature.CompatibilitySupportedOs <lobster-item-787fb213f37e54283302cae7cac90f3be2aa8e66>`
+   * :ref:`MwLogFeature.CompatibilitySupportedLanguages <lobster-item-6deb7031728ba0507a0ecd7c617c8124ab672c63>`
+   * :ref:`MwLogFeature.ResourceConsumptionStorage <lobster-item-f0083c53d8c9b4cc578a199c94e10cf2503e396c>`
+   * :ref:`MwLogFeature.ResourceConsumptionCommChannel <lobster-item-032c7839d9f3664d26d143af2f251cffc697c00f>`
+   * :ref:`MwLogFeature.ResourceConsumptionRuntime <lobster-item-34aa173989a94b49318d1914c06c658c94ee5b70>`
+   * :ref:`MwLogFeature.ResourceConsumptionPerformance <lobster-item-5d1abbac86069bc5ca0568adc4d21c45065c4fde>`
+   * :ref:`MwLogFeature.QosMessageHandling <lobster-item-b3c34c72a135368b5e803cf12e44772fa310dd5f>`
+   * :ref:`MwLogFeature.CompatibilityDltProtocol <lobster-item-66cc23446562700dc9e1bb0cef92ef83ec9e47c9>`
+   * :ref:`MwLogFeature.SecurityLogAccess <lobster-item-a2e2d961f89736ae3d745201a43355d64501822e>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:21:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L21>`__
+
+.. _lobster-item-479675ca42859bd4a9af20f83d6ed38daa073061:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_SafeLogAndTrace
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The platform shall provide a Log and Trace infrastructure supporting the highest ASIL level, guaranteeing freedom from interference (FFI) with regard to the calling components.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.AsilLevelSupport <lobster-item-ef6a394608be4aa475fd1a5391cc3add822ddbb3>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:29:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L29>`__
+
+.. _lobster-item-6abfc9f6c9b9584d0c76917c3a1faf75d3f1000a:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_SecureLogAndTrace
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The information exchanged between applications and the Logging and Tracing components shall be protected against unauthorized access and manipulation. The platform shall provide mechanisms to ensure confidentiality, integrity, and authenticity of the exchanged information.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.SecurityLogAccess <lobster-item-a2e2d961f89736ae3d745201a43355d64501822e>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:37:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L37>`__
+
+.. _lobster-item-4febb9a966e85f572203bb0f5915eb0bf4999546:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_ErrorHandling
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      (C++) exceptions shall not be used for error handling.
+      The best way to deal with errors is to try to resolve those component internally. If not possible the caller of the function shall be notified of the error.
+      For (error) returns there is a specific library to be used in S-CORE, it is the score::Result library which is part of
+      the Base Libraries feature.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.FEAT\_ErrorHandling <lobster-item-14c6d0998a8ebe8375fbc20930df11c444346399>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:45:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L45>`__
+
+.. _lobster-item-fb5c5bcedf7c8a802c8f1737ccc21ea6b4c53645:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_LogAndTraceConsistentBehaviour
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      All Log and Trace functionality used in the context of customer functionality shall provide consistent behaviour.
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.ResourceConsumptionRuntime <lobster-item-34aa173989a94b49318d1914c06c658c94ee5b70>`
+   * :ref:`MwLogFeature.ResourceConsumptionPerformance <lobster-item-5d1abbac86069bc5ca0568adc4d21c45065c4fde>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:55:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L55>`__
+
+.. _lobster-item-d3522f633f62d45b1f9d6d09aeb77f60b074abd4:
+
+.. dropdown:: [OK] TRLC Assumedsystemreq MwLogAssumedSystemRequirements.ASR\_OverallGoalsEnableCooperation
+   :class-title: sd-bg-success sd-text-white
+
+   .. pull-quote::
+
+      The SW-platform shall where possible be based on existing standards (e.g. network
+      protocols).
+
+   .. raw:: html
+
+      <hr>
+
+   **Traces to:**
+
+   * :ref:`MwLogFeature.CompatibilityDltProtocol <lobster-item-66cc23446562700dc9e1bb0cef92ef83ec9e47c9>`
+
+   .. raw:: html
+
+      <hr>
+
+   **Source:** `score/mw/log/requirements/assumed\_system\_requirements/assumed\_system\_requirements.trlc:63:27 <../../../../../../score/mw/log/requirements/assumed_system_requirements/assumed_system_requirements.trlc#L63>`__
+
