@@ -1,0 +1,88 @@
+' *******************************************************************************
+' Copyright (c) 2026 Contributors to the Eclipse Foundation
+'
+' See the NOTICE file(s) distributed with this work for additional
+' information regarding copyright ownership.
+'
+' This program and the accompanying materials are made available under the
+' terms of the Apache License Version 2.0 which is available at
+' https://www.apache.org/licenses/LICENSE-2.0
+'
+' SPDX-License-Identifier: Apache-2.0
+' *******************************************************************************
+
+@startuml feat_error_isolation_sequence
+title Feature Dynamic View: Error Isolation & ASIL-B / QM Fault Containment
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+box "ASIL-B Application Process" #E8F4FA
+  participant "Application" as App
+  participant "Log Frontend\n(comp__log)" as Frontend
+  participant "mw::log Backend\n(comp__mw_log_backend)" as Backend
+  participant "Per-App SHM\n(R/W Client, R/O Daemon)" as Shm
+end box
+
+box "QM Daemon Process" #FDEBD0
+  participant "Datarouter\n(comp__datarouter)" as Datarouter
+end box
+
+== Scenario 1: Startup / Configuration Failure ==
+
+App -> Frontend : First log call (missing/corrupt config or backend error)
+Frontend -> Frontend : Discard invalid config / fall back\nto Defaults
+note right of Frontend
+  No exceptions thrown; no signal
+  handlers registered. Application
+  continues unaffected.
+end note
+Frontend --> App : Normal return
+
+== Scenario 2: Runtime Resource Exhaustion (Slots / Buffer Full) ==
+
+App -> Frontend : Log burst (all pre-allocated slots or SHM full)
+Frontend -> Backend : ReserveSlot / FlushSlot
+Backend -> Backend : Bounded non-blocking check fails;\nsilently drop entry
+note right of Backend
+  No runtime heap allocation and
+  no time-unbound locks.
+end note
+Backend --> Frontend : Return without blocking
+Frontend --> App : Application continues unaffected
+
+== Scenario 3: Datarouter Unavailable, Slow, or Crashed ==
+
+App -> Frontend : Log message (kRemote)
+Frontend -> Backend : FlushSlot
+Backend -> Shm : Wait-free write via alternating\nproducer queue
+note over Shm, Datarouter
+  Datarouter has read-only access to SHM
+  and runs in a separate QM process.
+  Even if Datarouter crashes or stalls,
+  the ASIL-B application never blocks.
+end note
+Backend --> Frontend : Return without blocking
+Frontend --> App : Application continues unaffected
+
+== Scenario 4: Misbehaving Client Isolated from Other Clients ==
+
+Datarouter ->> Backend : Async non-blocking Notify(kAcquireRequest)
+
+alt client responds before watchdog deadline
+  Backend ->> Datarouter : Buffer switch (normal path)
+else client does not respond (stalled or crashed)
+  Datarouter -> Datarouter : Increment acquire miss count
+
+  alt miss count reaches max_misses
+    Datarouter -> Datarouter : Tear down only this session
+    note right of Datarouter
+      Other application sessions
+      remain unaffected.
+    end note
+  else below max_misses
+    Datarouter -> Datarouter : Retry on next watchdog interval
+  end
+end
+
+@enduml
