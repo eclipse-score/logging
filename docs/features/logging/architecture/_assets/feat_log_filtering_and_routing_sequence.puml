@@ -1,0 +1,89 @@
+' *******************************************************************************
+' Copyright (c) 2026 Contributors to the Eclipse Foundation
+'
+' See the NOTICE file(s) distributed with this work for additional
+' information regarding copyright ownership.
+'
+' This program and the accompanying materials are made available under the
+' terms of the Apache License Version 2.0 which is available at
+' https://www.apache.org/licenses/LICENSE-2.0
+'
+' SPDX-License-Identifier: Apache-2.0
+' *******************************************************************************
+
+@startuml feat_log_filtering_and_routing_sequence
+title Feature Dynamic View: Log Severity Filtering & Multi-Sink Routing
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+participant "Application\n(C++ / Rust)" as App
+participant "Log Frontend\n(comp__log)" as Frontend
+participant "mw::log Backend\n(comp__mw_log_backend)" as Backend
+participant "Console / System\n(stdout, syslog, slogger2)" as ConsoleSys
+participant "Datarouter\n(comp__datarouter, QM)" as Datarouter
+participant "Network\n(UDP Multicast)" as Network
+
+App -> Frontend : Log message(context_id, severity_level, payload)
+Frontend -> Backend : StartRecord(context_id, severity_level)
+
+== Recorder Filtering (In-Process, Application Side) ==
+
+alt severity_level disabled for context_id
+  Backend --> Frontend : Empty handle (inactive stream)
+  Frontend --> App : Short-circuit (no serialization, no buffer use)
+else severity_level enabled
+  Backend --> Frontend : Reserved pre-allocated slot handle
+  Frontend -> Backend : Format & serialize arguments into slot
+  Frontend -> Backend : StopRecord (flush slot)
+
+  == Sink Routing (Configured Active Backends) ==
+
+  opt Console or System sink enabled (kConsole / kSystem)
+    Backend -> ConsoleSys : Emit formatted text log\n(stdout / syslog(3) / slogger2)
+  end
+
+  opt Remote DLT sink enabled (kRemote)
+    Backend -> Backend : Serialize DLT verbose payload\nto shared-memory ring buffer
+    note right of Backend
+      Application never accesses
+      network sockets directly.
+    end note
+  end
+end
+
+== Daemon-Side Filtering & Network Output (Datarouter Process, Asynchronous) ==
+
+note over Datarouter, Backend
+  The following runs asynchronously on
+  Datarouter's periodic worker thread,
+  not inline with the application's log call.
+end note
+
+Datarouter ->> Backend : Async Notify(kAcquireRequest)\nvia control channel
+
+Backend ->> Datarouter : Buffer switch
+
+alt session over throughput quota
+  Datarouter -> Datarouter : Drop all records for this session\nuntil next interval (circuit breaker)
+else quota not exceeded
+  Datarouter -> Datarouter : Parse shared-memory records
+
+  Datarouter -> Datarouter : Per-(AppId, CtxId) severity threshold\nfilter (log-channels.json)
+
+  alt filtered out by (AppId, CtxId) threshold
+    Datarouter -> Datarouter : Drop record
+  else accepted
+    Datarouter -> Datarouter : Route to assigned channels\nby (AppId, CtxId)
+
+    Datarouter -> Datarouter : Per-channel severity threshold check
+
+    alt passes channel threshold
+      Datarouter -> Network : Transmit DLT packet over UDP multicast
+    else filtered out by channel threshold
+      Datarouter -> Datarouter : Drop record before socket copy
+    end
+  end
+end
+
+@enduml
