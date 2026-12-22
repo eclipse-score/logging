@@ -12,19 +12,15 @@
     "url": "https://eclipse-score.github.io/logging/pr-542/"
   },
   {
+    "version": "pr-561",
+    "url": "https://eclipse-score.github.io/logging/pr-561/"
+  },
+  {
     "version": "pr-83",
     "url": "https://eclipse-score.github.io/logging/pr-83/"
   },
   {
     "version": "pr-84",
     "url": "https://eclipse-score.github.io/logging/pr-84/"
-  },
-  {
-    "version": "pr-482",
-    "url": "https://eclipse-score.github.io/logging/pr-482/"
-  },
-  {
-    "version": "pr-561",
-    "url": "https://eclipse-score.github.io/logging/pr-561/"
   }
 ]
