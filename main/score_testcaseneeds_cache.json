@@ -10236,7 +10236,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__WillObtainSlotForSufficientLogLevel",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "67",
+    "line": "80",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10250,7 +10250,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__WillObtainEmptySlotForInsufficentLogLevel",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "78",
+    "line": "91",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10264,7 +10264,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__DisablesOrEnablesLogAccordingToLevel",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "89",
+    "line": "102",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10278,7 +10278,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__WillObtainEmptySlotsWhenNoSlotsReserved",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "100",
+    "line": "113",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10292,7 +10292,7 @@
   {
     "name": "FileRecorderFixture__TooManyArgumentsWillYieldTruncatedLog",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "149",
+    "line": "162",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10306,7 +10306,7 @@
   {
     "name": "FileRecorderFixture__TooLargeSinglePayloadWillYieldTruncatedLog",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "171",
+    "line": "184",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10320,7 +10320,7 @@
   {
     "name": "FileRecorderFixture__LogUint8",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "190",
+    "line": "203",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10334,7 +10334,7 @@
   {
     "name": "FileRecorderFixture__LogBool",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "199",
+    "line": "212",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10348,7 +10348,7 @@
   {
     "name": "FileRecorderFixture__LogInt8",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "207",
+    "line": "220",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10362,7 +10362,7 @@
   {
     "name": "FileRecorderFixture__LogUint16",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "217",
+    "line": "230",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10376,7 +10376,7 @@
   {
     "name": "FileRecorderFixture__LogInt16",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "226",
+    "line": "239",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10390,7 +10390,7 @@
   {
     "name": "FileRecorderFixture__LogUint32",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "235",
+    "line": "248",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10404,7 +10404,7 @@
   {
     "name": "FileRecorderFixture__LogInt32",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "244",
+    "line": "257",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10418,7 +10418,7 @@
   {
     "name": "FileRecorderFixture__LogUint64",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "253",
+    "line": "266",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10432,7 +10432,7 @@
   {
     "name": "FileRecorderFixture__LogInt64",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "262",
+    "line": "275",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10446,7 +10446,7 @@
   {
     "name": "FileRecorderFixture__LogFloat",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "271",
+    "line": "284",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10460,7 +10460,7 @@
   {
     "name": "FileRecorderFixture__LogDouble",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "280",
+    "line": "293",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10474,7 +10474,7 @@
   {
     "name": "FileRecorderFixture__LogStringView",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "289",
+    "line": "302",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10488,7 +10488,7 @@
   {
     "name": "FileRecorderFixture__LogHex8",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "298",
+    "line": "311",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10502,7 +10502,7 @@
   {
     "name": "FileRecorderFixture__LogHex16",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "307",
+    "line": "320",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10516,7 +10516,7 @@
   {
     "name": "FileRecorderFixture__LogHex32",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "316",
+    "line": "329",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10530,7 +10530,7 @@
   {
     "name": "FileRecorderFixture__LogHex64",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "325",
+    "line": "338",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10544,7 +10544,7 @@
   {
     "name": "FileRecorderFixture__LogBin8",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "334",
+    "line": "347",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10558,7 +10558,7 @@
   {
     "name": "FileRecorderFixture__LogBin16",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "343",
+    "line": "356",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10572,7 +10572,7 @@
   {
     "name": "FileRecorderFixture__LogBin32",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "352",
+    "line": "365",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10586,7 +10586,7 @@
   {
     "name": "FileRecorderFixture__LogBin64",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "361",
+    "line": "374",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10600,7 +10600,7 @@
   {
     "name": "FileRecorderFixture__LogRawBuffer",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "370",
+    "line": "383",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10614,7 +10614,7 @@
   {
     "name": "FileRecorderFixture__LogSlog2Message",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "378",
+    "line": "391",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10628,7 +10628,7 @@
   {
     "name": "FileRecorderTests__FileRecorderShouldClearSlotOnStart",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": "386",
+    "line": "399",
     "result": "passed",
     "repo_name": "score_logging",
     "hash": "",
@@ -10637,6 +10637,34 @@
     "DerivationTechnique": "requirements-analysis",
     "result_text": "",
     "PartiallyVerifies": null,
+    "FullyVerifies": null
+  },
+  {
+    "name": "FileRecorderLogEntryTimestampFixture__LogStreamShallAttachNonZeroTimestamps",
+    "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
+    "line": "456",
+    "result": "passed",
+    "repo_name": "score_logging",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__log__timestamp_local",
+    "FullyVerifies": null
+  },
+  {
+    "name": "FileRecorderLogEntryTimestampFixture__LogStreamTimestampShallReflectCreationTime",
+    "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
+    "line": "476",
+    "result": "passed",
+    "repo_name": "score_logging",
+    "hash": "",
+    "url": "",
+    "TestType": "requirements-based",
+    "DerivationTechnique": "requirements-analysis",
+    "result_text": "",
+    "PartiallyVerifies": "comp_req__log__timestamp_local",
     "FullyVerifies": null
   },
   {

@@ -2,7 +2,7 @@
 L.O.B.S.T.E.R. Traceability Report
 ##################################
 
-| Generated: 2026-12-21 15:55 UTC
+| Generated: 2026-12-22 09:03 UTC
 | LOBSTER Version: 1.0.6
 
 .. rubric:: Tracing Policy
@@ -52,9 +52,9 @@ L.O.B.S.T.E.R. Traceability Report
      - 14
      - 14
    * - :doc:`Unit Test <unit_test>`
-     - 13.3%
+     - 13.2%
      - 31
-     - 233
+     - 235
    * - :doc:`Test Case Coverage <test_case_coverage>`
      - 100.0%
      - 14
@@ -248,6 +248,8 @@ L.O.B.S.T.E.R. Traceability Report
 * [MISSING — no upward trace] :ref:`FileRecorderFixture:LogRawBuffer <lobster-item-37c9490102893ba1d09ca606fd9a38a9d67d5d7e>`
 * [MISSING — no upward trace] :ref:`FileRecorderFixture:LogSlog2Message <lobster-item-52a1cb3ddf5f8f6f00897440ebfcb9ce88998b0c>`
 * [MISSING — no upward trace] :ref:`FileRecorderTests:FileRecorderShouldClearSlotOnStart <lobster-item-d76c12515cafc4bbdbde4bf5615e17dbc61c9663>`
+* [MISSING — no upward trace] :ref:`FileRecorderLogEntryTimestampFixture:LogStreamShallAttachNonZeroTimestamps <lobster-item-b6f17029d56bdae562c846f934ddccb55b3557ea>`
+* [MISSING — no upward trace] :ref:`FileRecorderLogEntryTimestampFixture:LogStreamTimestampShallReflectCreationTime <lobster-item-fb4ef2d6f336715e0a2e6aac4aea4c9bd8659a83>`
 * [MISSING — no upward trace] :ref:`SignalHandlingTest:PThreadBlockSigTerm\_SigEmptySetFails\_ReturnsError <lobster-item-7703ca8781b9e81bcd254b3ecd61fd9730ec1ea2>`
 * [MISSING — no upward trace] :ref:`SignalHandlingTest:PThreadBlockSigTerm\_SigAddSetFails\_ReturnsError <lobster-item-0c4f808456b78779f8ad9450c0d039fa3a37e7f7>`
 * [MISSING — no upward trace] :ref:`SignalHandlingTest:PThreadBlockSigTerm\_PthreadSigMaskFails\_ReturnsError <lobster-item-cebec850227f2776ae9aee35f66521cc1ae595e0>`

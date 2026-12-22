@@ -3134,7 +3134,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__WillObtainEmptySlotForInsufficentLogLevel",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": 78,
+    "line": 91,
     "need": "comp_req__log__inactive_logstream",
     "verify_type": "partially",
     "result": "passed",
@@ -3146,7 +3146,7 @@
   {
     "name": "FileRecorderFixtureWithLogLevelCheck__DisablesOrEnablesLogAccordingToLevel",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": 89,
+    "line": 102,
     "need": "comp_req__log__inactive_logstream",
     "verify_type": "partially",
     "result": "passed",
@@ -3158,7 +3158,7 @@
   {
     "name": "FileRecorderFixture__TooManyArgumentsWillYieldTruncatedLog",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": 149,
+    "line": 162,
     "need": "comp_req__log__local_allocation_strategy",
     "verify_type": "partially",
     "result": "passed",
@@ -3170,8 +3170,32 @@
   {
     "name": "FileRecorderFixture__TooLargeSinglePayloadWillYieldTruncatedLog",
     "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
-    "line": 171,
+    "line": 184,
     "need": "comp_req__log__local_allocation_strategy",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_logging",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "FileRecorderLogEntryTimestampFixture__LogStreamShallAttachNonZeroTimestamps",
+    "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
+    "line": 456,
+    "need": "comp_req__log__timestamp_local",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "score_logging",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "FileRecorderLogEntryTimestampFixture__LogStreamTimestampShallReflectCreationTime",
+    "file": "score/mw/log/detail/file_recorder/file_recorder_test.cpp",
+    "line": 476,
+    "need": "comp_req__log__timestamp_local",
     "verify_type": "partially",
     "result": "passed",
     "result_text": "",
