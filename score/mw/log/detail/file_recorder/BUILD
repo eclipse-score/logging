@@ -107,10 +107,12 @@ cc_test(
         ":file_recorder_factory",
         "//score/mw/log/test/console_logging_environment",
         "@googletest//:gtest_main",
+        "@score_baselibs//score/mw/log:frontend",
         "@score_baselibs//score/mw/log/detail:backend_mock",
         "@score_baselibs//score/mw/log/detail/text_recorder:file_output_backend",
         "@score_baselibs//score/mw/log/detail/text_recorder:file_output_backend_mocks",
         "@score_baselibs//score/os/mocklib:fcntl_mock",
+        "@score_baselibs//score/os/utils:high_resolution_steady_clock",
     ],
 )
 

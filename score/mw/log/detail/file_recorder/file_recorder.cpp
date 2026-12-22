@@ -16,6 +16,10 @@
 
 #include "score/os/fcntl_impl.h"
 #include "score/os/stat.h"
+#include "score/os/utils/high_resolution_steady_clock.h"
+
+#include <chrono>
+#include <cstdint>
 
 namespace score
 {
@@ -28,6 +32,13 @@ namespace detail
 
 namespace
 {
+
+template <typename ClockType>
+std::uint64_t NowInNanoseconds() noexcept
+{
+    return static_cast<std::uint64_t>(
+        std::chrono::duration_cast<std::chrono::nanoseconds>(ClockType::now().time_since_epoch()).count());
+}
 
 template <typename T>
 // LogData is not static storage. function is used to log different types
@@ -72,6 +83,8 @@ score::cpp::optional<SlotHandle> FileRecorder::StartRecord(const std::string_vie
         log_entry.ctx_id = detail::LoggingIdentifier{context_id};
         log_entry.num_of_args = 0U;
         log_entry.log_level = log_level;
+        log_entry.timestamp_steady_nsec = NowInNanoseconds<score::os::HighResolutionSteadyClock>();
+        log_entry.timestamp_system_nsec = NowInNanoseconds<std::chrono::system_clock>();
         log_record.GetVerbosePayload().Reset();
     }
     return slot_handle;
