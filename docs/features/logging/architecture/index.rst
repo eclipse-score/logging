@@ -53,7 +53,7 @@ This allows `baselibs <https://eclipse-score.github.io/baselibs/main/>`_ and `mw
 to log to the same backends as applications, and providing a common logging API for all
 components. The library is linked into applications and shipped as part of their binary.
 
-``score_logging/score/mw/log`` provides concrete file, remote/DLT, and slog
+``score_logging/score/mw/log`` provides concrete file, remote/DLT, syslog, and slog
 recorders, plus the ``score_log_bridge`` that implements score_log
 `Log` trait and forwards records over FFI into those same
 recorders, so a Rust application ends up writing through the identical
@@ -99,7 +99,7 @@ Architecture Decomposition
 The feature is decomposed into a QM component which delivers the functionality and ASIL components
 providing the interface (divided into frontend and backend) which are included into the context of the using application.
 The frontend interface which is included by the users is deployed in the baselibs module.
-This is to avoid cycylic dependencies, as the other baselibs components want to use logging functions
+This is to avoid cyclic dependencies, as the other baselibs components want to use logging functions
 but also the logging components want to use baselibs functions.
 
 Static Architecture
@@ -111,8 +111,8 @@ Static Architecture
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :includes: logic_arc_int__log_cpp__logging
-   :fulfils: feat_req__logging__log_sources_user_app, feat_req__logging__asil_support
+   :includes: logic_arc_int__log_cpp__logging, logic_arc_int__log_rust__logging_rust, logic_arc_int__logging__shared_memory, logic_arc_int__logging__datarouter_msg_client
+   :fulfils: feat_req__logging__log_sources_user_app, feat_req__logging__asil_support, feat_req__logging__compat_dlt, feat_req__logging__resource_runtime, feat_req__logging__resource_performance
    :belongs_to: feat__log_and_trace
 
    .. needarch::
@@ -124,7 +124,67 @@ Static Architecture
 Dynamic Architecture
 --------------------
 
-Simple routing of commands and replies, so dynamic view is not needed.
+The feature-level dynamic views capture how ``comp__log``, ``comp__mw_log_backend``,
+and ``comp__datarouter`` collaborate across process and safety boundaries for backend
+activation, severity filtering and sink routing, and fault isolation.
+
+.. feat_arc_dyn:: On-Demand Backend Activation
+   :id: feat_arc_dyn__logging__backend_activation
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :belongs_to: feat__log_and_trace
+   :fulfils: feat_req__logging__config_on_demand
+
+   Two-step on-demand sink selection: linked backends register their factories in the
+   static backend table before ``main()``, and on first log use ``comp__log`` loads the
+   logging configuration (Global config + Local/env config, merge; kConsole if no config
+   found; Defaults if config is unparsable) to instantiate only the configured ``LogMode``
+   backends (composing multiple sinks if requested, or falling back to console if a
+   requested backend is not linked).
+
+   .. uml:: _assets/feat_backend_activation_sequence.puml
+
+.. feat_arc_dyn:: Log Severity Filtering and Multi-Sink Routing
+   :id: feat_arc_dyn__logging__filtering_and_routing
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :belongs_to: feat__log_and_trace
+   :fulfils: feat_req__logging__severity_levels, feat_req__logging__filtering_log_levels, feat_req__logging__log_sinks_console, feat_req__logging__log_sinks_network, feat_req__logging__compat_dlt, feat_req__logging__resource_performance
+
+   End-to-end log call across feature components: an application emits a log entry with
+   a severity level through ``comp__log``; ``comp__mw_log_backend`` performs recorder-side early
+   filtering (returning immediately with no serialization when the level is disabled) and
+   routes active records to enabled sinks — console (``stdout``) / native system logger
+   (``syslog(3)`` or ``slogger2``) and/or the remote DLT shared-memory ring buffer. For
+   remote DLT, ``comp__datarouter`` first enforces a per-application throughput quota
+   (session-level circuit breaker), then filters by per-(AppId, CtxId) severity threshold,
+   routes accepted records to assigned channels, and applies a per-channel severity
+   threshold before transmitting DLT packets over UDP multicast.
+
+   .. uml:: _assets/feat_log_filtering_and_routing_sequence.puml
+
+.. feat_arc_dyn:: Error Isolation and ASIL-B / QM Fault Containment
+   :id: feat_arc_dyn__logging__error_isolation
+   :security: YES
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+   :belongs_to: feat__log_and_trace
+   :fulfils: feat_req__logging__error_handling_isolation, feat_req__logging__asil_support, feat_req__logging__resource_runtime
+
+   Feature-level fault containment ensuring logging errors never disrupt user
+   applications: invalid configuration or unavailable backends degrade gracefully without
+   exceptions or signal handlers; runtime slot or buffer exhaustion drops log records
+   non-blockingly from pre-allocated bounded memory; and the QM ``comp__datarouter``
+   process accesses per-application shared memory read-only with non-blocking acquire
+   notifications and watchdog teardown so daemon or peer-client faults cannot interfere
+   with ASIL-B applications.
+
+   .. uml:: _assets/feat_error_isolation_sequence.puml
 
 Logical Interfaces
 ------------------
@@ -137,3 +197,6 @@ Used Components
 ---------------
 
 The components used by the feature are defined in the `components` section of the module documentation.
+
+.. needextend:: c.this_doc() and (type == "feat_arc_sta" or type == "feat_arc_dyn")
+   :+tags: logging
