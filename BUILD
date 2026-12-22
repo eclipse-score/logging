@@ -12,6 +12,7 @@
 # *******************************************************************************
 load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 load("@score_docs_as_code//:docs.bzl", "docs")
+load("@score_sbom//:defs.bzl", "sbom")
 load("@score_tooling//:defs.bzl", "copyright_checker", "setup_starpls")
 load("@score_tooling//third_party/format:macros.bzl", "use_format_targets")
 
@@ -112,4 +113,20 @@ docs(
     ],
     primary_need_id = "mod__logging",
     source_dir = "docs",
+)
+
+# Product SBOM (SPDX 2.3 and CycloneDX 1.6) of the delivered logging artifacts.
+sbom(
+    name = "sbom_product",
+    component_name = "score_logging",
+    module_lockfiles = [
+        ":MODULE.bazel.lock",
+    ],
+    targets = [
+        "//score/datarouter",
+        "//score/mw/log/backend:file",
+        "//score/mw/log/backend:remote",
+        "//score/mw/log/rust/score_log_bridge",
+    ],
+    visibility = ["//visibility:public"],
 )
