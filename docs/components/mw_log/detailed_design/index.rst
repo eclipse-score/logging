@@ -56,20 +56,21 @@ The diagrams show how the design addresses the requirements and concerns.
        abstractions
      - ``mw_log_recorders.puml`` in `Static Diagrams for Unit Interactions`_
    * - Backends are independent of the log record format
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - Local allocation of the log slots
        (:need:`comp_req__log__local_allocation_strategy`)
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - A logging call does not block (:need:`comp_req__log__avoid_locks`)
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - Unit tests without real OS resources
-     - :need:`comp_arc_sta__log__file_backend` and
-       :need:`comp_arc_sta__log__dr_backend_classes`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend` and
+       ``datarouter_class_diagram.puml`` in :doc:`datarouter_backend/index`
    * - Lock-free logging and freedom from interference with the Datarouter
-     - :need:`comp_arc_sta__log__dr_backend_ipc` and
-       :need:`comp_arc_dyn__log__datarouter_log_call`
+     - ``inter_process_communication.puml`` and
+       ``verbose_logging_sequence.puml`` in :doc:`datarouter_backend/index`
    * - No leaked shared memory file
-     - :need:`comp_arc_dyn__log__datarouter_connect`
+     - ``datarouter_message_client_impl_connecttodatarouter.puml`` in
+       :doc:`datarouter_backend/index`
    * - The frontend does not depend on the backends
      - ``backend_registration_sequence_diagram.puml`` in ``score_baselibs``
        (``score/mw/log/design``)
@@ -93,27 +94,28 @@ The diagrams show the constraints per building block.
    * - All units
      - Local allocators instead of the global heap, which is limited to the
        initialization phase (:need:`comp_req__log__local_allocation_strategy`)
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - Slot handling
      - Bounded loops
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - File output backend
      - Not for production use, it uses a mutex in ``SlotDrainer``
-     - :need:`comp_arc_sta__log__file_backend`
+     - ``mw_log_file_backend.puml`` in :doc:`file_output_backend`
    * - Syslog backend, slog backend
      - Syslog on Linux only, slog on QNX only
      - ``mw_log_recorders.puml`` in `Static Diagrams for Unit Interactions`_
    * - Datarouter backend
      - Size limit of a shared memory entry, larger entries are dropped and
        counted
-     - :need:`comp_arc_dyn__log__shm_alloc_and_write`
+     - ``shared_memory_writer_allocandwrite.puml`` in
+       :doc:`datarouter_backend/index`
    * - Datarouter backend
      - Size limit of messages and notifications, input from the Datarouter is
        untrusted
-     - :need:`comp_arc_sta__log__dr_backend_ipc`
+     - ``inter_process_communication.puml`` in :doc:`datarouter_backend/index`
    * - Datarouter backend
      - Dynamic identifier mode for testing only
-     - :need:`comp_arc_sta__log__writer_factory`
+     - ``write_factory_design.puml`` in :doc:`datarouter_backend/index`
 
 External Dependencies
 ---------------------
@@ -178,7 +180,7 @@ the diagrams. The interface documentation is part of the headers.
        The interface is realized by ``mw::log::Recorder`` (``score/mw/log/recorder.h`` in ``score_baselibs``).
        The UID is defined in the feature architecture of the ``score`` repository.
    * - :need:`logic_arc_int__logging__shared_memory`
-     - :need:`comp_arc_sta__log__dr_backend_classes`
+     - ``datarouter_class_diagram.puml`` in :doc:`datarouter_backend/index`
 
 .. toctree::
    :maxdepth: 1
