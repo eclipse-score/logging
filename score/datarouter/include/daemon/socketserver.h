@@ -69,9 +69,9 @@ class SocketServer
         bool is_dlt_enabled{false};
     };
 
-    // A std::nullopt log_channels_path / nv_config_path keeps the built-in
-    // default path, so the default behaviour is preserved unless --config /
-    // --nv-config were provided.
+    // A std::nullopt log_channels_path keeps the default path. A std::nullopt
+    // nv_config_path falls back to MW_LOG_NV_CONFIG_FILE or the default path
+    // (see ResolveNvConfigPath()).
     static void Run(const std::atomic_bool& exit_requested,
                     const bool no_adaptive_runtime,
                     const std::optional<std::string>& log_channels_path = std::nullopt,
@@ -113,9 +113,15 @@ class SocketServer
         const score::mw::log::detail::ConnectMessageFromClient& conn,
         score::cpp::pmr::unique_ptr<score::platform::internal::daemon::ISessionHandle> handle);
 
-    static score::mw::log::NvConfig LoadNvConfig(
-        score::mw::log::Logger& stats_logger,
-        const std::string& config_path = "/bmw/platform/opt/datarouter/etc/class-id.json");
+    /// @brief Loads the non-verbose configuration from the path returned by ResolveNvConfigPath().
+    static score::mw::log::NvConfig LoadNvConfig(score::mw::log::Logger& stats_logger);
+
+    static score::mw::log::NvConfig LoadNvConfig(score::mw::log::Logger& stats_logger, const std::string& config_path);
+
+    /// @brief Returns the file named by the MW_LOG_NV_CONFIG_FILE environment variable if that file exists,
+    /// otherwise /opt/datarouter/etc/class-id.json.
+    /// @details A set variable that is empty or names a missing file is reported on stderr.
+    [[nodiscard]] static std::string ResolveNvConfigPath();
 
     static void RunEventLoop(const std::atomic_bool& exit_requested,
                              DataRouter& router,

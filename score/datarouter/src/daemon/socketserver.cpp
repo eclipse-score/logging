@@ -26,6 +26,7 @@
 
 #include "score/os/fcntl.h"
 #include "score/os/pthread.h"
+#include "score/os/stdlib.h"
 #include "score/os/unistd.h"
 #include "score/mw/log/configuration/nvconfig.h"
 #include "score/mw/log/configuration/nvconfigfactory.h"
@@ -52,6 +53,8 @@ using score::platform::unix_domain::UnixDomainSockAddr;
 namespace
 {
 constexpr auto* kLogChannelsPath = "./etc/log-channels.json";
+constexpr auto* kNvConfigFileEnvironmentVariable = "MW_LOG_NV_CONFIG_FILE";
+constexpr auto* kDefaultNvConfigPath = "/opt/datarouter/etc/class-id.json";
 
 constexpr std::uint32_t kStatisticsLogPeriodUs{10000000U};
 constexpr std::uint32_t kDltFlushPeriodUs{100000U};
@@ -254,6 +257,29 @@ std::unique_ptr<score::platform::internal::UnixDomainServer> SocketServer::Creat
     return std::make_unique<UnixDomainServer>(addr, factory);
 }
 
+std::string SocketServer::ResolveNvConfigPath()
+{
+    const char* const environment_value{score::os::Stdlib::instance().getenv(kNvConfigFileEnvironmentVariable)};
+    if (environment_value != nullptr)
+    {
+        const std::string configured_path{environment_value};
+        if ((!configured_path.empty()) && score::os::Unistd::instance()
+                                              .access(configured_path.c_str(), score::os::Unistd::AccessMode::kExists)
+                                              .has_value())
+        {
+            return configured_path;
+        }
+        std::cerr << "NvConfig warning: " << kNvConfigFileEnvironmentVariable
+                  << " does not name an existing file, using " << kDefaultNvConfigPath << '\n';
+    }
+    return std::string{kDefaultNvConfigPath};
+}
+
+score::mw::log::NvConfig SocketServer::LoadNvConfig(score::mw::log::Logger& stats_logger)
+{
+    return LoadNvConfig(stats_logger, ResolveNvConfigPath());
+}
+
 score::mw::log::NvConfig SocketServer::LoadNvConfig(score::mw::log::Logger& stats_logger, const std::string& config_path)
 {
     if constexpr (score::platform::datarouter::kNonVerboseDltEnabled)
@@ -381,7 +407,7 @@ void SocketServer::DoWork(const std::atomic_bool& exit_requested,
     auto unix_domain_server = CreateUnixDomainServer(*dlt_server);
 
     // Load NvConfig. Use the caller-provided path only when --nv-config was
-    // given; otherwise fall back to LoadNvConfig's built-in default path.
+    // given; otherwise fall back to MW_LOG_NV_CONFIG_FILE or the default path.
     const score::mw::log::NvConfig nv_config =
         nv_config_path.has_value() ? LoadNvConfig(stats_logger, nv_config_path.value()) : LoadNvConfig(stats_logger);
 
