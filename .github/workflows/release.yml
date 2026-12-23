@@ -42,6 +42,8 @@ jobs:
     secrets: inherit
   sbom:
     uses: ./.github/workflows/sbom.yml
+    with:
+      upload: true
     permissions:
       contents: read
   create-release:

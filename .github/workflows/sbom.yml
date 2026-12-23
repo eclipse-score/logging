@@ -20,6 +20,11 @@ on:
   merge_group:
     types: [checks_requested]
   workflow_call:
+    inputs:
+      upload:
+        description: Upload the SBOM as workflow artifact
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,7 +44,6 @@ jobs:
           repository-cache: true
           cache-save: ${{ github.event_name == 'push' }}
 
-      # Product SBOM (SPDX 2.3 and CycloneDX 1.6), see //:sbom_product.
       - name: Generate SBOM
         run: |
           set -euo pipefail
@@ -48,6 +52,7 @@ jobs:
           cp bazel-bin/sbom_product.spdx.json bazel-bin/sbom_product.cdx.json sbom/
 
       - name: Upload SBOM
+        if: ${{ inputs.upload }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.repository.name }}_sbom

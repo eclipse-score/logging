@@ -287,25 +287,4 @@ bazel_dep(name = "score_communication", version = "0.6.0")
 bazel_dep(name = "score_sbom", version = "0.1.2", dev_dependency = True)
 
 sbom_ext = use_extension("@score_sbom//:extensions.bzl", "sbom_metadata", dev_dependency = True)
-
-# C++ module dependencies of the product targets. Versions are read from their MODULE.bazel.
-sbom_ext.track_module(name = "score_baselibs")
-sbom_ext.track_module(name = "score_communication")
-
-# Their licenses are not part of the bundled metadata cache of score_sbom.
-sbom_ext.license(
-    name = "score_baselibs",
-    license = "Apache-2.0",
-    supplier = "Eclipse Foundation",
-)
-sbom_ext.license(
-    name = "score_communication",
-    license = "Apache-2.0",
-    supplier = "Eclipse Foundation",
-)
-sbom_ext.license(
-    name = "rapidjson",
-    license = "MIT",
-    supplier = "Tencent",
-)
 use_repo(sbom_ext, "sbom_metadata")

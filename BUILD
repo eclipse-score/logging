@@ -115,7 +115,6 @@ docs(
     source_dir = "docs",
 )
 
-# Product SBOM (SPDX 2.3 and CycloneDX 1.6) of the delivered logging artifacts.
 sbom(
     name = "sbom_product",
     component_name = "score_logging",
