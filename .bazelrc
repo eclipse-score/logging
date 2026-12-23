@@ -132,3 +132,15 @@ build:banned-functions --host_copt=-Wno-unused-command-line-argument
 # Unified LLVM source-based coverage (C++ + Rust), see quality/coverage/ and
 # @score_coverage. Use: bazel coverage --config=llvm_cov //score/... --build_tests_only
 import %workspace%/quality/coverage/coverage.bazelrc
+
+# Valgrind Memcheck: bazel test --config=memcheck //score/...
+# Needs valgrind on the host (Ubuntu 24.04: apt install valgrind, version 3.22.0).
+build:memcheck --config=x86_64-linux
+build:memcheck --copt=-g1
+build:memcheck --strip=never
+build:memcheck --build_tag_filters=-rust,-integration
+test:memcheck --build_tests_only
+test:memcheck --test_lang_filters=cc
+test:memcheck --test_tag_filters=-manual,-rust,-integration,-no-memcheck
+test:memcheck --test_timeout=900,3600,10800,36000
+test:memcheck --run_under=//quality/valgrind:memcheck

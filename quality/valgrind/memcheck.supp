@@ -1,0 +1,34 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# Suppressions for Valgrind Memcheck (bazel test --config=memcheck).
+# Add one block per accepted finding, with a comment that says why it is not a
+# defect. Generate a block with --gen-suppressions=all and keep it narrow.
+
+# gmock reports "Uninteresting mock function call" and prints the returned
+# object as raw bytes (testing::internal::PrintBytesInObjectTo). Padding and
+# inactive union members of types such as score::cpp::optional and
+# score::cpp::expected are never written, so snprintf reads uninitialised
+# bytes. This is test output only; the code under test is not involved.
+{
+   gmock_prints_raw_bytes_cond
+   Memcheck:Cond
+   ...
+   fun:_ZN7testing8internal20PrintBytesInObjectTo*
+}
+{
+   gmock_prints_raw_bytes_value8
+   Memcheck:Value8
+   ...
+   fun:_ZN7testing8internal20PrintBytesInObjectTo*
+}

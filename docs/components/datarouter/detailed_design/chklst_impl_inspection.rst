@@ -166,7 +166,6 @@ The parts of :doc:`logging_architecture` about ``mw::log`` are context and were 
        - Integrate and verify the required CodeQL analysis see: `#336 <https://github.com/eclipse-score/logging/issues/336>`_.
        - 9 of 159 suppressions have no justification and 94 use AUTOSAR C++14
          ids instead of MISRA C++:2023 (list in #318).
-       - Memcheck is not part of CI.
      -
        - Coverage: `#318 <https://github.com/eclipse-score/logging/issues/318>`_.
        - CodeQL `#336 <https://github.com/eclipse-score/logging/issues/336>`_.

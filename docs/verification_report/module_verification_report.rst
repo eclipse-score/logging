@@ -55,3 +55,14 @@ Architecture Coverage
    :maxdepth: 1
 
    stats
+
+Dynamic Analysis with Valgrind Memcheck
+---------------------------------------
+
+The C++ unit tests under ``//score/...`` run daily under Valgrind 3.22.0
+Memcheck (``bazel test --config=memcheck //score/...``, workflow
+``.github/workflows/memcheck.yml``). Invalid reads and writes, use of
+uninitialised values, invalid frees and definitely lost leaks fail the run.
+Accepted findings are listed with their justification in
+``quality/valgrind/memcheck.supp``. Memcheck complements the sanitizers and
+does not replace the sanitizer evidence required by #425.
