@@ -19,7 +19,7 @@ on:
     types: [checks_requested]
 jobs:
   qnx-build:
-    uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@main
+    uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@a3239dcbecdb4c6f81bea7de852785e558d288a9 # main (2026-12)
     permissions:
       contents: read
       pull-requests: read
