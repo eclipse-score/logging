@@ -12,7 +12,7 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:defs.bzl", "cc_binary")
-load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_filegroup", "pkg_files")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_filegroup", "pkg_files", "strip_prefix")
 load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
 
 # ---------------------------------------------------------------------------
@@ -92,7 +92,8 @@ pkg_files(
 pkg_files(
     name = "filtertest_classid_pkg",
     srcs = ["etc/class-id.json"],
-    prefix = "bmw/platform/opt/datarouter/etc",
+    prefix = "opt/datarouter",
+    strip_prefix = strip_prefix.from_pkg(),
     visibility = ["//score/test/component:__subpackages__"],
 )
 
