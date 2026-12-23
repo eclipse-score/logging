@@ -12,6 +12,7 @@
 # *******************************************************************************
 
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 
 config_setting(
@@ -66,6 +67,17 @@ cc_library(
         "@platforms//os:qnx": ["//score/mw/log/backend:slog"],  # TODO: Remove after score/issues/2848 is resolved
         "//conditions:default": [],
     }),
+)
+
+cc_test(
+    name = "adapter_test",
+    srcs = ["src/adapter_test.cpp"],
+    tags = ["unit"],
+    deps = [
+        ":adapter",
+        "@googletest//:gtest_main",
+        "@score_baselibs//score/mw/log:recorder_mock",
+    ],
 )
 
 rust_library(
