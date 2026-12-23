@@ -58,8 +58,17 @@ a file or onto the console.
 `IMessageBuilder`. They are responsible for serving data in correct order of
 flushing and store some of common parts of the header.
 
+:::{comp_arc_sta} File Output Backend Classes
+:id: comp_arc_sta__log__file_backend
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+
 ```{uml} _assets/mw_log_file_backend.puml
 ```
+:::
 
 `SlotDrainer` is responsible for storing and disposal of already serialized
 data. First data gets inserted into circular buffer. After that step program
