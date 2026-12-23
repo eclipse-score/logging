@@ -73,10 +73,10 @@ jobs:
           bazelisk-cache: true
           cache-save: ${{ github.event_name == 'merge_group' }}
 
-      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@30ed908edcf367bc38ebff5b386a244f9b6417a7 # 2025-06-04
+      - uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # unblock-user-namespace-for-linux-sandbox/v0.0.0
 
       - name: Setup QNX SDP usage
-        uses: eclipse-score/cicd-actions/setup-qnx-sdp@a2b3c36fc7d1b9d03880d19935c7ac9cfffe58c6 # 2026-05-19
+        uses: eclipse-score/cicd-actions/setup-qnx-sdp@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-qnx-sdp/v0.0.0
         with:
           qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
           qnx-user: ${{ secrets.SCORE_QNX_USER }}
