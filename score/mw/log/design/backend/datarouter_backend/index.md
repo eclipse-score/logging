@@ -72,8 +72,18 @@ separate channel in the opposite direction is needed. On the highest level of
 abstraction we see the ASIL-B qualified client process on the one side and the
 datarouter process on the other
 
+:::{comp_arc_sta} Datarouter Backend Inter-Process Communication
+:id: comp_arc_sta__log__dr_backend_ipc
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__send_to_datarouter, comp_req__log__shm_file_permissions
+
 ```{uml} ../_assets/inter_process_communication.puml
 ```
+:::
 
 The logs are written by the client into shared memory and read-out by
 datarouter. Freedom of interference is ensured since the datarouter process has
@@ -84,8 +94,18 @@ safety-qualified [message passing library](https://github.com/eclipse-score/comm
 
 ## Class diagram
 
+:::{comp_arc_sta} Datarouter Backend Classes
+:id: comp_arc_sta__log__dr_backend_classes
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__send_to_datarouter, comp_req__log__local_allocation_strategy, comp_req__log__avoid_locks
+
 ```{uml} ../_assets/datarouter_class_diagram.puml
 ```
+:::
 
 The class diagram above shows the relevant classes client-side and in
 Datarouter. Client-side the `DataRouterBackend` contains a circular allocator
@@ -107,13 +127,24 @@ access to the ring buffer between Datarouter and the client.
 The `DataRouterRecorder` owns the `Backend` (here the `DataRouterBackend`), the
 `Configuration` and a `StatisticsReporter`:
 
+:::{comp_arc_sta} DataRouterRecorder Composition
+:id: comp_arc_sta__log__dr_recorder
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__log_loss_detect
+
 ```{uml} ../_assets/mw_log_datarouter_recorder.puml
 ```
+:::
 
 ## Verbose logging sequence
 
 The sequence below shows a verbose log call from the creation of the `LogStream`
-to the flush of the slot into the shared memory.
+to the flush of the slot into the shared memory. It is the component view
+{need}`comp_arc_dyn__log__datarouter_log_call`.
 
 ```{uml} ../_assets/verbose_logging_sequence.puml
 ```
@@ -122,13 +153,32 @@ The units of all sequence diagrams of the backend and their bindings are shown
 below. The interface names of this diagram follow the convention of the
 `architectural_design` validation (caller and callee) and are not code interfaces.
 
+:::{comp_arc_sta} Datarouter Backend Unit Bindings
+:id: comp_arc_sta__log__dr_backend_units
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+
 ```{uml} ../_assets/verbose_logging_static.puml
 ```
+:::
 
 ## Activity diagrams
 
+:::{comp_arc_dyn} DataRouterBackend Construction
+:id: comp_arc_dyn__log__dr_backend_create
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__send_to_datarouter
+
 ```{uml} ../_assets/datarouter_backend_datarouterbackend.puml
 ```
+:::
 
 ## Lock-free Shared Memory Design
 
@@ -149,8 +199,18 @@ variables.
 The `WriterFactory` creates the shared memory file, maps it and constructs the
 `SharedData` and the `SharedMemoryWriter`:
 
+:::{comp_arc_sta} Shared Memory Writer Factory
+:id: comp_arc_sta__log__writer_factory
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__shm_file_permissions
+
 ```{uml} ../_assets/write_factory_design.puml
 ```
+:::
 
 The `SharedMemoryWriter` has two main responsibilities. First is to register
 data types using `TryRegisterType()` and secondly to push instances of those
@@ -171,8 +231,18 @@ This area then contains two sub-segments:
 
 The flow of `AllocAndWrite()` including the drop counters is shown below:
 
+:::{comp_arc_dyn} Shared Memory AllocAndWrite
+:id: comp_arc_dyn__log__shm_alloc_and_write
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__avoid_locks, comp_req__log__memory_bound_checking, comp_req__log__log_loss_detect
+
 ```{uml} ../_assets/shared_memory_writer_allocandwrite.puml
 ```
+:::
 
 ## Lazy logging client
 
@@ -229,7 +299,8 @@ After Datarouter creates its server the logging clients are unblocked and
 establish the connection by sending the connect message.
 
 The client connects in a separate thread, because waiting for the connection is a
-blocking operation:
+blocking operation. This is the component view
+{need}`comp_arc_dyn__log__datarouter_connect`:
 
 ```{uml} ../_assets/datarouter_message_client_impl_connecttodatarouter.puml
 ```
@@ -265,14 +336,32 @@ readable without synchronization. Only after reading the remaining data from the
 ring buffer, should Datarouter unmap the shared memory page. Then the OS should
 free up the used resources.
 
+:::{comp_arc_sta} Shared Memory Reader
+:id: comp_arc_sta__log__shm_reader
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+
 ```{uml} ../_assets/mw_log_shared_memory_reader.puml
 ```
+:::
 
 The flow of `NotifyAcquisitionSetReader()` and `Read()`, including the detached
 mode, is shown below:
 
+:::{comp_arc_dyn} Shared Memory Reader Read
+:id: comp_arc_dyn__log__shm_reader_read
+:security: YES
+:safety: ASIL_B
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+
 ```{uml} ../_assets/shared_memory_reader_read.puml
 ```
+:::
 
 ## Limited impact of incoming messages in the logging client
 

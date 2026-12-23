@@ -50,29 +50,27 @@ The diagrams show how the design addresses the requirements and concerns.
      - Diagram
    * - Freedom from interference: the Datarouter is a separate process and only
        reads the shared memory of the clients
-     - ``detail-ipc.puml`` and ``context-highlevel.puml`` in
-       :doc:`logging_architecture`
+     - :need:`comp_arc_sta__data_router__ipc_paths` and
+       :need:`comp_arc_sta__data_router__process_structure`
    * - A client that does not answer must not stall the other clients
      - ``client_session_interaction_sequence.puml`` in
        `Dynamic Diagrams for Unit Interactions`_
    * - Stale sessions are cleaned up without losing readable data
-     - ``activity_watchdog_session_lifecycle.puml`` in
-       :doc:`logging_architecture`
+     - :need:`comp_arc_dyn__data_router__session_watchdog`
    * - A client that crashes while its session is created
-     - ``sequence_early_disconnect_race.puml`` in :doc:`logging_architecture`
+     - :need:`comp_arc_dyn__data_router__early_disconnect`
    * - Reduce the traffic early, own level per channel
-     - ``dlt_message_filtering_backend.puml`` in :doc:`logging_architecture`
+     - :need:`comp_arc_dyn__data_router__message_filtering`
    * - Bandwidth quota per source
        (:need:`comp_req__data_router__dlt_quota_bw_reduction`)
      - No diagram shows the quota, see IMPL_01_03 in
        :doc:`chklst_impl_inspection`
    * - One code base for different deployments, stubs keep the interfaces
-     - ``file_transfer_feature_class_diagram.puml`` in
-       :doc:`logging_architecture` and ``package-datarouter.puml`` in
-       `Static Diagrams for Unit Interactions`_
+     - :need:`comp_arc_sta__data_router__file_transfer` and
+       :need:`comp_arc_sta__data_router__packages`
    * - Deployment-specific configuration without a rebuild
        (:need:`comp_req__data_router__dlt_multiple_channels`)
-     - ``dlt_message_filtering_backend.puml`` in :doc:`logging_architecture` and
+     - :need:`comp_arc_dyn__data_router__message_filtering` and
        ``seq_kvs_threads_sequence_diagram.puml`` in
        `Dynamic Diagrams for Unit Interactions`_
    * - The persistent storage is provided by the platform
@@ -94,18 +92,17 @@ The diagrams show the constraints per building block.
      - Diagram
    * - DLT output
      - UDP multicast only (:need:`comp_req__data_router__dlt_server`)
-     - ``context-highlevel.puml`` in :doc:`logging_architecture`
+     - :need:`comp_arc_sta__data_router__process_structure`
    * - Configuration
      - ``log-channels.json`` is mandatory, ``class-id.json`` is optional
-     - ``dlt_message_filtering_backend.puml`` in :doc:`logging_architecture`
+     - :need:`comp_arc_dyn__data_router__message_filtering`
    * - Sessions
      - One worker thread serves all sessions, the notification is non-blocking
      - ``client_session_interaction_sequence.puml`` in
        `Dynamic Diagrams for Unit Interactions`_
    * - Watchdog
      - A session is removed after a limited number of missed acquire deadlines
-     - ``activity_watchdog_session_lifecycle.puml`` in
-       :doc:`logging_architecture`
+     - :need:`comp_arc_dyn__data_router__session_watchdog`
    * - Configuration sessions
      - Changes are not persistent in this repository (stub dictionary)
      - ``seq_kvs_threads_sequence_diagram.puml`` in
@@ -142,7 +139,13 @@ The diagrams are validated by the ``architectural_design`` target
 names in the unit diagram follow the convention of the validator (``I<caller><callee>``)
 and are not interfaces of the code.
 
-Further static diagrams are part of :doc:`logging_architecture`.
+Further static diagrams are part of :doc:`logging_architecture`:
+:need:`comp_arc_sta__data_router__context_ecu`,
+:need:`comp_arc_sta__data_router__process_structure`,
+:need:`comp_arc_sta__data_router__packages`,
+:need:`comp_arc_sta__data_router__sw_units`,
+:need:`comp_arc_sta__data_router__ipc_paths` and
+:need:`comp_arc_sta__data_router__file_transfer`.
 
 Dynamic Diagrams for Unit Interactions
 ======================================
@@ -155,8 +158,12 @@ The configuration session:
 
 .. uml:: _assets/seq_kvs_threads_sequence_diagram.puml
 
-Further dynamic diagrams (early disconnect, watchdog, filtering) are part of
-:doc:`logging_architecture`.
+Further dynamic diagrams are part of :doc:`logging_architecture`:
+:need:`comp_arc_dyn__data_router__early_disconnect`,
+:need:`comp_arc_dyn__data_router__session_watchdog` and
+:need:`comp_arc_dyn__data_router__message_filtering`. The client side is shown in
+:need:`comp_arc_dyn__logging__trace_write` and
+:need:`comp_arc_dyn__logging__client_level_filter`.
 
 Units within the Component
 ==========================

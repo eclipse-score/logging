@@ -13,6 +13,15 @@
 
 # Remote Logging implementation details
 
+```{document} Datarouter Shared Memory APIs
+:id: doc__datarouter_shm_apis
+:status: draft
+:version: 1
+:safety: QM
+:security: NO
+:realizes: wp__sw_implementation[version==1]
+```
+
 Remote Logging uses the **message passing** library (`MessagePassingServer` / `MessagePassingClient`) as the session channel between `mw::log` producers and DataRouter. It is used for log session registration (`kConnect`), shared memory buffer acquire requests (`kAcquireRequest` / `kAcquireResponse`), and disconnect handling. Shared memory is the data channel.
 
 For communications between a producer and the DataRouter, the producer is the writer and the DataRouter is the reader.

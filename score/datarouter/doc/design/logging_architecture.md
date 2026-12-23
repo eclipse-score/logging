@@ -13,6 +13,15 @@
 
 # Logging: architecture and SW design
 
+```{document} Datarouter Logging Architecture and Software Design
+:id: doc__datarouter_logging_architecture
+:status: draft
+:version: 1
+:safety: QM
+:security: NO
+:realizes: wp__sw_implementation[version==1]
+```
+
 ## Definitions and abbreviations
 
 **DLT**
@@ -63,8 +72,19 @@ The following constraints influenced the logging infrastructure design:
 ## Context
 
 The diagram below illustrates the logging framework context:
+
+:::{comp_arc_sta} Logging Context in the ECU
+:id: comp_arc_sta__data_router__context_ecu
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+:fulfils: comp_req__data_router__dlt_server, comp_req__data_router__dlt_udp_multicast
+
 ```{uml} _assets/context-ecu.puml
 ```
+:::
 
 Applications write log data through logging interfaces.
 
@@ -80,8 +100,18 @@ The logging framework transmits data to the following sinks:
 
 ### Process structure
 
+:::{comp_arc_sta} Logging Process Structure
+:id: comp_arc_sta__data_router__process_structure
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+:fulfils: comp_req__data_router__dlt_server, comp_req__data_router__dlt_udp_multicast
+
 ```{uml} _assets/context-highlevel.puml
 ```
+:::
 
 The logging framework implements multiple components to meet system goals:
 
@@ -132,16 +162,43 @@ On the first call for a given type `T`, `LogEntry<T>::Instance()` (a Meyers sing
 
 The diagram below illustrates the high-level class structure of the datarouter component.
 
+:::{comp_arc_sta} Datarouter Packages
+:id: comp_arc_sta__data_router__packages
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+
 ```{uml} _assets/package-datarouter.puml
 ```
+:::
 
 The next diagram shows the software units of the datarouter, the shared memory and the two IPC paths: the message passing channel to the clients and, if the build flag `enable_dynamic_configuration` is set, the Unix domain server for configuration clients.
 
+:::{comp_arc_sta} Datarouter Software Units
+:id: comp_arc_sta__data_router__sw_units
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+
 ```{uml} _assets/context-sw-units.puml
 ```
+:::
+
+:::{comp_arc_sta} Datarouter IPC Paths
+:id: comp_arc_sta__data_router__ipc_paths
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
 
 ```{uml} _assets/detail-ipc.puml
 ```
+:::
 
 ## Runtime view
 
@@ -151,14 +208,36 @@ Applications access logging functionality through `mw::log`.
 
 Initialization stage 1 executes when the first log request occurs. This may occur in global object constructors before the `main()` function executes, causing implicit initialization that creates necessary singletons automatically.
 The activity diagram below depicts the first-run process:
+
+:::{comp_arc_dyn} Trace Write Operation
+:id: comp_arc_dyn__logging__trace_write
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__send_to_datarouter
+
 ```{uml} _assets/seq-trace.puml
 ```
+:::
 
 ### mw::log implementation
 
 The `mw::log` implementation creates log records and commits them atomically to shared memory on flush.
+
+:::{comp_arc_dyn} Client-Side Log Level Filtering
+:id: comp_arc_dyn__logging__client_level_filter
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__mw_log_backend
+:fulfils: comp_req__log__inactive_logstream
+
 ```{uml} _assets/dlt_message_filtering_frontend.puml
 ```
+:::
 
 ### Ring buffer and linear allocator buffer
 
@@ -169,30 +248,59 @@ Shared memory IPC provides optimal speed and flexibility for this implementation
 
 The Datarouter-Client Session uses [message_passing](https://github.com/eclipse-score/communication/tree/main/score/message_passing) IPC for the initial connection, buffer acquire requests, notifications, and disconnections. The `DataRouterRecorder` sets up the session when it is created and closes it when it is destroyed. In between, the datarouter keeps one `IServerConnection` handle per client and drives the log acquisition from the server side.
 
-The main idea is to keep clients independent, so that one non-responsive client should not stall the datarouter. This matters because the datarouter serves all clients from a single thread, one after another on each periodic tick, so a single blocking call would hold up every other client. To avoid this, the datarouter asks for buffers (to read) using non-blocking QNX pulses (`IServerConnection::Notify()`), which return right away and never wait on the client. So if a client is slow or stuck, its pulse simply stays unanswered while the healthy clients keep getting served. See below for the full flow.
+The main idea is to keep clients independent, so that one non-responsive client should not stall the datarouter. This matters because the datarouter serves all clients from a single thread, one after another on each periodic tick, so a single blocking call would hold up every other client. To avoid this, the datarouter asks for buffers (to read) using non-blocking QNX pulses (`IServerConnection::Notify()`), which return right away and never wait on the client. So if a client is slow or stuck, its pulse simply stays unanswered while the healthy clients keep getting served. See below for the full flow, which is the component view {need}`comp_arc_dyn__data_router__client_session`.
 
 ```{uml} _assets/client_session_interaction_sequence.puml
 ```
 
 However, with such a design there are risks of stale sessions. A small per-session watchdog limits how long the datarouter waits for an acquire response. If a client keeps missing its deadline, the watchdog cleans up the stale session, but first it does a best-effort read of the client's last buffer so no logs are lost unnecessarily. See below.
 
+:::{comp_arc_dyn} Session Acquire Watchdog
+:id: comp_arc_dyn__data_router__session_watchdog
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+
 ```{uml} _assets/activity_watchdog_session_lifecycle.puml
 ```
+:::
 
 The setup also handles an early-disconnect race, wherein if a client crashes while the datarouter is still building its session, the connect and disconnect paths work together to throw away the half-built session instead of keeping a dangling connection pointer. The client can then reconnect cleanly afterwards. See below.
 
+:::{comp_arc_dyn} Early Disconnect during Session Setup
+:id: comp_arc_dyn__data_router__early_disconnect
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+
 ```{uml} _assets/sequence_early_disconnect_race.puml
 ```
+:::
 
 ### datarouter
+
+The message filtering in the datarouter is the component view {need}`comp_arc_dyn__data_router__message_filtering`.
 
 ```{uml} _assets/dlt_message_filtering_backend.puml
 ```
 
 ### File transfer
 
+:::{comp_arc_sta} File Transfer Classes
+:id: comp_arc_sta__data_router__file_transfer
+:security: YES
+:safety: QM
+:status: valid
+:version: 1
+:belongs_to: comp__datarouter
+
 ```{uml} _assets/file_transfer_feature_class_diagram.puml
 ```
+:::
 
 ### Application-side library configuration
 
