@@ -79,7 +79,6 @@ datarouter process on the other
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__send_to_datarouter, comp_req__log__shm_file_permissions
 
 ```{uml} ../_assets/inter_process_communication.puml
 ```
@@ -101,7 +100,6 @@ safety-qualified [message passing library](https://github.com/eclipse-score/comm
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__send_to_datarouter, comp_req__log__local_allocation_strategy, comp_req__log__avoid_locks
 
 ```{uml} ../_assets/datarouter_class_diagram.puml
 ```
@@ -134,7 +132,6 @@ The `DataRouterRecorder` owns the `Backend` (here the `DataRouterBackend`), the
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__log_loss_detect
 
 ```{uml} ../_assets/mw_log_datarouter_recorder.puml
 ```
@@ -174,7 +171,6 @@ below. The interface names of this diagram follow the convention of the
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__send_to_datarouter
 
 ```{uml} ../_assets/datarouter_backend_datarouterbackend.puml
 ```
@@ -206,7 +202,6 @@ The `WriterFactory` creates the shared memory file, maps it and constructs the
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__shm_file_permissions
 
 ```{uml} ../_assets/write_factory_design.puml
 ```
@@ -238,7 +233,6 @@ The flow of `AllocAndWrite()` including the drop counters is shown below:
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__avoid_locks, comp_req__log__memory_bound_checking, comp_req__log__log_loss_detect
 
 ```{uml} ../_assets/shared_memory_writer_allocandwrite.puml
 ```

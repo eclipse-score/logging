@@ -65,7 +65,6 @@ flushing and store some of common parts of the header.
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__write_to_local_file
 
 ```{uml} _assets/mw_log_file_backend.puml
 ```

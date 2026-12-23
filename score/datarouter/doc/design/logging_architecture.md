@@ -80,7 +80,6 @@ The diagram below illustrates the logging framework context:
 :status: valid
 :version: 1
 :belongs_to: comp__datarouter
-:fulfils: comp_req__data_router__dlt_server, comp_req__data_router__dlt_udp_multicast
 
 ```{uml} _assets/context-ecu.puml
 ```
@@ -107,7 +106,6 @@ The logging framework transmits data to the following sinks:
 :status: valid
 :version: 1
 :belongs_to: comp__datarouter
-:fulfils: comp_req__data_router__dlt_server, comp_req__data_router__dlt_udp_multicast
 
 ```{uml} _assets/context-highlevel.puml
 ```
@@ -216,7 +214,6 @@ The activity diagram below depicts the first-run process:
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__send_to_datarouter
 
 ```{uml} _assets/seq-trace.puml
 ```
@@ -233,7 +230,6 @@ The `mw::log` implementation creates log records and commits them atomically to 
 :status: valid
 :version: 1
 :belongs_to: comp__mw_log_backend
-:fulfils: comp_req__log__inactive_logstream
 
 ```{uml} _assets/dlt_message_filtering_frontend.puml
 ```
