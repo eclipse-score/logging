@@ -1322,6 +1322,8 @@
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_rust_policies/0.0.2/MODULE.bazel": "ade2bad4a331b02d9b7e7d9842e8de8c6fded6186486e02c4f7db5cd4b71d34d",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_rust_policies/0.0.5/MODULE.bazel": "7de02547bdf121d3dedf5141b97f0fd9a545bd255ff5c7b699056b35816ffad9",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_rust_policies/0.0.5/source.json": "22c8bf0a5cbf7c7b06f774f3f66498e0bc14346a8b2208f7427a8fbb78a42547",
+    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_sbom/0.1.2/MODULE.bazel": "ff2d05391eeb8fdb5a9825ebc8c25d852a25e870b374c5a2c1ce96e3666fcf17",
+    "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_sbom/0.1.2/source.json": "e9d968d47e488807c3b189178295f7422c13c09bf557d68fe388086bfe185dbd",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_starpls_lsp/0.1.0/MODULE.bazel": "b2f8c4c8d8e851706255ff9002b448bff6e040b8f0c6adedbde2a09375aa16cc",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_toolchains_rust/0.10.1/MODULE.bazel": "9a428f8aa45ca017cc921ac73e88b23f7bd4fef05e8b0514a2d89830eec9e2ac",
     "https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/modules/score_toolchains_rust/0.10.1/source.json": "dff51141d8c3b2c8affc71cbdfde16f52761740941ecc3e2ef48734052b37d00",
@@ -4091,6 +4093,25 @@
               "tc_pkg_repo": "'@@score_bazel_cpp_toolchains++gcc+score_qcc_aarch64_toolchain_pkg'",
               "sdp_version": "8.0.0",
               "tc_type": "ifs"
+            }
+          }
+        }
+      }
+    },
+    "@@score_sbom+//:extensions.bzl%sbom_metadata": {
+      "general": {
+        "bzlTransitiveDigest": "yMILe7GNX3N4kgmmSNIrsQpVM1BLB+E8wku7GCXr+Cs=",
+        "usagesDigest": "yZar6L1SjY/hqOC97wBBJQLCCTNu2/k2jIQ7rTSNPc8=",
+        "recordedInputs": [
+          "FILE:@@//MODULE.bazel c2b0bb5500d26aed101c55bdd48623359bb66efd39c3a3dfaed759436c0bae00",
+          "FILE:@@score_sbom+//MODULE.bazel ff2d05391eeb8fdb5a9825ebc8c25d852a25e870b374c5a2c1ce96e3666fcf17"
+        ],
+        "generatedRepoSpecs": {
+          "sbom_metadata": {
+            "repoRuleId": "@@score_sbom+//:extensions.bzl%_sbom_metadata_repo",
+            "attributes": {
+              "metadata_content": "{\"crates\":{},\"generator_version\":\"0.1.2\",\"git_discovery_incomplete\":false,\"git_overrides\":{\"rules_rust\":{\"commit\":\"2098bd56fa9282f78ab56f6a3118c24db3425f8c\",\"remote\":\"https://github.com/eclipse-score/rules_rust.git\"},\"trlc\":{\"commit\":\"720dcf6704f574f81050a42f62d560165e2a1b01\",\"remote\":\"https://github.com/bmw-software-engineering/trlc.git\"}},\"git_repositories\":{},\"http_archives\":{},\"licenses\":{},\"modules\":{}}",
+              "tracked_modules": []
             }
           }
         }

@@ -282,3 +282,9 @@ bazel_dep(name = "score_baselibs", version = "0.2.22")
 bazel_dep(name = "score_communication", version = "0.6.0")
 
 # Rust dependencies
+
+# SBOM generation, see https://github.com/eclipse-score/sbom-tool
+bazel_dep(name = "score_sbom", version = "0.1.2", dev_dependency = True)
+
+sbom_ext = use_extension("@score_sbom//:extensions.bzl", "sbom_metadata", dev_dependency = True)
+use_repo(sbom_ext, "sbom_metadata")

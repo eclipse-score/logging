@@ -40,14 +40,21 @@ jobs:
       pull-requests: read
       actions: write
     secrets: inherit
+  sbom:
+    uses: ./.github/workflows/sbom.yml
+    with:
+      upload: true
+    permissions:
+      contents: read
   create-release:
-    needs: [coverage-linux, coverage-qnx]
+    needs: [coverage-linux, coverage-qnx, sbom]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     env:
       LINUX_ARCHIVE: ${{ github.event.repository.name }}-${{ inputs.tag }}-cpp-coverage-linux
       QNX_ARCHIVE: ${{ github.event.repository.name }}-${{ inputs.tag }}-cpp-coverage-qnx
+      SBOM_PREFIX: ${{ github.event.repository.name }}-${{ inputs.tag }}-sbom
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
@@ -82,6 +89,16 @@ jobs:
             tar --sort=name --owner=0 --group=0 --numeric-owner \
               -cJf "$archive.tar.xz" "$archive"
           done
+      - name: Download SBOM Artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: ${{ github.event.repository.name }}_sbom
+          path: sbom
+      - name: Rename SBOM Files
+        run: |
+          set -euo pipefail
+          mv sbom/sbom_product.spdx.json "$SBOM_PREFIX.spdx.json"
+          mv sbom/sbom_product.cdx.json "$SBOM_PREFIX.cdx.json"
       - name: Create Draft Release
         uses: softprops/action-gh-release@v2
         with:
@@ -93,3 +110,5 @@ jobs:
           files: |
             ${{ env.LINUX_ARCHIVE }}.tar.xz
             ${{ env.QNX_ARCHIVE }}.tar.xz
+            ${{ env.SBOM_PREFIX }}.spdx.json
+            ${{ env.SBOM_PREFIX }}.cdx.json
