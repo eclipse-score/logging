@@ -1,0 +1,65 @@
+' *******************************************************************************
+' Copyright (c) 2026 Contributors to the Eclipse Foundation
+'
+' See the NOTICE file(s) distributed with this work for additional
+' information regarding copyright ownership.
+'
+' This program and the accompanying materials are made available under the
+' terms of the Apache License Version 2.0 which is available at
+' https://www.apache.org/licenses/LICENSE-2.0
+'
+' SPDX-License-Identifier: Apache-2.0
+' *******************************************************************************
+
+@startuml feat_backend_activation_sequence
+title Feature Dynamic View: On-Demand Backend Activation (Two-Step Selection)
+
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+participant "Application\n(C++ / Rust)" as App
+participant "Log Frontend\n(comp__log)" as Frontend
+participant "mw::log Backend\n(comp__mw_log_backend)" as Backend
+participant "Configuration\n(logging.json)" as Config
+
+== Step 1: Link-Time Static Registration (Before main) ==
+
+Frontend -> Frontend : Register built-in backend factory\n(kConsole, from comp__log)
+Backend -> Frontend : Register linked backend factories\n(kSystem, kFile, kRemote, kCustom)
+note right of Frontend
+  Only backends linked into the binary
+  register creators in the backend table.
+  Unlinked backends remain absent.
+end note
+
+== Step 2: Runtime Configuration & Activation (On First Log Call) ==
+
+App -> Frontend : First log call
+Frontend -> Config : Load configuration\n(Global config + Local/env config, merge;\nkConsole if no config found;\nDefaults if config is unparsable)
+Config --> Frontend : Active LogMode set
+
+note over Frontend, Backend #FFFFC0
+  Each LogMode maps 1:1 to a recorder creator
+  function pointer in the backend table. The factory
+  calls the registered pointer to instantiate the
+  recorder for that mode.
+end note
+
+loop for each requested LogMode
+  alt backend is registered for LogMode
+    Frontend -> Backend : Create recorder & backend\nfor requested LogMode
+    Backend --> Frontend : Active recorder instance
+  else backend not linked / unavailable
+    Frontend -> Frontend : Report init error and fall back\nto Console backend (if available)
+  end
+end
+
+alt multiple backends active
+  Frontend -> Frontend : Compose active recorders\nfor multi-sink fan-out
+else single backend active
+  Frontend -> Frontend : Attach single active recorder
+end
+
+Frontend --> App : Logging ready (only configured sinks active)
+
+@enduml
