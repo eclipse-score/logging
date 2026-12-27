@@ -64,7 +64,7 @@ LogLevel recorder_log_level(const Recorder* recorder, const char* context, size_
     // Reversed order - `kOff` always seem to report true.
     for (uint8_t i{last}; i > first; --i) {
         auto current = static_cast<LogLevel>(i);
-        if (recorder->IsLogEnabled(current, context)) {
+        if (recorder->IsLogEnabled(current, std::string_view{context, context_size})) {
             return current;
         }
     }
