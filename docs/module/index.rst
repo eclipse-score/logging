@@ -22,7 +22,7 @@ Module
    :version: 1
    :safety: ASIL_B
    :security: YES
-   :includes: comp__datarouter, comp__mw_log_backend, comp__log
+   :includes: comp__datarouter, comp__mw_log_backend
 
    The logging module provides a standardized logging framework for C++ and Rust projects using Bazel build system. It includes components for log routing allowing for flexible log management and integration with various logging backends. The module is designed to be extensible and configurable to meet the needs of different applications and environments.
 
