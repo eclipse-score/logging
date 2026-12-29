@@ -104,7 +104,10 @@ TEST_F(UdpStreamOutputFixture, SetsockoptMethodShallNotReturnValueInCaseOfFailur
 
     std::cerr.rdbuf(old_cerr);
     std::string output = buffer.str();
-    EXPECT_THAT(output, ::testing::HasSubstr("ERROR: (UDP) socket cannot"));
+    EXPECT_THAT(output, ::testing::HasSubstr("ERROR: (UDP) socket cannot enable multicast loop"));
+    EXPECT_THAT(output, ::testing::HasSubstr("ERROR: (UDP) socket cannot reuse port"));
+    EXPECT_THAT(output, ::testing::HasSubstr("ERROR: (UDP) socket cannot set buffer size"));
+    EXPECT_THAT(output, ::testing::HasSubstr("ERROR: (UDP) socket cannot reuse address"));
 }
 
 TEST_F(UdpStreamOutputFixture, BindMethodShallNotReturnValueInCaseOfFailure)

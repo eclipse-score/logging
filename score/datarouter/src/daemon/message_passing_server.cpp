@@ -391,7 +391,7 @@ void MessagePassingServer::MessageCallback(score::message_passing::IServerConnec
     const pid_t pid = connection.GetClientIdentity().pid;
     if (message.empty())
     {
-        std::cerr << "MessagePassingServer: Empty message received from " << pid;
+        std::cerr << "MessagePassingServer: Empty message received from " << pid << std::endl;
         return;
     }
 
@@ -406,10 +406,10 @@ void MessagePassingServer::MessageCallback(score::message_passing::IServerConnec
             OnAcquireResponse(connection, payload, pid);
             break;
         case score::cpp::to_underlying(DatarouterMessageIdentifier::kAcquireRequest):
-            std::cerr << "MessagePassingServer: Unsupported Acquire Message received from " << pid;
+            std::cerr << "MessagePassingServer: Unsupported Acquire Message received from " << pid << std::endl;
             break;
         default:
-            std::cerr << "MessagePassingServer: Unsupported MessageType received from " << pid;
+            std::cerr << "MessagePassingServer: Unsupported MessageType received from " << pid << std::endl;
             break;
     }
 }
