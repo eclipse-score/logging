@@ -23,7 +23,7 @@ The following config will set App1 to write into /tmp/App1.dlt
 {
   "appId": "App1",
   "appDesc": "App1 general description",
-  "logfilePath": "/tmp",
+  "logFilePath": "/tmp",
   "logLevel": "kWarn",
   "logMode": "kRemote|kFile",
   "contextConfigs": [
@@ -34,7 +34,7 @@ The following config will set App1 to write into /tmp/App1.dlt
   {
     "name": "ctx2",
     "logLevel": "kWarn"
-  },
+  }
   ]
 }
 ```
@@ -42,5 +42,5 @@ The following config will set App1 to write into /tmp/App1.dlt
 2. Specifically,
 - have a ```logging.json``` file. It is very useful at the moment.
 - in your ```logging.json``` file append **```|kFile```** to your _logMode_,
-and as _logfilePath_ use the target <u>directory</u>, e.g. "**/tmp**".
+and as _logFilePath_ use the target <u>directory</u>, e.g. "**/tmp**".
 

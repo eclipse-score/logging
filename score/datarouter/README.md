@@ -80,7 +80,7 @@ The following configuration parameters control logging performance (example for 
 - **"appDesc"** - Application description
 - **"logFilePath"** - Directory path where the system writes the `appId.dlt` logfile when `logMode` includes `kFile`
 - **"logLevel"** - Global log level threshold for the application
-- **"logLevelThresholdConsole"** - Log level filter for console messages when `logMode` includes `kConsole` (global threshold takes priority)
+- **"logLevelThresholdConsole"** - Log level filter for console messages when `logMode` includes `kConsole` (used instead of `logLevel`; a level in `contextConfigs` takes priority)
 - **"logMode"** - Logging destination combination: `kFile`, `kConsole`, `kRemote`, `kSystem`, or `kOff` to disable logging
 - **"contextConfigs"** - List of individual logging context configurations
 - **"stackBufferSize"** - Linear buffer size for storing metadata (increase for applications with many different data types)
