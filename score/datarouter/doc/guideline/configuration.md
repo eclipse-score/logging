@@ -28,7 +28,7 @@ CreateLogger("Ctx1").LogInfo() << "Hello, world!";
 ```
 When logging to different contexts you are able to filter the logs coming from a particular context. It makes sense to use subsystem or component name abbreviation as context ID.
 ### How configuration works
-- There is a list of logging contexts in the config file on the application side. You do not have to call any ```InitLogging()``` function in your code. Just use the logging API.
+- There is a list of logging contexts in the config file on the application side. No initialization function is needed in your code: use the logging API directly.
 - The configuration file has a fixed name ```logging.json``` and resides in the directory of the adaptive application's configuration data (**/opt/&lt;AppName&gt;/etc**).
 -  Developers have control over respective log output, and use DLT Viewer or similar tools to read the logs.
 ### Example
@@ -37,7 +37,7 @@ Configuration file for an application (optional) is structured as follows:
 {
 	"appId": "App1",
 	"appDesc": "App1 general description",
-	"logfilePath": "/tmp",
+	"logFilePath": "/tmp",
 	"logLevel": "kWarn",
 	"logLevelThresholdConsole": "kError",
 	"logMode": "kRemote",
@@ -49,7 +49,7 @@ Configuration file for an application (optional) is structured as follows:
 	{
 		"name": "ctx2",
 		"logLevel": "kWarn"
-	},
+	}
 	]
 }
 ```
@@ -60,13 +60,13 @@ Configuration file for an application (optional) is structured as follows:
   - defined in **contextConfigs** in the application defaults?
     - yes =  this value is used (kError in example), no = continue;
   - default **logLevel** for the application is defined
-    - yes =  this value is used (kWarn in example), no = global default is used -- normally set by your code's **InitLogging()** call
+    - yes =  this value is used (kWarn in example), no = the built-in default is used (kWarn)
 
-**Note** Whichever options are **not set** the values used come from the call to ```InitLogging()``` function. If this function does not get called before actual logging, then some defaults are used, and AppId is set to PID of the process (this happens only if both no config file is provided **and** ```InitLogging()``` has not been called before)
+**Note** Built-in defaults are used for all options that are **not set** in any configuration file. The default AppId is **NONE**.
 
 ### When do logs appear on console
-This depends on the following options: ```logMode```, ```logLevelThresholdConsole```, ```logLevel```.
-If ```logMode``` includes ```kConsole``` then log messages that are more severe than ```logLevelThresholdConsole``` will appear on the console. If the context is silenced or its ```logLevel``` is set to higher severity than ```logLevelThresholdConsole``` then only messages above ```logLevel``` will be appearing on the console.
+This depends on the following options: ```logMode```, ```logLevelThresholdConsole```, ```contextConfigs```.
+If ```logMode``` includes ```kConsole``` then log messages with the severity ```logLevelThresholdConsole``` or higher appear on the console. If the context has its own ```logLevel``` in ```contextConfigs```, this level is used instead of ```logLevelThresholdConsole```.
 
 ### What the options are
 Here is a short list of possible values and how to combine these:
@@ -95,7 +95,7 @@ DLT protocol provides a possibility to define different log channels.
 These channels are different in our implementation in that they use different source port, so effectively datarouter splits the DLT datastream between a number of receiving channels, based on the configuration.
 
 This file contains the configuration of log channels. Some ECUs are required to have more than one channel for DLT logs, some have only one. This is required by the central test department, so that the amount of logs stored can be reduced.
-The specific requirements as to "what has to be put where" are not yet present, but infratructure is provided.
+The specific requirements as to "what has to be put where" are not yet present, but infrastructure is provided.
 An example file can be found in `./etc/log-channels.json`
 The file has multiple sections.
 
@@ -103,7 +103,7 @@ The file has multiple sections.
 - **channelAssignments**: based on AppID and CtxID the packets can be assigned to certain log channel
 - **messageThresholds**: specifies filter thresholds based on AppId and CtxId
 - **defaultChannel**: if no channelAssignment has been matched, this channel is used
-- **defaultThresold**: if no messageThreshold matched, this threshold is used to filter the messages
+- **defaultThreshold**: if no messageThreshold matched, this threshold is used to filter the messages (the old spelling **defaultThresold** is still accepted)
 
 ### Overriding the config file path at runtime
 
