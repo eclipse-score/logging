@@ -292,7 +292,7 @@ std::unique_ptr<MessagePassingServer::ISession> SocketServer::CreateMessagePassi
     // NOLINTEND(score-banned-function) it is among safety headers.
     if (!maybe_fd.has_value())
     {
-        std::cerr << "message_session_factory: open(O_RDONLY) " << shared_memory_file_name << maybe_fd.error()
+        std::cerr << "message_session_factory: open(O_RDONLY) " << shared_memory_file_name << ": " << maybe_fd.error()
                   << std::endl;
         return std::unique_ptr<MessagePassingServer::ISession>();
     }

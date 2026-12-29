@@ -126,7 +126,7 @@ void UnixDomainClient::ClientRoutine()
                     continue;
                 }
                 new_socket_retry_ = true;
-                std::cerr << "new_socket_retry = true";
+                std::cerr << "new_socket_retry = true" << std::endl;
             }
             break;
         }

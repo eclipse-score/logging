@@ -46,13 +46,13 @@ std::unique_ptr<ISharedMemoryReader> ReaderFactoryImpl::Create(const std::int32_
 
     if (stat_result.has_value() == false)
     {
-        std::cerr << "ReaderFactoryImpl::Create: fstat failed: " << stat_result.error();
+        std::cerr << "ReaderFactoryImpl::Create: fstat failed: " << stat_result.error() << '\n';
         return nullptr;
     }
 
     if (buffer.st_size < 0)
     {
-        std::cerr << "ReaderFactoryImpl::Create: unexpected negative buffer.st_size: " << buffer.st_size;
+        std::cerr << "ReaderFactoryImpl::Create: unexpected negative buffer.st_size: " << buffer.st_size << '\n';
         return nullptr;
     }
 

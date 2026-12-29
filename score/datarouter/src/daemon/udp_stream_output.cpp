@@ -50,7 +50,7 @@ score::logging::dltserver::UdpStreamOutput::UdpStreamOutput(const char* dst_addr
         if (!ret_setsockopt_multicastloop.has_value())
         {
             const auto error_string = ret_setsockopt_multicastloop.error().ToString();
-            std::cerr << "ERROR: (UDP) socket cannot reuse address: " << error_string << std::endl;
+            std::cerr << "ERROR: (UDP) socket cannot enable multicast loop: " << error_string << std::endl;
         }
     }
 
@@ -112,10 +112,7 @@ score::logging::dltserver::UdpStreamOutput::UdpStreamOutput(const char* dst_addr
             }
             else
             {
-                std::cerr << "ERROR: Invalid multicast interface address: " << multicast_interface
-                          << " "
-                          // coverity[autosar_cpp14_m19_3_1_violation]
-                          << std::system_category().message(errno) << std::endl;
+                std::cerr << "ERROR: Invalid multicast interface address: " << multicast_interface << std::endl;
             }
         }
     }

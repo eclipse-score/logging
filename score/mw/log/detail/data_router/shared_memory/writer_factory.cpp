@@ -138,7 +138,7 @@ score::cpp::optional<void* const> WriterFactory::MapSharedMemory(const std::size
     if (nullptr == mmap_result_.value())
     {
         const score::cpp::span<const char> func_span(__func__);
-        std::cerr << func_span.data() << ":mmap result it nullptr\n";
+        std::cerr << func_span.data() << ":mmap result is nullptr\n";
         unmap_callback_();
         return {};
     }
@@ -160,7 +160,7 @@ bool WriterFactory::IsMemoryAligned(void* const ring_buffer_address) noexcept
     if (0UL != (reinterpret_cast<uintptr_t>(ring_buffer_address) % kAlignRequirement))
     // NOLINTEND(cppcoreguidelines-pro-type-reinterpret-cast) justified above
     {
-        std::cerr << "Shared memory missaligned" << '\n';
+        std::cerr << "Shared memory misaligned" << '\n';
         unmap_callback_();
         result = false;
     }
