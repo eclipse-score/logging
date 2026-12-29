@@ -27,6 +27,6 @@
 
 > [!IMPORTANT]
 > Please replace `[ISSUE-NUMBER]` with the issue-number that tracks this bug fix. If there is no such
-> ticket yet, create one via [this issue template](../ISSUE_TEMPLATE/new?template=improvement.md).
+> ticket yet, create one via the [issue templates](https://github.com/eclipse-score/logging/issues/new/choose).
 
 closes [ISSUE-NUMBER] (improvement ticket)
