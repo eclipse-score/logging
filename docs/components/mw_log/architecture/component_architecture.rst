@@ -32,6 +32,15 @@ The ``mw::log`` Backend writes the log records created by the Log Frontend
 (``score_baselibs``) to an output channel: the Datarouter (remote/DLT), the
 system logger (syslog on Linux, slog on QNX), a local file or a custom backend.
 
+Requirements Linked to Component Architecture
+---------------------------------------------
+
+.. needtable:: Overview of Component Requirements
+   :style: table
+   :columns: title;id;fulfils_back as "Architecture elements"
+   :filter: type == "comp_req" and id.startswith("comp_req__log__") and not is_external
+   :colwidths: 35,30,35
+
 Description
 -----------
 
