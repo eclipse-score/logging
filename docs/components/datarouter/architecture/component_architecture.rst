@@ -32,6 +32,15 @@ The Datarouter (:need:`comp__datarouter`) is the DLT daemon. It reads the log
 records of the ``mw::log`` clients from shared memory, filters them and sends
 them as DLT messages over UDP multicast.
 
+Requirements Linked to Component Architecture
+---------------------------------------------
+
+.. needtable:: Overview of Component Requirements
+   :style: table
+   :columns: title;id;fulfils_back as "Architecture elements"
+   :filter: type == "comp_req" and id.startswith("comp_req__data_router__") and not is_external
+   :colwidths: 35,30,35
+
 Description
 -----------
 
